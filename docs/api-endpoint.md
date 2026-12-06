@@ -138,7 +138,11 @@ Browsers always send `Origin` on such a request, and a page cannot set it. So th
 
 The file is read when the listener starts. Turn the endpoint off and on in **Settings → LAN API** to apply a change. The log records the policy in force (`api: browser origins …`) and every refusal (`api: refused origin …`).
 
-This blocks web pages. It does not protect the traffic itself. The endpoint is plain HTTP, and a UWP app cannot serve TLS ([`UpgradeToSslAsync`](https://learn.microsoft.com/en-us/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) is client-only), so anyone who can watch the LAN can read prompts and replies. An access token for the routes that change the console is [#968](https://github.com/gianlucamazza/xllama/issues/968)'s next step.
+This blocks web pages. It does not protect the traffic itself. The endpoint is plain HTTP, and a UWP app cannot serve TLS ([`UpgradeToSslAsync`](https://learn.microsoft.com/en-us/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) is client-only), so anyone who can watch the LAN can read prompts and replies. An access token closes the LAN to other hosts and pages; see the next section.
+
+### Access token (`api-token.txt`)
+
+Put one token of at least 16 printable characters in `LocalState\api-token.txt` (blank lines and `#` comments are ignored). Every route except `GET /`, `GET /health` and `OPTIONS` then needs `Authorization: Bearer <token>`, which the OpenAI and Ollama SDKs send from their API key setting. A missing or wrong token gets **`401`**. A file that holds no usable token refuses every route, so a typo never opens the endpoint. Without the file the endpoint behaves as before. Like `api-origins.txt`, the file is read when the listener starts. The log says `api: token required (N characters)` and never prints the token. The traffic is still plain HTTP: put a reverse proxy with TLS in front for anything beyond a trusted LAN.
 
 ### Open WebUI
 

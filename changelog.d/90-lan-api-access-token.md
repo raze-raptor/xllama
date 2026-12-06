@@ -1,0 +1,1 @@
+- **LAN API access token.** With `LocalState\api-token.txt` present, every route except the health probe and CORS preflight needs `Authorization: Bearer <token>` and answers `401` otherwise. A file without a usable token (16+ printable characters) refuses everything. Without the file nothing changes. Host-tested (`test_api_auth.cpp`); not yet run on a console.

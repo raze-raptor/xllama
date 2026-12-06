@@ -126,6 +126,12 @@ HttpHead parse_http_head(std::string_view data, size_t max_body) {
             head.has_origin = true;
             head.origin = std::string(value);
         }
+        if (key == "authorization") {
+            if (head.has_authorization && value != head.authorization)
+                return fail(400, "conflicting Authorization");
+            head.has_authorization = true;
+            head.authorization = std::string(value);
+        }
     }
     if (head.content_length > max_body)
         return fail(413, "request body too large");

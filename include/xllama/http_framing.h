@@ -35,6 +35,10 @@ struct HttpHead {
     // sent; repeats must agree. Absent for curl, SDK and daemon clients.
     bool has_origin = false;
     std::string origin;
+    // The Authorization header as sent; repeats must agree. Checked against
+    // LocalState\api-token.txt by xllama/api_auth.h.
+    bool has_authorization = false;
+    std::string authorization;
 };
 
 // Offset just past "\r\n\r\n", or npos while the head is incomplete.
