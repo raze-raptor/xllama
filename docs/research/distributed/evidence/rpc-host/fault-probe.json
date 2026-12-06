@@ -1,0 +1,116 @@
+{
+ "baseline": {
+  "ok": true,
+  "version": "8.0.1",
+  "devices": 1,
+  "free_mib": 16087,
+  "total_mib": 16087
+ },
+ "cases": {
+  "unknown_command": {
+   "session": {
+    "closed": true,
+    "error": "ConnectionResetError"
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "hello_twice": {
+   "session": {
+    "closed": true,
+    "error": "ConnectionResetError"
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "set_tensor_size_2^62": {
+   "session": {
+    "closed": true,
+    "reply": ""
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "alloc_wrong_payload_size": {
+   "session": {
+    "closed": true,
+    "error": "ConnectionResetError"
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "free_unknown_buffer": {
+   "session": {
+    "closed": true,
+    "reply": ""
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "set_tensor_garbage": {
+   "session": {
+    "closed": true,
+    "reply": ""
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  },
+  "alloc_64_gib": {
+   "session": {
+    "accepted": false,
+    "remote_size_gib": 0.0,
+    "pointer_is_raw_address": false
+   },
+   "after": {
+    "ok": true,
+    "version": "8.0.1",
+    "devices": 1,
+    "free_mib": 16087,
+    "total_mib": 16087
+   },
+   "worker_alive": true
+  }
+ },
+ "coordinator_version_mismatch": {
+  "rc": -6,
+  "log": [
+   "0.00.002.384 E RPC server version mismatch: 99.0.0"
+  ]
+ }
+}

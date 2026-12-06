@@ -1,0 +1,14 @@
+[
+ {"name": "1w-all-remote-unshaped", "ngl": 99, "split": "1",
+  "workers": [{"threads": 2}]},
+ {"name": "2w-12-12-unshaped", "ngl": 99, "split": "12,12",
+  "workers": [{"threads": 2}, {"threads": 2}]},
+ {"name": "coord8-2w-gbe", "ngl": 16, "split": "8,8",
+  "workers": [{"threads": 1, "mbps": 800, "rtt_ms": 0.5}, {"threads": 1, "mbps": 800, "rtt_ms": 0.5}]},
+ {"name": "3w-hetero-gbe-wifi", "ngl": 99, "split": "12,8,4",
+  "workers": [{"threads": 2, "cpus": "0,1", "mbps": 800, "rtt_ms": 0.5},
+              {"threads": 1, "cpus": "2", "mbps": 800, "rtt_ms": 0.5},
+              {"threads": 1, "cpus": "3", "mbps": 100, "rtt_ms": 5}]},
+ {"name": "2w-gbe-10ms-rtt", "ngl": 99, "split": "12,12",
+  "workers": [{"threads": 2, "mbps": 800, "rtt_ms": 10}, {"threads": 2, "mbps": 800, "rtt_ms": 10}]}
+]

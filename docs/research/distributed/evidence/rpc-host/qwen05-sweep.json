@@ -1,0 +1,1316 @@
+{
+ "simulated": true,
+ "model": "qwen05-q8.gguf",
+ "ctx": 256,
+ "host": {
+  "nproc": 4
+ },
+ "scenarios": [
+  {
+   "name": "2w-rtt0ms-logits-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 0,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 0,
+     "mbps": 800
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 13.74,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 75.07,
+    "gen_tok_s": 18.34,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:52847] compute": 121.1,
+     "RPC0[127.0.0.1:60581] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:52847] model": 196.54,
+     "RPC0[127.0.0.1:60581] model": 304.25,
+     "RPC0[127.0.0.1:52847] KV": 6.5,
+     "RPC0[127.0.0.1:60581] KV": 5.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 944,
+     "rtt_ms": 0.0,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 784,
+     "rtt_ms": 0.0,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt0ms-logits-local",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 0,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 0,
+     "mbps": 800
+    }
+   ],
+   "ngl": 24,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 13.59,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 76.03,
+    "gen_tok_s": 17.47,
+    "offloaded": "24/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:60721] compute": 66.02,
+     "RPC0[127.0.0.1:57043] compute": 597.0,
+     "CPU compute": 76.54,
+     "CPU_Mapped model": 153.06,
+     "RPC0[127.0.0.1:57043] model": 304.25,
+     "RPC0[127.0.0.1:60721] model": 181.42,
+     "CPU KV": 0.5,
+     "RPC0[127.0.0.1:57043] KV": 5.5,
+     "RPC0[127.0.0.1:60721] KV": 6.0
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 351738,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 25620,
+      "SET_TENSOR": 190972264
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 84,
+      "SET_TENSOR": 528
+     },
+     "connections": 12,
+     "down_bytes": 266800,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 791,
+     "rtt_ms": 0.0,
+     "up_bytes": 191427752,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 12,
+     "down_bytes": 38897241,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 778,
+     "rtt_ms": 0.0,
+     "up_bytes": 319932937,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt1ms-logits-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 1,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 1,
+     "mbps": 800
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 22.05,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 56.38,
+    "gen_tok_s": 15.2,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:51987] compute": 121.1,
+     "RPC0[127.0.0.1:56153] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:51987] model": 196.54,
+     "RPC0[127.0.0.1:56153] model": 304.25,
+     "RPC0[127.0.0.1:51987] KV": 6.5,
+     "RPC0[127.0.0.1:56153] KV": 5.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 944,
+     "rtt_ms": 1.0,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 784,
+     "rtt_ms": 1.0,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt1ms-logits-local",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 1,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 1,
+     "mbps": 800
+    }
+   ],
+   "ngl": 24,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 20.92,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 55.01,
+    "gen_tok_s": 14.33,
+    "offloaded": "24/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:60165] compute": 66.02,
+     "RPC0[127.0.0.1:36487] compute": 597.0,
+     "CPU compute": 76.54,
+     "CPU_Mapped model": 153.06,
+     "RPC0[127.0.0.1:36487] model": 304.25,
+     "RPC0[127.0.0.1:60165] model": 181.42,
+     "CPU KV": 0.5,
+     "RPC0[127.0.0.1:36487] KV": 5.5,
+     "RPC0[127.0.0.1:60165] KV": 6.0
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 351738,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 25620,
+      "SET_TENSOR": 190972264
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 84,
+      "SET_TENSOR": 528
+     },
+     "connections": 12,
+     "down_bytes": 266800,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 791,
+     "rtt_ms": 1.0,
+     "up_bytes": 191427752,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 12,
+     "down_bytes": 38897241,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 778,
+     "rtt_ms": 1.0,
+     "up_bytes": 319932937,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt2ms-logits-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 2,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 2,
+     "mbps": 800
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 23.8,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 52.77,
+    "gen_tok_s": 13.09,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:37095] compute": 121.1,
+     "RPC0[127.0.0.1:33075] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:33075] model": 304.25,
+     "RPC0[127.0.0.1:37095] model": 196.54,
+     "RPC0[127.0.0.1:33075] KV": 5.5,
+     "RPC0[127.0.0.1:37095] KV": 6.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 944,
+     "rtt_ms": 2.0,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 784,
+     "rtt_ms": 2.0,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt2ms-logits-local",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 2,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 2,
+     "mbps": 800
+    }
+   ],
+   "ngl": 24,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 23.04,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 57.1,
+    "gen_tok_s": 13.1,
+    "offloaded": "24/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:45553] compute": 66.02,
+     "RPC0[127.0.0.1:45139] compute": 597.0,
+     "CPU compute": 76.54,
+     "CPU_Mapped model": 153.06,
+     "RPC0[127.0.0.1:45139] model": 304.25,
+     "RPC0[127.0.0.1:45553] model": 181.42,
+     "CPU KV": 0.5,
+     "RPC0[127.0.0.1:45139] KV": 5.5,
+     "RPC0[127.0.0.1:45553] KV": 6.0
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 351738,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 25620,
+      "SET_TENSOR": 190972264
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 84,
+      "SET_TENSOR": 528
+     },
+     "connections": 12,
+     "down_bytes": 266800,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 791,
+     "rtt_ms": 2.0,
+     "up_bytes": 191427752,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 12,
+     "down_bytes": 38897241,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 778,
+     "rtt_ms": 2.0,
+     "up_bytes": 319932937,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt5ms-logits-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 5,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 5,
+     "mbps": 800
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 39.69,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 41.38,
+    "gen_tok_s": 10.15,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:60897] compute": 121.1,
+     "RPC0[127.0.0.1:39015] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:39015] model": 304.25,
+     "RPC0[127.0.0.1:60897] model": 196.54,
+     "RPC0[127.0.0.1:39015] KV": 5.5,
+     "RPC0[127.0.0.1:60897] KV": 6.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 944,
+     "rtt_ms": 5.0,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 784,
+     "rtt_ms": 5.0,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-rtt5ms-logits-local",
+   "workers": [
+    {
+     "threads": 2,
+     "rtt_ms": 5,
+     "mbps": 800
+    },
+    {
+     "threads": 2,
+     "rtt_ms": 5,
+     "mbps": 800
+    }
+   ],
+   "ngl": 24,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 38.87,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 37.82,
+    "gen_tok_s": 9.8,
+    "offloaded": "24/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:48419] compute": 66.02,
+     "RPC0[127.0.0.1:39547] compute": 597.0,
+     "CPU compute": 76.54,
+     "CPU_Mapped model": 153.06,
+     "RPC0[127.0.0.1:39547] model": 304.25,
+     "RPC0[127.0.0.1:48419] model": 181.42,
+     "CPU KV": 0.5,
+     "RPC0[127.0.0.1:39547] KV": 5.5,
+     "RPC0[127.0.0.1:48419] KV": 6.0
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 351738,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 25620,
+      "SET_TENSOR": 190972264
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 84,
+      "SET_TENSOR": 528
+     },
+     "connections": 12,
+     "down_bytes": 266800,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 791,
+     "rtt_ms": 5.0,
+     "up_bytes": 191427752,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 12,
+     "down_bytes": 38897241,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 778,
+     "rtt_ms": 5.0,
+     "up_bytes": 319932937,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-100mbps-logits-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "mbps": 100
+    },
+    {
+     "threads": 2,
+     "mbps": 100
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 56.32,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 44.26,
+    "gen_tok_s": 9.42,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:52643] compute": 121.1,
+     "RPC0[127.0.0.1:46487] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:46487] model": 304.25,
+     "RPC0[127.0.0.1:52643] model": 196.54,
+     "RPC0[127.0.0.1:46487] KV": 5.5,
+     "RPC0[127.0.0.1:52643] KV": 6.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 944,
+     "rtt_ms": 0.0,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 784,
+     "rtt_ms": 0.0,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-100mbps-logits-local",
+   "workers": [
+    {
+     "threads": 2,
+     "mbps": 100
+    },
+    {
+     "threads": 2,
+     "mbps": 100
+    }
+   ],
+   "ngl": 24,
+   "split": "12,12",
+   "gen": {
+    "rc": 0,
+    "seconds": 55.16,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 43.23,
+    "gen_tok_s": 9.47,
+    "offloaded": "24/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:35363] compute": 66.02,
+     "RPC0[127.0.0.1:36507] compute": 597.0,
+     "CPU compute": 76.54,
+     "CPU_Mapped model": 153.06,
+     "RPC0[127.0.0.1:35363] model": 181.42,
+     "RPC0[127.0.0.1:36507] model": 304.25,
+     "CPU KV": 0.5,
+     "RPC0[127.0.0.1:35363] KV": 6.0,
+     "RPC0[127.0.0.1:36507] KV": 5.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 351738,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 25620,
+      "SET_TENSOR": 190972264
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 84,
+      "SET_TENSOR": 528
+     },
+     "connections": 12,
+     "down_bytes": 266800,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 791,
+     "rtt_ms": 0.0,
+     "up_bytes": 191427752,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 12,
+     "down_bytes": 38897241,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 778,
+     "rtt_ms": 0.0,
+     "up_bytes": 319932937,
+     "upstream_failures": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "kld_base": {
+   "rc": 0,
+   "seconds": 7.58,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 305.76,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 3.0
+   }
+  },
+  "gen": {
+   "rc": 0,
+   "seconds": 3.17,
+   "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+   "prompt_tok_s": 95.96,
+   "gen_tok_s": 23.54,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 613.04,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 12.0
+   }
+  }
+ }
+}

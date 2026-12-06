@@ -48,3 +48,7 @@ UWP variants. It compares the llama, ggml/CPU and chat source directories with
 the two MSBuild projects, including wildcard matches. Review new backend
 directories and changes to the chat link closure separately. The upstream common
 sources omitted from UWP are listed in `scripts/check-uwp-sources.py`.
+
+## Experimental, not applied by the build
+
+`experimental/rpc-server-memory-budget.patch`: worker memory budget for `ggml-rpc-server` (`GGML_RPC_MEM_BUDGET_MB`), for the distributed research lane only ([rpc-feasibility.md](../docs/research/distributed/rpc-feasibility.md)). `apply-llama-patches.sh` does not apply it, so shipping builds and `/health` are unchanged. Apply it by hand after the numbered series: `git -C llama.cpp apply ../patches/experimental/rpc-server-memory-budget.patch`.

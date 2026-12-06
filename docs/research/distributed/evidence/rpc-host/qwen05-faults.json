@@ -1,0 +1,360 @@
+{
+ "simulated": true,
+ "model": "qwen05-q8.gguf",
+ "ctx": 256,
+ "host": {
+  "nproc": 4
+ },
+ "scenarios": [
+  {
+   "name": "fault-drop-mid-decode",
+   "workers": [
+    {
+     "threads": 2
+    },
+    {
+     "threads": 2,
+     "drop_after_cmds": 600
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "kld": {
+    "rc": 0,
+    "seconds": 49.41,
+    "mean_kld": -0.0,
+    "max_kld": 5.2e-05,
+    "same_top_p": 100.0,
+    "ppl": 12.908379,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:36541] compute": 57.56,
+     "RPC0[127.0.0.1:40949] compute": 310.04,
+     "CPU compute": 18.58,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:36541] model": 196.54,
+     "RPC0[127.0.0.1:40949] model": 304.25,
+     "RPC0[127.0.0.1:36541] KV": 1.62,
+     "RPC0[127.0.0.1:40949] KV": 1.38
+    }
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 281388672
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 372
+     },
+     "connections": 16,
+     "down_bytes": 23863752,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 601,
+     "rtt_ms": 0.0,
+     "up_bytes": 281865037,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 71918,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 346540860,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 22,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 296,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 2023181345,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 518,
+     "rtt_ms": 0.0,
+     "up_bytes": 346973830,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": -6,
+    "seconds": 3.57,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is[New LWP 2707]\n[New LWP 2705]\n[New LWP 2677]\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\nsyscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38\n#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38\n38\tin ../sysdeps/unix/sysv/linux/x86_64/syscall.S\n#1  0x00007feded2e73c1 in std::__atomic_futex_unsigned_base::_M_futex_wait_until(unsigned int*, unsigned int, bool, std::chrono::duration<long, std::ratio<1l, 1l> >, std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /lib/x86_64-linux-gnu/libstdc++.so.6\n#2  0x0000557886a96970 in rpc_dispatcher::synchronize() ()\n#3  0x0000557886ace985 in ggml_backend_sched_synchronize ()\n#4  0x0000557886721a79 in llama_synchronize ()\n#5  0x0000557886547fe7 in common_sampler_sample(common_sampler*, llama_context*, int, bool) ()\n#6  0x00005578863ff55a in llama_completion(int, char**) ()\n#7  0x00007fedece2a1ca in __libc_start_call_main (main=main@entry=0x5578863dea70 <main>, argc=argc@entry=24, argv=argv@entry=0x7ffcdd406e68) at ../sysdeps/nptl/libc_start_call_main.h:58\n#8  0x00007fedece2a28b in __libc_start_main_impl (main=0x5578863dea70 <main>, argc=24, argv=0x7ffcdd406e68, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffcdd406e58) at ../csu/libc-start.c:360\n#9  0x00005578863fb875 in _start ()\n[Inferior 1 (process 2675) detached]\n",
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:37441] compute": 121.1,
+     "RPC0[127.0.0.1:49461] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:37441] model": 196.54,
+     "RPC0[127.0.0.1:49461] model": 304.25,
+     "RPC0[127.0.0.1:37441] KV": 6.5,
+     "RPC0[127.0.0.1:49461] KV": 5.5
+    },
+    "tail": "32\n0.02.235.561 D n_remain: 26\n0.02.250.884 D n_past = 33\n0.02.274.578 D n_remain: 25\n0.02.290.620 D n_past = 34\n0.02.314.093 D n_remain: 24\n0.02.329.832 D n_past = 35\n0.02.354.097 D n_remain: 23\n0.02.370.971 D n_past = 36\n0.02.396.835 D n_remain: 22\n0.02.412.478 D n_past = 37\n0.02.437.966 D n_remain: 21\n0.02.453.167 D n_past = 38\n0.02.478.334 D n_remain: 20\n0.02.494.802 D n_past = 39\n0.02.521.584 D n_remain: 19\n0.02.538.406 D n_past = 40\n0.02.563.866 D n_remain: 18\n0.02.579.795 D n_past = 41\n0.02.604.722 D n_remain: 17\n0.02.620.879 D n_past = 42\n0.02.645.926 D n_remain: 16\n0.02.661.639 D n_past = 43\n0.02.687.101 D n_remain: 15\n0.02.703.382 D n_past = 44\n0.02.728.440 D n_remain: 14\n0.02.744.248 D n_past = 45\n0.02.769.099 D n_remain: 13\n0.02.784.937 D n_past = 46\n0.02.809.933 D n_remain: 12\n0.02.825.860 D n_past = 47\n0.02.849.245 D n_remain: 11\n0.02.865.216 D n_past = 48\n0.02.890.364 D n_remain: 10\n0.02.906.483 D n_past = 49\n0.02.931.820 D n_remain: 9\n0.02.948.304 D n_past = 50\n0.02.972.729 D n_remain: 8\n0.02.988.589 D n_past = 51\n0.03.012.567 D n_remain: 7\n/home/user/xllama/llama.cpp/ggml/src/ggml-rpc/ggml-rpc.cpp:688: Remote RPC server crashed or returned malformed response\n0.03.028.409 E send failed (bytes_sent=0, size_to_send=1)\n0.03.029.946 D n_past = 52\nwarning: 38\t../sysdeps/unix/sysv/linux/x86_64/syscall.S: No such file or directory\nwarning: 58\t../sysdeps/nptl/libc_start_call_main.h: No such file or directory\nwarning: 360\t../csu/libc-start.c: No such file or directory\n",
+    "same_text_as_reference": false
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 143,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 13482,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 840,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 206831400
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 11,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 42,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 40,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 492
+     },
+     "connections": 16,
+     "down_bytes": 187944,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 720,
+     "rtt_ms": 0.0,
+     "up_bytes": 207312345,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 143,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 13161,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 819,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319364532,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 11,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 41,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 39,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 384,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 24919113,
+     "dropped": true,
+     "mbps": 0.0,
+     "requests": 600,
+     "rtt_ms": 0.0,
+     "up_bytes": 319791933,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "fault-refuse",
+   "workers": [
+    {
+     "threads": 2
+    },
+    {
+     "threads": 2,
+     "refuse": true
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "kld": {
+    "rc": -6,
+    "seconds": 0.2,
+    "offloaded": null,
+    "buffers_mib": {},
+    "tail": "rpc_add_server ()\n#6  0x000055de245ded86 in common_params_parser_init(common_params&, llama_example, void (*)(int, char**))::{lambda(common_params&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#69}::_FUN(common_params&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()\n#7  0x000055de2460521c in common_params_parse_ex(int, char**, common_params_context&) ()\n#8  0x000055de2460986e in common_params_parse(int, char**, common_params&, llama_example, void (*)(int, char**)) ()\n#9  0x000055de245c8d63 in llama_perplexity(int, char**) ()\n#10 0x00007f51d302a1ca in __libc_start_call_main (main=main@entry=0x55de2459ea70 <main>, argc=argc@entry=21, argv=argv@entry=0x7ffd8361e8d8) at ../sysdeps/nptl/libc_start_call_main.h:58\n#11 0x00007f51d302a28b in __libc_start_main_impl (main=0x55de2459ea70 <main>, argc=21, argv=0x7ffd8361e8d8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffd8361e8c8) at ../csu/libc-start.c:360\n#12 0x000055de245bb775 in _start ()\n[Inferior 1 (process 2722) detached]\n/home/user/xllama/llama.cpp/ggml/src/ggml-rpc/ggml-rpc.cpp:433: Remote RPC server crashed or returned malformed response\n0.00.003.222 E recv failed (bytes_recv=0, size_to_recv=8)\nwarning: 30\t../sysdeps/unix/sysv/linux/wait4.c: No such file or directory\nwarning: 58\t../sysdeps/nptl/libc_start_call_main.h: No such file or directory\nwarning: 360\t../csu/libc-start.c: No such file or directory\n"
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "DEVICE_COUNT": 9,
+      "HELLO": 33
+     },
+     "cmd_count": {
+      "DEVICE_COUNT": 1,
+      "HELLO": 1
+     },
+     "connections": 2,
+     "down_bytes": 48,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 2,
+     "rtt_ms": 0.0,
+     "up_bytes": 42,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {},
+     "cmd_count": {},
+     "connections": 2,
+     "down_bytes": 0,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 0,
+     "rtt_ms": 0.0,
+     "up_bytes": 0,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": -6,
+    "seconds": 0.18,
+    "text": "[New LWP 2740]\n[Thread debugging using libthread_db enabled]\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n0x00007ff88c7108d3 in __GI___wait4 (pid=2742, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30\n#0  0x00007ff88c7108d3 in __GI___wait4 (pid=2742, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30\n30\tin ../sysdeps/unix/sysv/linux/wait4.c\n#1  0x000055ef3f1b3013 in ggml_print_backtrace ()\n#2  0x000055ef3f1b31b7 in ggml_abort ()\n#3  0x000055ef3f19a393 in rpc_dispatcher::start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()\n#4  0x000055ef3f1a4391 in get_dispatcher(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()\n#5  0x000055ef3f1a6d1d in ggml_backend_rpc_add_server ()\n#6  0x000055ef3eb1b116 in common_params_parser_init(common_params&, llama_example, void (*)(int, char**))::{lambda(common_params&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#69}::_FUN(common_params&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()\n#7  0x000055ef3eb415ac in common_params_parse_ex(int, char**, common_params_context&) ()\n#8  0x000055ef3eb45bfe in common_params_parse(int, char**, common_params&, llama_example, void (*)(int, char**)) ()\n#9  0x000055ef3eb04493 in llama_completion(int, char**) ()\n#10 0x00007ff88c62a1ca in __libc_start_call_main (main=main@entry=0x55ef3eae5a70 <main>, argc=argc@entry=24, argv=argv@entry=0x7ffd52431c48) at ../sysdeps/nptl/libc_start_call_main.h:58\n#11 0x00007ff88c62a28b in __libc_start_main_impl (main=0x55ef3eae5a70 <main>, argc=24, argv=0x7ffd52431c48, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffd52431c38) at ../csu/libc-start.c:360\n#12 0x000055ef3eb02875 in _start ()\n[Inferior 1 (process 2738) detached]\n",
+    "offloaded": null,
+    "buffers_mib": {},
+    "tail": "/home/user/xllama/llama.cpp/ggml/src/ggml-rpc/ggml-rpc.cpp:433: Remote RPC server crashed or returned malformed response\n0.00.002.992 E recv failed (bytes_recv=0, size_to_recv=8)\nwarning: 30\t../sysdeps/unix/sysv/linux/wait4.c: No such file or directory\nwarning: 58\t../sysdeps/nptl/libc_start_call_main.h: No such file or directory\nwarning: 360\t../csu/libc-start.c: No such file or directory\n",
+    "same_text_as_reference": false
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "DEVICE_COUNT": 9,
+      "HELLO": 33
+     },
+     "cmd_count": {
+      "DEVICE_COUNT": 1,
+      "HELLO": 1
+     },
+     "connections": 2,
+     "down_bytes": 48,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 2,
+     "rtt_ms": 0.0,
+     "up_bytes": 42,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {},
+     "cmd_count": {},
+     "connections": 2,
+     "down_bytes": 0,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 0,
+     "rtt_ms": 0.0,
+     "up_bytes": 0,
+     "upstream_failures": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "kld_base": {
+   "rc": 0,
+   "seconds": 45.08,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 305.76,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 3.0
+   }
+  },
+  "gen": {
+   "rc": 0,
+   "seconds": 2.24,
+   "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the\n\n",
+   "prompt_tok_s": 88.38,
+   "gen_tok_s": 26.53,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 613.04,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 12.0
+   }
+  }
+ }
+}

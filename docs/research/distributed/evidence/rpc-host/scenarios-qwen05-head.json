@@ -1,0 +1,4 @@
+[{"name": "2w-head-on-coordinator", "ngl": 99, "split": "12,12", "extra": ["-ot", "token_embd|output=CPU"],
+  "workers": [{"threads": 2, "mbps": 800, "rtt_ms": 0.5}, {"threads": 2, "mbps": 800, "rtt_ms": 0.5}]},
+ {"name": "2w-head-remote", "ngl": 99, "split": "12,12",
+  "workers": [{"threads": 2, "mbps": 800, "rtt_ms": 0.5}, {"threads": 2, "mbps": 800, "rtt_ms": 0.5}]}]

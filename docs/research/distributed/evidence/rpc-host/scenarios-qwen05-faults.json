@@ -1,0 +1,30 @@
+[
+ {
+  "name": "fault-drop-mid-decode",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2
+   },
+   {
+    "threads": 2,
+    "drop_after_cmds": 600
+   }
+  ]
+ },
+ {
+  "name": "fault-refuse",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2
+   },
+   {
+    "threads": 2,
+    "refuse": true
+   }
+  ]
+ }
+]

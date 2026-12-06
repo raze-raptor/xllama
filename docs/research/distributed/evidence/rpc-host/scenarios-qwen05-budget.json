@@ -1,0 +1,4 @@
+[{"name": "budget-auto-split-300-900", "ngl": 99, "split": "",
+  "workers": [{"threads": 2, "budget_mb": 300}, {"threads": 2, "budget_mb": 900}]},
+ {"name": "budget-forced-overcommit", "ngl": 99, "split": "12,12",
+  "workers": [{"threads": 2, "budget_mb": 150}, {"threads": 2, "budget_mb": 900}]}]

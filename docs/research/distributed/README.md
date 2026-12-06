@@ -29,6 +29,35 @@
 | What would qualify or falsify a result?                                  | [Experimental protocol](protocol.md) · [stage gates and work items](gates.md)                                                                                                                                                                                                                                                                           |
 | What is proposed for maintainer decision?                                | [0012 scope, coordinator and planes](../../adr/0012-distributed-scope-and-coordinator.md) · [0013 upstream and ownership](../../adr/0013-upstream-rpc-and-placement.md) · [0014 transport and containment](../../adr/0014-distributed-transport-and-failure.md) · [0015 original-router experts and SSD](../../adr/0015-distributed-experts-and-ssd.md) |
 
+## December 2026 checkpoint: host implementation
+
+Pin `8642541` (RPC proto 8.0.1), loopback simulation on a cloud VM. No console run.
+
+| Question                                                                             | Page                                                      |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| What can stock RPC at the current pin do, and what must change for a console worker? | [RPC feasibility](rpc-feasibility.md)                     |
+| How would the Series S run as a worker?                                              | [Xbox worker design](xbox-worker-design.md)               |
+| Is a split numerically exact, and what does each RTT cost?                           | [Host experiments and network model](host-experiments.md) |
+| Which models fit the home cluster, where do the layers go, how fast?                 | [Model capacity and placement](model-capacity.md)         |
+| What does the local session run on real hardware?                                    | [Hardware handoff](hardware-handoff.md)                   |
+
+Tools: `scripts/rpc-netsim.py` (shaping, counting, fault-injecting proxy), `scripts/rpc-experiment.py` (reference vs split: KLD, greedy text, traffic), `scripts/rpc-fault-probe.py` (malformed input, version mismatch, `--probe`), `scripts/distributed-placement.py` (layer placement optimiser), `patches/experimental/rpc-server-memory-budget.patch` (worker memory budget).
+
+Headline findings, each tagged on its page: whole-layer splits over RPC are numerically exact on matched CPU arithmetic (max KLD 5e-5, top-1 100 %); decode pays about five round trips per remote stage per token, so latency, not gigabit bandwidth, is the network cost; a lost or mismatched worker aborts the coordinator; the xllama D3D12 backend cannot sit behind stock RPC because the worker runs graphs without a scheduler; sparse MoE models in the 26 to 35B class are the case where the cluster reaches the 5 tok/s target with room to spare (estimate).
+
+### Research backlog 2026-12
+
+1. Coordinator survives worker loss and version mismatch (replace `RPC_STATUS_ASSERT` aborts with an error path up to `llama_decode`). Upstream candidate.
+2. Stoppable `ggml_backend_rpc_start_server` variant; prerequisite for any UWP worker.
+3. Worker refuses an unsupported graph instead of asserting.
+4. Worker-side scheduler device (`src/bridge/`), developed on Linux with CPU+CPU, then D3D12+CPU. Open problem: choosing the D3D12 weight buffer type inside the worker when llama.cpp's buft probe runs on the client.
+5. `rpcworker.flag` headless mode, vcxproj configuration, import audit ([design](xbox-worker-design.md#build-work)).
+6. Measure console RTT and goodput (DC-1), then replace the assumptions in `evidence/placement/cluster-sweep.json`.
+7. Output head on the coordinator: confirm the 10× download saving costs no time on a machine with spare cores.
+8. Opaque buffer handles instead of raw worker addresses.
+9. Calibrate `read_gbs` per device from `llama-bench` on each machine (handoff H3).
+10. Expert-parallel placement for MoE (experts of one layer across machines) only if a model's single layer exceeds one worker; not needed for the models in [model capacity](model-capacity.md).
+
 ## Repository and backlog snapshot
 
 Source inspection started at [xllama bc53c3d](https://github.com/gianlucamazza/xllama/commit/bc53c3d6dfb202db6a14d780643db6f9f262f8ea), after release [v1.11.0.0](https://github.com/gianlucamazza/xllama/releases/tag/v1.11.0.0). The review also checked [62a577e](https://github.com/gianlucamazza/xllama/commit/62a577e00859ec381463707f3baf1430edda5ddc), which added UWP source-inventory checks while retaining llama.cpp [d812350](https://github.com/ggml-org/llama.cpp/commit/d81235049384534c167caea52b85a694f6103d14). The PR base includes [5d00624](https://github.com/gianlucamazza/xllama/commit/5d006249851030d097ca19db70b0ed7e6f32b34e), the merge of the parity diagnostics in #667. Source, branch, issue and PR snapshots below are dated 2026-11-27 UTC; their links carry live status. See the [public fork review](../../community-forks.md#distributed-research-inventory-2026-11-27) for the branches considered.

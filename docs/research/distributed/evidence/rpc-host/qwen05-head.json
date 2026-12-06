@@ -1,0 +1,509 @@
+{
+ "simulated": true,
+ "model": "qwen05-q8.gguf",
+ "ctx": 256,
+ "host": {
+  "nproc": 4
+ },
+ "scenarios": [
+  {
+   "name": "2w-head-on-coordinator",
+   "workers": [
+    {
+     "threads": 2,
+     "mbps": 800,
+     "rtt_ms": 0.5
+    },
+    {
+     "threads": 2,
+     "mbps": 800,
+     "rtt_ms": 0.5
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "kld": {
+    "rc": 0,
+    "seconds": 79.54,
+    "mean_kld": -0.0,
+    "max_kld": 5.2e-05,
+    "same_top_p": 100.0,
+    "ppl": 12.908379,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:50873] compute": 35.76,
+     "RPC0[127.0.0.1:47537] compute": 33.88,
+     "CPU compute": 300.26,
+     "CPU_Mapped model": 295.32,
+     "RPC0[127.0.0.1:47537] model": 157.36,
+     "RPC0[127.0.0.1:50873] model": 185.97,
+     "RPC0[127.0.0.1:47537] KV": 1.38,
+     "RPC0[127.0.0.1:50873] KV": 1.62
+    }
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 121338,
+      "GRAPH_COMPUTE": 1011740,
+      "GRAPH_RECOMPUTE": 7350,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 580615444
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 378,
+      "GRAPH_COMPUTE": 28,
+      "GRAPH_RECOMPUTE": 350,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 710
+     },
+     "connections": 12,
+     "down_bytes": 334075904,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 1622,
+     "rtt_ms": 0.5,
+     "up_bytes": 581836432,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 58842,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 104004,
+      "GRAPH_COMPUTE": 771416,
+      "GRAPH_RECOMPUTE": 6300,
+      "HELLO": 363,
+      "INIT_TENSOR": 20130,
+      "SET_TENSOR": 455085460
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 18,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 324,
+      "GRAPH_COMPUTE": 24,
+      "GRAPH_RECOMPUTE": 300,
+      "HELLO": 11,
+      "INIT_TENSOR": 66,
+      "SET_TENSOR": 580
+     },
+     "connections": 12,
+     "down_bytes": 274419808,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 1373,
+     "rtt_ms": 0.5,
+     "up_bytes": 456047349,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": 0,
+    "seconds": 16.77,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 39.49,
+    "gen_tok_s": 6.89,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:58005] compute": 73.02,
+     "RPC0[127.0.0.1:47421] compute": 68.51,
+     "CPU compute": 600.5,
+     "CPU_Mapped model": 295.32,
+     "RPC0[127.0.0.1:47421] model": 157.36,
+     "RPC0[127.0.0.1:58005] model": 185.97,
+     "RPC0[127.0.0.1:47421] KV": 5.5,
+     "RPC0[127.0.0.1:58005] KV": 6.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 287616,
+      "GRAPH_COMPUTE": 1011740,
+      "GRAPH_RECOMPUTE": 18228,
+      "HELLO": 363,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 199751166
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 896,
+      "GRAPH_COMPUTE": 28,
+      "GRAPH_RECOMPUTE": 868,
+      "HELLO": 11,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 1487
+     },
+     "connections": 12,
+     "down_bytes": 3721264,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 3408,
+     "rtt_ms": 0.5,
+     "up_bytes": 201148824,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 52304,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 246528,
+      "GRAPH_COMPUTE": 771416,
+      "GRAPH_RECOMPUTE": 15624,
+      "HELLO": 363,
+      "INIT_TENSOR": 20130,
+      "SET_TENSOR": 168602546
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 16,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 768,
+      "GRAPH_COMPUTE": 24,
+      "GRAPH_RECOMPUTE": 744,
+      "HELLO": 11,
+      "INIT_TENSOR": 66,
+      "SET_TENSOR": 1209
+     },
+     "connections": 12,
+     "down_bytes": 3153952,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 2861,
+     "rtt_ms": 0.5,
+     "up_bytes": 169709259,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "2w-head-remote",
+   "workers": [
+    {
+     "threads": 2,
+     "mbps": 800,
+     "rtt_ms": 0.5
+    },
+    {
+     "threads": 2,
+     "mbps": 800,
+     "rtt_ms": 0.5
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "kld": {
+    "rc": 0,
+    "seconds": 96.06,
+    "mean_kld": -0.0,
+    "max_kld": 5.2e-05,
+    "same_top_p": 100.0,
+    "ppl": 12.908379,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:57777] compute": 57.56,
+     "RPC0[127.0.0.1:39831] compute": 310.04,
+     "CPU compute": 18.58,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:39831] model": 304.25,
+     "RPC0[127.0.0.1:57777] model": 196.54,
+     "RPC0[127.0.0.1:39831] KV": 1.38,
+     "RPC0[127.0.0.1:57777] KV": 1.62
+    }
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 281388672
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 372
+     },
+     "connections": 16,
+     "down_bytes": 23863752,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 601,
+     "rtt_ms": 0.5,
+     "up_bytes": 281865037,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 71918,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 346540860,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 22,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 296,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 2023181345,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 518,
+     "rtt_ms": 0.5,
+     "up_bytes": 346973830,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": 0,
+    "seconds": 14.2,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+    "prompt_tok_s": 73.85,
+    "gen_tok_s": 17.26,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:44309] compute": 121.1,
+     "RPC0[127.0.0.1:59569] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:44309] model": 196.54,
+     "RPC0[127.0.0.1:59569] model": 304.25,
+     "RPC0[127.0.0.1:44309] KV": 6.5,
+     "RPC0[127.0.0.1:59569] KV": 5.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 382490,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 207135088
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 668
+     },
+     "connections": 16,
+     "down_bytes": 266992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 944,
+     "rtt_ms": 0.5,
+     "up_bytes": 207623621,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 156,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 20544,
+      "GRAPH_COMPUTE": 326394,
+      "GRAPH_RECOMPUTE": 1302,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790,
+      "SET_TENSOR": 319497764,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 12,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 64,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 62,
+      "HELLO": 15,
+      "INIT_TENSOR": 78,
+      "SET_TENSOR": 518,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 16,
+     "down_bytes": 38897433,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 784,
+     "rtt_ms": 0.5,
+     "up_bytes": 319933095,
+     "upstream_failures": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "kld_base": {
+   "rc": 0,
+   "seconds": 44.03,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 305.76,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 3.0
+   }
+  },
+  "gen": {
+   "rc": 0,
+   "seconds": 2.82,
+   "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the sun, while scattering other colors of light is less effective. This scattering causes the blue light to be bent and scattered in all directions, creating the characteristic blue color\n\n",
+   "prompt_tok_s": 113.34,
+   "gen_tok_s": 26.57,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 613.04,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 12.0
+   }
+  }
+ }
+}

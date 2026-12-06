@@ -1,0 +1,168 @@
+[
+ {
+  "name": "2w-rtt0ms-logits-remote",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 0,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 0,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt0ms-logits-local",
+  "ngl": 24,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 0,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 0,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt1ms-logits-remote",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 1,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 1,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt1ms-logits-local",
+  "ngl": 24,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 1,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 1,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt2ms-logits-remote",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 2,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 2,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt2ms-logits-local",
+  "ngl": 24,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 2,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 2,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt5ms-logits-remote",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 5,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 5,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-rtt5ms-logits-local",
+  "ngl": 24,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "rtt_ms": 5,
+    "mbps": 800
+   },
+   {
+    "threads": 2,
+    "rtt_ms": 5,
+    "mbps": 800
+   }
+  ]
+ },
+ {
+  "name": "2w-100mbps-logits-remote",
+  "ngl": 99,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "mbps": 100
+   },
+   {
+    "threads": 2,
+    "mbps": 100
+   }
+  ]
+ },
+ {
+  "name": "2w-100mbps-logits-local",
+  "ngl": 24,
+  "split": "12,12",
+  "workers": [
+   {
+    "threads": 2,
+    "mbps": 100
+   },
+   {
+    "threads": 2,
+    "mbps": 100
+   }
+  ]
+ }
+]

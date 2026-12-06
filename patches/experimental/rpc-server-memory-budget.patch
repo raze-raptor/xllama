@@ -1,0 +1,81 @@
+xllama patch, experimental distributed lane only (docs/research/distributed/rpc-feasibility.md).
+ggml-rpc-server trusts the client's split: it accepts any ALLOC_BUFFER that the
+host allocator grants and reports all physical memory as free. A worker on a
+console must hold to its own budget. With GGML_RPC_MEM_BUDGET_MB set, the server
+refuses allocations past the budget (the client sees an ordinary failed
+allocation) and reports the budget as total/free device memory, so automatic
+splits respect it. Unset: unchanged behaviour. RPC is not compiled into the UWP
+package, so this patch is inert in shipping builds. Upstream candidate.
+
+diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
+index 8cedee7ed..e5546fa97 100644
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+@@ -23,6 +23,7 @@
+ #include <fstream>
+ #include <filesystem>
+ #include <algorithm>
++#include <cstdlib>
+ #include <atomic>
+ 
+ namespace fs = std::filesystem;
+@@ -1394,6 +1395,12 @@ public:
+         : backends(std::move(all_backends)), cache_dir(cache_dir) {
+         stored_graphs.resize(backends.size());
+         comm_states.resize(backends.size());
++        // xllama: optional per-connection cap on buffer bytes (MiB). A worker on a
++        // console must not trust the client's split; it refuses what exceeds its budget
++        // and reports the budget as its memory, so automatic splits respect it.
++        if (const char * env = std::getenv("GGML_RPC_MEM_BUDGET_MB")) {
++            mem_budget = (size_t) std::strtoull(env, nullptr, 10) * 1024 * 1024;
++        }
+     }
+     ~rpc_server();
+ 
+@@ -1426,6 +1433,8 @@ public:
+     };
+ 
+ private:
++    size_t mem_budget = 0; // 0 = unlimited
++    size_t mem_allocated = 0;
+     void sync_all_backends();
+     bool get_cached_file(uint64_t hash, std::vector<uint8_t> & data);
+     ggml_tensor * deserialize_tensor(struct ggml_context * ctx, const rpc_tensor * tensor);
+@@ -1508,10 +1517,17 @@ bool rpc_server::alloc_buffer(const rpc_msg_alloc_buffer_req & request, rpc_msg_
+         return false;
+     }
+     ggml_backend_buffer_type_t buft = ggml_backend_get_default_buffer_type(backends[dev_id]);
+-    ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, request.size);
+     response.remote_ptr = 0;
+     response.remote_size = 0;
++    if (mem_budget && (request.size > mem_budget || mem_allocated > mem_budget - request.size)) {
++        LOG_WARN("[%s] size %s refused: budget %s, allocated %s\n", __func__,
++                 rpc_log_format_size(request.size).c_str(), rpc_log_format_size(mem_budget).c_str(),
++                 rpc_log_format_size(mem_allocated).c_str());
++        return true; // same reply as a failed allocation
++    }
++    ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, request.size);
+     if (buffer != nullptr) {
++        mem_allocated += buffer->size;
+         response.remote_ptr = reinterpret_cast<uint64_t>(buffer);
+         response.remote_size = buffer->size;
+         LOG_DBG("[%s] device: %u, size: %s -> remote_ptr: 0x%" PRIx64 ", remote_size: %s\n",
+@@ -1576,6 +1592,7 @@ bool rpc_server::free_buffer(const rpc_msg_free_buffer_req & request) {
+             sg.second.graph = nullptr;
+         }
+     }
++    mem_allocated -= std::min(mem_allocated, buffer->size);
+     ggml_backend_buffer_free(buffer);
+     buffers.erase(buffer);
+     return true;
+@@ -2421,6 +2438,10 @@ bool rpc_server::get_device_memory(const rpc_msg_get_device_memory_req & request
+     size_t free, total;
+     ggml_backend_dev_t dev = ggml_backend_get_device(backends[dev_id]);
+     ggml_backend_dev_memory(dev, &free, &total);
++    if (mem_budget) {
++        total = std::min(total, mem_budget);
++        free = std::min(free, mem_budget - std::min(mem_budget, mem_allocated));
++    }
+     response.free_mem = free;
+     response.total_mem = total;
+     LOG_DBG2("[%s] device: %u, free: %s, total: %s\n", __func__, dev_id,
