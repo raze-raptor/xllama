@@ -1,0 +1,33 @@
+# Copyright (c) 2024 Gianluca Mazza
+# SPDX-License-Identifier: MIT
+# llama.cpp RPC worker for the xllama cluster. It is the first thing the kernel
+# kills under memory pressure, never swaps, and yields CPU to existing services.
+[Unit]
+Description=Bastion llama.cpp RPC worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/bastion/rpc.env
+# ggml-rpc-server has no authentication: bind a LAN address and firewall it (README).
+ExecStart=/bin/sh -c 'exec /opt/bastion/${BACKEND}/ggml-rpc-server -H ${BIND} -p ${PORT} -t ${THREADS} -d ${DEVICE} -c'
+DynamicUser=yes
+SupplementaryGroups=render video
+CacheDirectory=bastion-rpc
+Environment=XDG_CACHE_HOME=/var/cache/bastion-rpc
+Nice=10
+CPUWeight=20
+IOSchedulingClass=idle
+# systemd does not expand variables here: change with `systemctl edit bastion-rpc`.
+MemoryMax=4G
+MemorySwapMax=0
+OOMScoreAdjust=500
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
