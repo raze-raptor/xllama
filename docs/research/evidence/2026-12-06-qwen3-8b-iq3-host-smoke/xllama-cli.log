@@ -1,0 +1,68 @@
+1. `df -h`: To check which filesystem is using the most space and identify the disk usage.  
+2. `du -sh /path/to/directory`: To find large directories or files consuming space.  
+3. `rm -f /path/to/large/file`: To remove identified large files or directories to free up space.  
+**Note**: Replace `/path/to/directory` and `/path/to/large/file` with actual paths.  
+**
+[llama] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[llama] load_tensors:   CPU_Mapped model buffer size =   677.61 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    76.81 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    75.56 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    69.69 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    74.94 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    67.81 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    67.81 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    69.69 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    74.94 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    67.81 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    68.44 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    69.69 MiB
+[llama] load_tensors:   CPU_Mapped model buffer size =    62.27 MiB
+[llama] load_tensors:   CPU_REPACK model buffer size =    81.00 MiB
+[xllama] ws after model load: 3383 MB
+[xllama] model loaded
+[llama] llama_context:        CPU  output buffer size =     0.58 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =   576.00 MiB
+[llama] resolve_fused_ops: Flash Attention enabled
+[llama] sched_reserve:        CPU compute buffer size =   340.77 MiB
+[xllama] ws after context: 3960 MB
+[xllama] prompt tokens: 33
+[xllama] prefill starting: 33 tokens
+[xllama] prefill done: 33 tokens in 2212 ms
+[xllama] decode progress: 38/96 tokens (15329 ms)
+[xllama] decode progress: 64/96 tokens (25745 ms)
+[xllama] done: load=474ms prompt=14.9 tok/s decode=2.5 tok/s peak=3974MB drafted=0 spec_accept=0
+[llama] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[llama] load_tensors:          CPU model buffer size =     0.00 MiB
+[llama] load_tensors:   CPU_REPACK model buffer size =     0.00 MiB
+[llama] llama_context:        CPU  output buffer size =     0.58 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+[llama] resolve_fused_ops: Flash Attention enabled
+[llama] sched_reserve:        CPU compute buffer size =   340.77 MiB
+[xllama] admission (reported, not enforced): would admit, host 917 MB, device 0 MB, n_ctx 4096
+[llama] ~llama_context:        CPU compute buffer size is 340.7695 MiB, matches expectation of 340.7695 MiB
+SPEC_STATS success=1 n_eval=96 t_eval_ms=39054.0 decode_tok_s=2.46 n_drafted=0 n_spec_accepted=0 peak_ws_mb=3974 prompt_lookup=0
+PEAK_RSS_MiB 4022 WALL_s 42.4 rc 0

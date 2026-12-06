@@ -276,6 +276,7 @@ docs/               SSOT map is docs/README.md
 shaders/            HLSL and generated DXIL for the GPU probes and the d3d12 backend (targets.json; scripts/compile-shaders.py)
 bench/              Raw results and comparison policy
 demo/               Capture scripts: what the demo video records, reviewable in a PR
+appliance/          Citadel gateway: auth, queue, fallback, watchdog, dashboard (stdlib Python, Docker)
 patches/            llama.cpp and vendor patches applied at UWP build time
 diffusion/          SD-Turbo → ONNX host toolchain (not inside the MSIX)
 paper/              Citable research package
