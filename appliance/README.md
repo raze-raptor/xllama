@@ -27,8 +27,8 @@ The gateway serves plain HTTP. Bind it to the LAN or WireGuard address, never a 
 
 On the console, once it is in Developer Mode and xllama is installed:
 
-1. Write the console token: `python3 -c "import secrets;print(secrets.token_urlsafe(32))"`, save it as `LocalState\api-token.txt` (Device Portal file explorer, or `scripts/deploy.sh`), and put the same string in `XBOX_API_TOKEN`.
-2. Turn on **Settings → LAN API** (or toggle it off and on if it was already on, so the token is read).
+1. `source ~/.config/xllama/xbox-env && scripts/appliance-provision-token.sh`. It writes a fresh token to `LocalState\api-token.txt`, turns the API on with `api.flag`, relaunches the app, and saves the token to `~/.config/xllama/api-token` (mode 0600). Put that string in `XBOX_API_TOKEN`.
+2. If the app was already running with the API on and did not relaunch, toggle **Settings → LAN API** off and on so the listener reads the token.
 3. Check the log line `api: token required (43 characters)`, then `curl http://<console>:11434/v1/models` should give `401` and the gateway dashboard should show **console up**.
 
 ## Fallback on the Vega56 box
