@@ -15,6 +15,7 @@
 tests/test_adr0010_c4_q4_0_verify.py         numeric
 tests/test_adr0010_maincoder_declaration.py  numeric
 tests/test_api_framing_status.py             research
+tests/test_appliance_gateway.py              research
 tests/test_apply_llama_patches.py            dependencies
 tests/test_bench_headline_remeasure.py       console-drivers
 tests/test_bench_kv_driver.py                console-drivers

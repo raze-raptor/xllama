@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Copyright (c) 2024 Gianluca Mazza. SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xllama appliance</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f6f4; --fg:#1d1d1b; --mute:#6b6b66; --card:#fff; --line:#ddd; --ok:#2e7d32; --bad:#c62828; --accent:#3559b5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ececea; --mute:#9a9a94; --card:#1f1f1d; --line:#333; --ok:#66bb6a; --bad:#ef5350; --accent:#8ea8ef; } }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; gap:1rem; align-items:center; padding:.75rem 1.25rem; border-bottom:1px solid var(--line); }
+  header h1 { font-size:1rem; margin:0; }
+  main { display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:1rem; padding:1rem 1.25rem; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem; min-width:0; }
+  section h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); margin:0 0 .6rem; }
+  .pill { padding:.1rem .55rem; border-radius:999px; font-size:.8rem; border:1px solid currentColor; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem .8rem; margin:0; }
+  dt { color:var(--mute); } dd { margin:0; overflow-wrap:anywhere; }
+  pre { white-space:pre-wrap; overflow:auto; max-height:22rem; margin:0; font-size:12px; }
+  textarea, input, select, button { font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; padding:.35rem .5rem; }
+  button { cursor:pointer; } button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  textarea { width:100%; box-sizing:border-box; }
+  .row { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.4rem 0; }
+  #chatlog { max-height:24rem; overflow:auto; }
+  .msg { margin:.4rem 0; } .msg b { color:var(--mute); font-weight:600; }
+  svg { width:100%; height:90px; display:block; }
+  .wide { grid-column: 1 / -1; }
+  table { border-collapse:collapse; width:100%; } td, th { text-align:left; padding:.2rem .4rem; border-bottom:1px solid var(--line); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>xllama appliance</h1>
+  <span id="state" class="pill">unknown</span>
+  <span id="model" style="color:var(--mute)"></span>
+  <span style="flex:1"></span>
+  <button id="logout" title="Forget the gateway token in this tab">Sign out</button>
+</header>
+<main>
+  <section>
+    <h2>Console</h2>
+    <dl id="facts"></dl>
+    <div class="row"><button id="restart">Relaunch app</button><span id="restartmsg" style="color:var(--mute)"></span></div>
+  </section>
+  <section>
+    <h2>Health latency (ms, red = failed poll)</h2>
+    <svg id="spark" viewBox="0 0 400 90" preserveAspectRatio="none" role="img" aria-label="Health poll latency"></svg>
+    <div id="sparkcap" style="color:var(--mute);font-size:12px"></div>
+  </section>
+  <section class="wide">
+    <h2>Chat</h2>
+    <div class="row">
+      <select id="chatmodel" aria-label="Model"></select>
+      <label><input type="checkbox" id="stream" checked> stream</label>
+      <label>max tokens <input id="maxtok" type="number" value="512" min="1" style="width:6rem"></label>
+      <button id="clear">Clear</button>
+    </div>
+    <div id="chatlog"></div>
+    <div class="row" style="flex-wrap:nowrap"><textarea id="prompt" rows="3" placeholder="Message (Ctrl+Enter sends)"></textarea></div>
+    <div class="row"><button class="primary" id="send">Send</button><button id="stop">Stop</button><span id="chatstat" style="color:var(--mute)"></span></div>
+  </section>
+  <section>
+    <h2>Models</h2>
+    <table id="models"><thead><tr><th>id</th><th>owner</th></tr></thead><tbody></tbody></table>
+    <h2 style="margin-top:1rem">Catalogue (pull)</h2>
+    <div class="row"><select id="catalog" aria-label="Catalogue entry"></select><button id="pull">Pull</button></div>
+    <pre id="pullout"></pre>
+  </section>
+  <section>
+    <h2>Preferences (POST /v1/preferences)</h2>
+    <textarea id="prefs" rows="8" spellcheck="false">{}</textarea>
+    <div class="row"><button id="saveprefs">Send</button></div>
+    <pre id="prefsout"></pre>
+  </section>
+  <section>
+    <h2>Gateway events</h2>
+    <pre id="events"></pre>
+  </section>
+  <section>
+    <h2>Console log (Device Portal)</h2>
+    <div class="row"><button id="loadlog">Load tail</button></div>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script>
+"use strict";
+let token = sessionStorage.getItem("xllama-gw");
+if (!token) { token = prompt("Gateway token"); if (token) sessionStorage.setItem("xllama-gw", token); }
+const $ = (id) => document.getElementById(id);
+const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + token } });
+const text = (el, s) => { el.textContent = s; };
+const fmtTime = (t) => new Date(t * 1000).toLocaleTimeString();
+
+$("logout").onclick = () => { sessionStorage.removeItem("xllama-gw"); location.reload(); };
+
+async function refresh() {
+  let s;
+  try { const r = await api("/admin/status"); if (r.status === 401) { text($("state"), "bad token"); return; } s = await r.json(); }
+  catch { text($("state"), "gateway unreachable"); $("state").className = "pill down"; return; }
+  const up = s.console.up;
+  text($("state"), up ? "console up" : up === false ? "console DOWN" : "no poll yet");
+  $("state").className = "pill " + (up ? "up" : "down");
+  const h = s.console.health || {};
+  text($("model"), h.model ? "model: " + h.model : "");
+  const facts = [
+    ["Console API", s.console.api || "unset"], ["Fallback", s.fallback || "none"],
+    ["Device Portal", s.device_portal ? "configured" : "off"],
+    ["Queue", `${s.queue.inflight}/${s.queue.max_inflight} running, ${s.queue.waiting}/${s.queue.max_queue} waiting`],
+    ["Relaunches (1 h)", `${s.restarts_last_hour} of ${s.max_restarts_per_hour}`],
+    ["Last request", s.last_request.path ? `${s.last_request.path} → ${s.last_request.backend} ${s.last_request.status} in ${s.last_request.seconds}s` : "none"],
+  ];
+  for (const [k, v] of Object.entries(h)) if (typeof v !== "object") facts.push(["health." + k, String(v)]);
+  const dl = $("facts"); dl.replaceChildren();
+  for (const [k, v] of facts) { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); }
+  drawSpark(s.samples);
+  text($("events"), s.events.slice().reverse().map(([t, e]) => fmtTime(t) + "  " + e).join("\n"));
+}
+
+function drawSpark(samples) {
+  const svg = $("spark"); svg.replaceChildren();
+  if (!samples.length) return;
+  const vals = samples.map((x) => x[2] ?? 0), max = Math.max(50, ...vals);
+  const w = 400 / Math.max(1, samples.length - 1);
+  const ns = "http://www.w3.org/2000/svg";
+  const pts = samples.map((x, i) => `${(i * w).toFixed(1)},${(88 - (x[2] ?? 0) / max * 84).toFixed(1)}`).join(" ");
+  const pl = document.createElementNS(ns, "polyline");
+  pl.setAttribute("points", pts); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--accent)"); pl.setAttribute("stroke-width", "1.5");
+  pl.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(pl);
+  samples.forEach((x, i) => { if (!x[1]) { const r = document.createElementNS(ns, "rect"); r.setAttribute("x", (i * w - 1).toFixed(1)); r.setAttribute("y", 0); r.setAttribute("width", 2); r.setAttribute("height", 90); r.setAttribute("fill", "var(--bad)"); svg.append(r); } });
+  const ok = samples.filter((x) => x[1]).length;
+  text($("sparkcap"), `${samples.length} polls since ${fmtTime(samples[0][0])}, ${ok} ok, peak ${Math.round(max)} ms`);
+}
+
+async function loadModels() {
+  try {
+    const r = await api("/v1/models"); const j = await r.json();
+    const tb = $("models").tBodies[0]; tb.replaceChildren(); const sel = $("chatmodel"); sel.replaceChildren();
+    for (const m of j.data || []) {
+      const tr = tb.insertRow(); tr.insertCell().textContent = m.id; tr.insertCell().textContent = m.owned_by || "";
+      sel.append(new Option(m.id, m.id));
+    }
+  } catch {}
+  try {
+    const r = await api("/api/catalog"); const j = await r.json(); const sel = $("catalog"); sel.replaceChildren();
+    for (const m of j.models || j.data || []) { const id = m.id || m.name; sel.append(new Option(id + (m.size_mb ? ` (${m.size_mb} MB)` : ""), id)); }
+  } catch {}
+}
+
+$("pull").onclick = async () => {
+  const name = $("catalog").value; if (!name || !confirm("Download " + name + " to the console?")) return;
+  text($("pullout"), "pulling " + name + " …");
+  const r = await api("/api/pull", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, stream: true }) });
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+  for (;;) { const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); const lines = buf.trim().split("\n"); text($("pullout"), lines.slice(-6).join("\n")); }
+  loadModels();
+};
+
+let history = [], ctrl = null;
+function addMsg(role, content) { const d = document.createElement("div"); d.className = "msg"; const b = document.createElement("b"); b.textContent = role + ": "; const s = document.createElement("span"); s.textContent = content; d.append(b, s); $("chatlog").append(d); $("chatlog").scrollTop = 1e9; return s; }
+$("clear").onclick = () => { history = []; $("chatlog").replaceChildren(); };
+$("stop").onclick = () => ctrl && ctrl.abort();
+$("prompt").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.ctrlKey) $("send").click(); });
+$("send").onclick = async () => {
+  const content = $("prompt").value.trim(); if (!content) return;
+  $("prompt").value = ""; history.push({ role: "user", content }); addMsg("you", content);
+  const out = addMsg("assistant", ""); const stream = $("stream").checked; ctrl = new AbortController();
+  const t0 = performance.now(); let first = 0, n = 0, reply = "";
+  try {
+    const r = await api("/v1/chat/completions", { method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: $("chatmodel").value || undefined, messages: history, stream, max_tokens: +$("maxtok").value }) });
+    const backend = r.headers.get("X-Xllama-Backend") || "?";
+    if (!r.ok) { out.textContent = `HTTP ${r.status}: ` + await r.text(); history.pop(); return; }
+    if (!stream) { const j = await r.json(); reply = j.choices[0].message.content || ""; out.textContent = reply; n = j.usage?.completion_tokens || 0; first = performance.now(); }
+    else {
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true });
+        let i; while ((i = buf.indexOf("\n\n")) >= 0) {
+          const ev = buf.slice(0, i); buf = buf.slice(i + 2);
+          for (const line of ev.split("\n")) { if (!line.startsWith("data: ")) continue; const d = line.slice(6); if (d === "[DONE]") continue;
+            try { const j = JSON.parse(d); if (j.error) { reply += "\n[error] " + j.error.message; continue; } const piece = j.choices?.[0]?.delta?.content || ""; if (piece) { if (!first) first = performance.now(); reply += piece; n++; out.textContent = reply; } } catch {} }
+        }
+      }
+    }
+    history.push({ role: "assistant", content: reply });
+    const total = (performance.now() - t0) / 1000, ttft = first ? (first - t0) / 1000 : total;
+    text($("chatstat"), `${backend}: TTFT ${ttft.toFixed(2)} s, ${n} ${stream ? "chunks" : "tokens"}, ${(n / Math.max(0.001, total - ttft)).toFixed(1)}/s after first`);
+  } catch (e) { out.textContent += " [" + e.message + "]"; }
+  ctrl = null;
+};
+
+$("saveprefs").onclick = async () => {
+  let body; try { body = JSON.stringify(JSON.parse($("prefs").value)); } catch (e) { text($("prefsout"), "not JSON: " + e.message); return; }
+  const r = await api("/v1/preferences", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+  text($("prefsout"), `HTTP ${r.status}\n` + await r.text());
+};
+$("restart").onclick = async () => {
+  if (!confirm("Stop and relaunch xllama on the console? A running request is lost.")) return;
+  text($("restartmsg"), "relaunching …"); const r = await api("/admin/restart", { method: "POST" }); const j = await r.json();
+  text($("restartmsg"), j.ok ? "relaunched" : (j.detail || j.error?.message || "failed"));
+};
+$("loadlog").onclick = async () => { const r = await api("/admin/log"); const t = await r.text(); text($("log"), t.split("\n").slice(-200).join("\n")); $("log").scrollTop = 1e9; };
+
+refresh(); loadModels(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

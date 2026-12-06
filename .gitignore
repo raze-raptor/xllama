@@ -103,3 +103,4 @@ bench/results/profiles/*
 # cannot drop the logs its README and verifier name.
 !bench/results/**/*.log
 !docs/research/evidence/**/*.log
+appliance/gateway.env

@@ -1,0 +1,17 @@
+# Copyright (c) 2024 Gianluca Mazza
+# SPDX-License-Identifier: MIT
+# On Citadel: cp gateway.env.example gateway.env, fill it in, chmod 600, then
+#   docker compose up -d --build
+services:
+  xllama-gateway:
+    build: ./gateway
+    env_file: gateway.env
+    # Bind to the LAN/WireGuard address only, never 0.0.0.0 on a public NIC.
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:8088:8088"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
