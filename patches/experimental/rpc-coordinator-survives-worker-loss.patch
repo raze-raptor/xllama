@@ -1,0 +1,254 @@
+xllama patch, experimental distributed lane only (docs/research/distributed/coordinator-recovery.md).
+Apply after rpc-server-memory-budget.patch.
+
+The RPC client aborted the whole coordinator process on any failed exchange: an
+unreachable server, a protocol mismatch, or a worker lost mid-decode. Now a failed
+connection is sticky per dispatcher: later commands are not sent, outputs are zeroed,
+graph_compute returns GGML_STATUS_FAILED and a process-wide failure counter rises.
+llama_context reads that counter (via the RPC registry's get_proc_address, no new
+public header) and returns -3 from llama_decode, finishing the batch first so zeros
+never reach the sampler; the context then refuses further decodes. Freeing the model
+drops the failed connection and the next load reconnects. common/arg.cpp turns an
+unreachable --rpc server into an argument error. transport.cpp sends with
+MSG_NOSIGNAL so a dead peer fails the call instead of killing the process (both
+coordinator and worker). Upstream candidate.
+
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+@@ -31,6 +31,14 @@
+ // macro for nicer error messages on server crash
+ #define RPC_STATUS_ASSERT(x) if (!(x)) GGML_ABORT("Remote RPC server crashed or returned malformed response")
+ 
++// xllama: a lost, unreachable or mismatched server no longer aborts the client.
++// The connection's dispatcher turns failed (sticky): later commands are not sent,
++// their outputs are zeroed, graph_compute returns GGML_STATUS_FAILED, and this
++// process-wide counter rises so llama_decode can report the failure (-3) instead
++// of returning zeros as logits. A new model load reconnects.
++static std::atomic<uint64_t> g_rpc_failures{0};
++static uint64_t ggml_backend_rpc_get_failures(void) { return g_rpc_failures.load(); }
++
+ // all RPC structures must be packed
+ #pragma pack(push, 1)
+ // ggml_tensor is serialized into rpc_tensor
+@@ -431,7 +439,10 @@
+     sock->get_caps(request.conn_caps);
+ 
+     bool status = send_rpc_cmd(sock, RPC_CMD_HELLO, &request, sizeof(request), &response, sizeof(response));
+-    RPC_STATUS_ASSERT(status);
++    if (!status) {
++        LOG_ERROR("RPC handshake: no valid HELLO response\n");
++        return false;
++    }
+ 
+     if (response.major != RPC_PROTO_MAJOR_VERSION || response.minor > RPC_PROTO_MINOR_VERSION) {
+         LOG_ERROR("RPC server version mismatch: %d.%d.%d\n",
+@@ -516,6 +527,7 @@
+ 
+     void start(const std::string & endpoint);
+     void work();
++    bool failed() const { return is_failed.load(); }
+ 
+     ~rpc_dispatcher();
+ 
+@@ -540,7 +552,10 @@
+     socket_ptr       sock;
+     std::atomic_uint busy_spin_users = 0;
+     std::atomic_bool running;
++    std::atomic_bool is_failed{false};
++    std::string      endpoint_name;
+     std::thread      thread;
++    void fail(const char * why);
+ };
+ 
+ static void rpc_dispatcher_trampoline(rpc_dispatcher * dispatcher)
+@@ -639,24 +654,30 @@
+     GGML_ASSERT(previous > 0);
+ }
+ 
++void rpc_dispatcher::fail(const char * why) {
++    if (!is_failed.exchange(true)) {
++        g_rpc_failures++;
++        LOG_ERROR("RPC server %s: %s; connection marked failed\n", endpoint_name.c_str(), why);
++    }
++    sock = nullptr;
++}
++
+ void rpc_dispatcher::start(const std::string & endpoint) {
++    endpoint_name = endpoint;
+     std::string host;
+     int port;
+     if (!parse_endpoint(endpoint, host, port)) {
+-        GGML_ABORT("Failed to parse endpoint: %s\n", endpoint.c_str());
+-    }
+-    if (!rpc_transport_init()) {
+-        GGML_ABORT("RPC transport initialization failed\n");
+-    }
+-
+-    sock = socket_t::connect(host.c_str(), port);
+-    if (sock == nullptr) {
+-        GGML_ABORT("Failed to connect to %s\n", endpoint.c_str());
+-    }
+-    if (!negotiate_hello(sock)) {
+-        GGML_ABORT("RPC handshake failed for %s\n", endpoint.c_str());
++        fail("cannot parse endpoint");
++    } else if (!rpc_transport_init()) {
++        fail("transport initialization failed");
++    } else if ((sock = socket_t::connect(host.c_str(), port)) == nullptr) {
++        fail("connection failed");
++    } else if (!negotiate_hello(sock)) {
++        fail("handshake failed or protocol version mismatch");
++    } else {
++        LOG_DBG("[%s] connected to %s\n", __func__, endpoint.c_str());
+     }
+-    LOG_DBG("[%s] connected to %s\n", __func__, endpoint.c_str());
++    // the worker thread also runs for a failed connection, so queued messages complete
+     running = true;
+     thread = std::thread(rpc_dispatcher_trampoline, this);
+ }
+@@ -681,12 +702,17 @@
+                      rpc_log_format_size(msg_ptr->input_size).c_str(), rpc_log_format_size(msg_ptr->output_size).c_str());
+             const bool trace = rpc_log_debug_level() >= 3;
+             const auto t0 = std::chrono::steady_clock::now();
+-            if (msg_ptr->output) {
+-                bool status = send_rpc_cmd(sock, msg_ptr->cmd, msg_ptr->input.get(), msg_ptr->input_size, msg_ptr->output, msg_ptr->output_size);
+-                RPC_STATUS_ASSERT(status);
+-            } else {
+-                bool status = send_rpc_cmd(sock, msg_ptr->cmd, msg_ptr->input.get(), msg_ptr->input_size);
+-                RPC_STATUS_ASSERT(status);
++            bool status = false;
++            if (!is_failed) {
++                status = msg_ptr->output
++                    ? send_rpc_cmd(sock, msg_ptr->cmd, msg_ptr->input.get(), msg_ptr->input_size, msg_ptr->output, msg_ptr->output_size)
++                    : send_rpc_cmd(sock, msg_ptr->cmd, msg_ptr->input.get(), msg_ptr->input_size);
++                if (!status) {
++                    fail(rpc_cmd_name(msg_ptr->cmd));
++                }
++            }
++            if (!status && msg_ptr->output) {
++                memset(msg_ptr->output, 0, msg_ptr->output_size);
+             }
+             if (trace) {
+                 const std::chrono::duration<double, std::milli> elapsed = std::chrono::steady_clock::now() - t0;
+@@ -716,7 +742,8 @@
+ 
+     auto it = dispatchers.find(endpoint);
+     if (it != dispatchers.end()) {
+-        if (auto dispatcher = it->second.lock()) {
++        auto dispatcher = it->second.lock();
++        if (dispatcher && !dispatcher->failed()) {
+             return dispatcher;
+         }
+     }
+@@ -1273,6 +1300,9 @@
+ 
+ static enum ggml_status ggml_backend_rpc_graph_compute(ggml_backend_t backend, ggml_cgraph * cgraph) {
+     ggml_backend_rpc_context * rpc_ctx = (ggml_backend_rpc_context *)backend->context;
++    if (rpc_ctx->dispatcher->failed()) {
++        return GGML_STATUS_FAILED;
++    }
+     rpc_ctx->dispatcher->graph_compute(rpc_ctx->device, cgraph);
+     return GGML_STATUS_SUCCESS;
+ }
+@@ -3126,6 +3156,9 @@
+     if (std::strcmp(name, "ggml_backend_rpc_start_server") == 0) {
+         return (void *)ggml_backend_rpc_start_server;
+     }
++    if (std::strcmp(name, "ggml_backend_rpc_get_failures") == 0) {
++        return (void *)ggml_backend_rpc_get_failures;
++    }
+     if (std::strcmp(name, "ggml_backend_comm_init") == 0) {
+         return (void *)ggml_backend_rpc_comm_init;
+     }
+--- a/ggml/src/ggml-rpc/transport.cpp
++++ b/ggml/src/ggml-rpc/transport.cpp
+@@ -550,7 +550,12 @@
+     size_t bytes_sent = 0;
+     while (bytes_sent < size) {
+         size_t size_to_send = std::min(size - bytes_sent, MAX_CHUNK_SIZE);
++#ifdef MSG_NOSIGNAL
++        // xllama: a peer that died must fail this call, not kill the process with SIGPIPE
++        ssize_t n = send(fd, (const char *)data + bytes_sent, size_to_send, MSG_NOSIGNAL);
++#else
+         ssize_t n = send(fd, (const char *)data + bytes_sent, size_to_send, 0);
++#endif
+         if (n < 0) {
+             LOG_ERROR("send failed (bytes_sent=%zu, size_to_send=%zu)\n",
+                            bytes_sent, size_to_send);
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -464,6 +464,10 @@
+                 if (ggml_backend_set_n_threads_fn) {
+                     set_n_threads_fns.emplace_back(backend.get(), ggml_backend_set_n_threads_fn);
+                 }
++                if (!rpc_failures_fn && strcmp(ggml_backend_reg_name(reg), "RPC") == 0) {
++                    rpc_failures_fn = (uint64_t (*)(void)) ggml_backend_reg_get_proc_address(reg, "ggml_backend_rpc_get_failures");
++                    rpc_failures_seen = rpc_failures_fn ? rpc_failures_fn() : 0;
++                }
+             }
+         }
+ 
+@@ -1840,7 +1844,18 @@
+     return false; // all sequences use backend sampling
+ }
+ 
++bool llama_context::rpc_check_lost() {
++    if (!rpc_lost && rpc_failures_fn && rpc_failures_fn() != rpc_failures_seen) {
++        rpc_lost = true;
++        LLAMA_LOG_ERROR("%s: an RPC worker was lost; this context cannot decode again, free it and reload the model\n", __func__);
++    }
++    return rpc_lost;
++}
++
+ int llama_context::decode(const llama_batch_ext & batch_inp) {
++    if (rpc_check_lost()) {
++        return -3;
++    }
+     if (!memory) {
+         LLAMA_LOG_DEBUG("%s: cannot decode batches with this context (calling encode() instead)\n", __func__);
+         return encode(batch_inp);
+@@ -2239,6 +2254,15 @@
+     // wait for the computation to finish (automatically done when obtaining the model output)
+     //synchronize();
+ 
++    // xllama: with RPC devices, finish now so a worker lost during this batch is reported
++    // here (-3) rather than handing zeros back as logits
++    if (rpc_failures_fn) {
++        synchronize();
++        if (rpc_check_lost()) {
++            return -3;
++        }
++    }
++
+     return 0;
+ }
+ 
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -406,6 +406,14 @@
+ 
+     std::vector<std::pair<ggml_backend_t, ggml_backend_set_n_threads_t>> set_n_threads_fns;
+ 
++    // xllama: RPC worker loss (ggml-rpc failure counter). Set when this context uses an RPC device.
++    // ponytail: the counter is process-wide, so a failure in another context's RPC link also
++    // poisons this one; per-backend status if several contexts share a process.
++    uint64_t (*rpc_failures_fn)(void) = nullptr;
++    uint64_t rpc_failures_seen = 0;
++    bool     rpc_lost = false;
++    bool     rpc_check_lost();
++
+     // pointers and buffer types used for the compute buffer of each backend
+     std::vector<ggml_backend_t>             backend_ptrs;
+     std::vector<ggml_backend_buffer_type_t> backend_buft;
+--- a/common/arg.cpp
++++ b/common/arg.cpp
+@@ -1191,6 +1191,10 @@
+     }
+     for (const auto & server : rpc_servers) {
+         auto reg = ggml_backend_rpc_add_server_fn(server.c_str());
++        if (!reg) {
++            // xllama: unreachable or mismatched server is an argument error, not an abort
++            throw std::invalid_argument("RPC server " + server + " is unreachable or incompatible");
++        }
+         ggml_backend_register(reg);
+     }
+ }

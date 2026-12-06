@@ -1,0 +1,431 @@
+{
+ "simulated": true,
+ "model": "qwen05-q8.gguf",
+ "ctx": 256,
+ "host": {
+  "nproc": 4
+ },
+ "scenarios": [
+  {
+   "name": "budget-auto-split-300-900",
+   "workers": [
+    {
+     "threads": 2,
+     "budget_mb": 300
+    },
+    {
+     "threads": 2,
+     "budget_mb": 900
+    }
+   ],
+   "ngl": 99,
+   "split": "",
+   "kld": {
+    "rc": 0,
+    "seconds": 48.37,
+    "mean_kld": -0.0,
+    "max_kld": 5.2e-05,
+    "same_top_p": 100.0,
+    "ppl": 12.908379,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:48713] compute": 57.56,
+     "RPC0[127.0.0.1:42833] compute": 310.04,
+     "CPU compute": 18.58,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:42833] model": 394.96,
+     "RPC0[127.0.0.1:48713] model": 105.83,
+     "RPC0[127.0.0.1:42833] KV": 2.12,
+     "RPC0[127.0.0.1:48713] KV": 0.88
+    }
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 182,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 208730,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 561,
+      "INIT_TENSOR": 14945,
+      "SET_TENSOR": 186247728
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 14,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 17,
+      "INIT_TENSOR": 49,
+      "SET_TENSOR": 300
+     },
+     "connections": 18,
+     "down_bytes": 23863872,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 491,
+     "rtt_ms": 0.0,
+     "up_bytes": 186537615,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 504,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 71918,
+      "GET_DEVICE_MEMORY": 182,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 8667,
+      "GRAPH_COMPUTE": 500154,
+      "GRAPH_RECOMPUTE": 525,
+      "HELLO": 561,
+      "INIT_TENSOR": 36600,
+      "SET_TENSOR": 441681804,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 28,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 22,
+      "GET_DEVICE_MEMORY": 14,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 27,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 25,
+      "HELLO": 17,
+      "INIT_TENSOR": 120,
+      "SET_TENSOR": 368,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 18,
+     "down_bytes": 2023181465,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 636,
+     "rtt_ms": 0.0,
+     "up_bytes": 442301436,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": 0,
+    "seconds": 2.78,
+    "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the\n\n",
+    "prompt_tok_s": 94.57,
+    "gen_tok_s": 22.84,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:49599] compute": 121.1,
+     "RPC0[127.0.0.1:51287] compute": 626.1,
+     "CPU compute": 43.16,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:49599] model": 105.83,
+     "RPC0[127.0.0.1:51287] model": 394.96,
+     "RPC0[127.0.0.1:49599] KV": 3.5,
+     "RPC0[127.0.0.1:51287] KV": 8.5
+    },
+    "same_text_as_reference": true
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 55573,
+      "GET_DEVICE_MEMORY": 182,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 10272,
+      "GRAPH_COMPUTE": 208730,
+      "GRAPH_RECOMPUTE": 630,
+      "HELLO": 561,
+      "INIT_TENSOR": 14945,
+      "SET_TENSOR": 111552416
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 17,
+      "GET_DEVICE_MEMORY": 14,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 32,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 30,
+      "HELLO": 17,
+      "INIT_TENSOR": 49,
+      "SET_TENSOR": 340
+     },
+     "connections": 18,
+     "down_bytes": 152168,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 514,
+     "rtt_ms": 0.0,
+     "up_bytes": 111843527,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 63,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 51,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 51,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 62111,
+      "GET_DEVICE_MEMORY": 182,
+      "GET_MAX_SIZE": 13,
+      "GET_TENSOR": 10272,
+      "GRAPH_COMPUTE": 500154,
+      "GRAPH_RECOMPUTE": 630,
+      "HELLO": 561,
+      "INIT_TENSOR": 36600,
+      "SET_TENSOR": 414446580,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 3,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 3,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 3,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 19,
+      "GET_DEVICE_MEMORY": 14,
+      "GET_MAX_SIZE": 1,
+      "GET_TENSOR": 32,
+      "GRAPH_COMPUTE": 2,
+      "GRAPH_RECOMPUTE": 30,
+      "HELLO": 17,
+      "INIT_TENSOR": 120,
+      "SET_TENSOR": 398,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 18,
+     "down_bytes": 19449489,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 646,
+     "rtt_ms": 0.0,
+     "up_bytes": 415057629,
+     "upstream_failures": 0
+    }
+   ]
+  },
+  {
+   "name": "budget-forced-overcommit",
+   "workers": [
+    {
+     "threads": 2,
+     "budget_mb": 150
+    },
+    {
+     "threads": 2,
+     "budget_mb": 900
+    }
+   ],
+   "ngl": 99,
+   "split": "12,12",
+   "kld": {
+    "rc": 1,
+    "seconds": 0.47,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:45367] compute": 28.78,
+     "RPC0[127.0.0.1:39901] compute": 156.77,
+     "CPU compute": 9.29
+    },
+    "tail": "n_v.scale\n0.00.410.381 D create_tensor: loading tensor blk.23.attn_output.scale\n0.00.410.383 D create_tensor: loading tensor blk.23.ffn_gate.scale\n0.00.410.385 D create_tensor: loading tensor blk.23.ffn_down.scale\n0.00.410.387 D create_tensor: loading tensor blk.23.ffn_up.scale\n0.00.410.389 D create_tensor: loading tensor blk.23.attn_q.input_scale\n0.00.410.390 D create_tensor: loading tensor blk.23.attn_k.input_scale\n0.00.410.392 D create_tensor: loading tensor blk.23.attn_v.input_scale\n0.00.410.394 D create_tensor: loading tensor blk.23.attn_output.input_scale\n0.00.410.396 D create_tensor: loading tensor blk.23.ffn_gate.input_scale\n0.00.410.398 D create_tensor: loading tensor blk.23.ffn_down.input_scale\n0.00.410.399 D create_tensor: loading tensor blk.23.ffn_up.input_scale\n0.00.410.402 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 0 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead\n0.00.424.280 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 127.0.0.1:45367, device: 0, size: 196.54 MiB -> failed\n0.00.424.313 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[127.0.0.1:45367] buffer of size 206089728\n0.00.457.555 E llama_model_load: error loading model: unable to allocate RPC0[127.0.0.1:45367] buffer\n0.00.457.600 E llama_model_load_from_file_impl: failed to load model\n0.00.457.603 E cmn  common_init_: failed to load model 'build/models/qwen05-q8.gguf'\n0.00.457.605 E llama_perplexity: unable to load model\n"
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 21,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 29421,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 1,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 9,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15
+     },
+     "connections": 16,
+     "down_bytes": 992,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 38,
+     "rtt_ms": 0.0,
+     "up_bytes": 30102,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 21,
+      "BUFFER_GET_BASE": 17,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 17,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 32690,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495,
+      "INIT_TENSOR": 23790
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 1,
+      "BUFFER_GET_BASE": 1,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 10,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15,
+      "INIT_TENSOR": 78
+     },
+     "connections": 16,
+     "down_bytes": 1024,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 119,
+     "rtt_ms": 0.0,
+     "up_bytes": 57195,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": 1,
+    "seconds": 0.37,
+    "text": "",
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:39793] compute": 60.55,
+     "RPC0[127.0.0.1:42301] compute": 316.55,
+     "CPU compute": 21.58
+    },
+    "tail": ".00.317.874 D create_tensor: loading tensor blk.23.attn_output.scale\n0.00.317.875 D create_tensor: loading tensor blk.23.ffn_gate.scale\n0.00.317.877 D create_tensor: loading tensor blk.23.ffn_down.scale\n0.00.317.878 D create_tensor: loading tensor blk.23.ffn_up.scale\n0.00.317.896 D create_tensor: loading tensor blk.23.attn_q.input_scale\n0.00.317.899 D create_tensor: loading tensor blk.23.attn_k.input_scale\n0.00.317.901 D create_tensor: loading tensor blk.23.attn_v.input_scale\n0.00.317.903 D create_tensor: loading tensor blk.23.attn_output.input_scale\n0.00.317.905 D create_tensor: loading tensor blk.23.ffn_gate.input_scale\n0.00.317.907 D create_tensor: loading tensor blk.23.ffn_down.input_scale\n0.00.317.909 D create_tensor: loading tensor blk.23.ffn_up.input_scale\n0.00.317.913 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 0 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead\n0.00.327.252 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 127.0.0.1:39793, device: 0, size: 196.54 MiB -> failed\n0.00.327.300 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[127.0.0.1:39793] buffer of size 206089728\n0.00.362.868 E llama_model_load: error loading model: unable to allocate RPC0[127.0.0.1:39793] buffer\n0.00.362.955 E llama_model_load_from_file_impl: failed to load model\n0.00.362.968 E cmn  common_init_: failed to load model 'build/models/qwen05-q8.gguf'\n0.00.362.979 E llama_completion: error: unable to create context\n",
+    "same_text_as_reference": false
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 21,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 29421,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 1,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 9,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15
+     },
+     "connections": 16,
+     "down_bytes": 992,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 38,
+     "rtt_ms": 0.0,
+     "up_bytes": 30102,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 32690,
+      "GET_DEVICE_MEMORY": 117,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 429
+     },
+     "cmd_count": {
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 10,
+      "GET_DEVICE_MEMORY": 9,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 13
+     },
+     "connections": 14,
+     "down_bytes": 888,
+     "dropped": false,
+     "mbps": 0.0,
+     "requests": 35,
+     "rtt_ms": 0.0,
+     "up_bytes": 33271,
+     "upstream_failures": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "kld_base": {
+   "rc": 0,
+   "seconds": 42.54,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 305.76,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 3.0
+   }
+  },
+  "gen": {
+   "rc": 0,
+   "seconds": 1.59,
+   "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the\n\n",
+   "prompt_tok_s": 117.83,
+   "gen_tok_s": 26.47,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 613.04,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 12.0
+   }
+  }
+ }
+}

@@ -52,3 +52,5 @@ sources omitted from UWP are listed in `scripts/check-uwp-sources.py`.
 ## Experimental, not applied by the build
 
 `experimental/rpc-server-memory-budget.patch`: worker memory budget for `ggml-rpc-server` (`GGML_RPC_MEM_BUDGET_MB`), for the distributed research lane only ([rpc-feasibility.md](../docs/research/distributed/rpc-feasibility.md)). `apply-llama-patches.sh` does not apply it, so shipping builds and `/health` are unchanged. Apply it by hand after the numbered series: `git -C llama.cpp apply ../patches/experimental/rpc-server-memory-budget.patch`.
+
+`experimental/rpc-coordinator-survives-worker-loss.patch`, applied after the budget patch: a lost, unreachable or mismatched RPC worker no longer aborts the coordinator; `llama_decode` returns -3 and a reload reconnects; sends use `MSG_NOSIGNAL` ([coordinator-recovery.md](../docs/research/distributed/coordinator-recovery.md)). Same lane, same rule: not applied by the build.

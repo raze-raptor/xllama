@@ -1,26 +1,145 @@
 {
- "_note": "ESTIMATES. Budgets are usable bytes after each machine's own reserve; read_gbs is an assumed effective decode weight-read rate, not a measurement. See docs/research/distributed/model-capacity.md for derivations.",
+ "_note": "ESTIMATES. Budgets are usable bytes after each machine's own reserve; read_gbs is an assumed effective decode weight-read rate, not a measurement. See docs/research/distributed/model-capacity.md for derivations. Citadel is excluded from compute by owner decision (2026-12-06): it serves front-end interfaces only.",
  "devices": [
-  {"name": "pc-cpu", "mem_mib": 8000, "read_gbs": 25, "compute_mib": 512, "endpoint": ""},
-  {"name": "vega56", "mem_mib": 7000, "read_gbs": 250, "compute_mib": 600, "endpoint": "Vulkan0"},
-  {"name": "xbox-s-cpu", "mem_mib": 3000, "read_gbs": 13, "rtt_ms": 0.5, "mbps": 800, "compute_mib": 350, "endpoint": "xbox-s:50052"},
-  {"name": "xbox-s-gpu", "mem_mib": 3000, "read_gbs": 60, "rtt_ms": 0.5, "mbps": 800, "compute_mib": 350, "endpoint": "xbox-s:50052"},
-  {"name": "citadel", "mem_mib": 16000, "read_gbs": 20, "rtt_ms": 0.3, "mbps": 900, "compute_mib": 512, "endpoint": "citadel:50052"},
-  {"name": "bastion", "mem_mib": 4000, "read_gbs": 15, "rtt_ms": 0.5, "mbps": 800, "compute_mib": 350, "endpoint": "bastion:50052"}
+  {
+   "name": "pc-cpu",
+   "mem_mib": 8000,
+   "read_gbs": 25,
+   "compute_mib": 512,
+   "endpoint": ""
+  },
+  {
+   "name": "vega56",
+   "mem_mib": 7000,
+   "read_gbs": 250,
+   "compute_mib": 600,
+   "endpoint": "Vulkan0"
+  },
+  {
+   "name": "xbox-s-cpu",
+   "mem_mib": 3000,
+   "read_gbs": 13,
+   "rtt_ms": 0.5,
+   "mbps": 800,
+   "compute_mib": 350,
+   "endpoint": "xbox-s:50052"
+  },
+  {
+   "name": "xbox-s-gpu",
+   "mem_mib": 3000,
+   "read_gbs": 60,
+   "rtt_ms": 0.5,
+   "mbps": 800,
+   "compute_mib": 350,
+   "endpoint": "xbox-s:50052"
+  },
+  {
+   "name": "bastion",
+   "mem_mib": 4000,
+   "read_gbs": 15,
+   "rtt_ms": 0.5,
+   "mbps": 800,
+   "compute_mib": 350,
+   "endpoint": "bastion:50052"
+  }
  ],
  "device_sets": {
-  "PC+Vega": ["pc-cpu", "vega56"],
-  "PC+Vega+XboxS(cpu)": ["pc-cpu", "vega56", "xbox-s-cpu"],
-  "PC+Vega+XboxS(gpu, hypothetical)": ["pc-cpu", "vega56", "xbox-s-gpu"],
-  "PC+Vega+Citadel": ["pc-cpu", "vega56", "citadel"],
-  "all (XboxS cpu)": ["pc-cpu", "vega56", "xbox-s-cpu", "citadel", "bastion"],
-  "Xbox S alone (cpu)": ["xbox-s-cpu"]
+  "PC+Vega": [
+   "pc-cpu",
+   "vega56"
+  ],
+  "PC+Vega+XboxS(cpu)": [
+   "pc-cpu",
+   "vega56",
+   "xbox-s-cpu"
+  ],
+  "PC+Vega+XboxS(gpu, hypothetical)": [
+   "pc-cpu",
+   "vega56",
+   "xbox-s-gpu"
+  ],
+  "PC+Vega+Bastion": [
+   "pc-cpu",
+   "vega56",
+   "bastion"
+  ],
+  "PC+Vega+XboxS(cpu)+Bastion": [
+   "pc-cpu",
+   "vega56",
+   "xbox-s-cpu",
+   "bastion"
+  ],
+  "PC+Vega+XboxS(gpu)+Bastion": [
+   "pc-cpu",
+   "vega56",
+   "xbox-s-gpu",
+   "bastion"
+  ],
+  "Xbox S alone (cpu)": [
+   "xbox-s-cpu"
+  ]
  },
  "models": {
-  "Qwen3-14B Q4_K_M": {"layers": 40, "layer_mib": 190, "kv_kib_per_tok": 4, "hidden": 5120, "ctx": 8192},
-  "Qwen3.6-27B Q4_K_M": {"layers": 64, "layer_mib": 220, "kv_kib_per_tok": 1, "hidden": 5120, "ctx": 8192},
-  "Qwen3-32B Q4_K_M": {"layers": 64, "layer_mib": 280, "kv_kib_per_tok": 4, "hidden": 5120, "ctx": 8192},
-  "Gemma-4-26B-A4B Q4_K_M": {"layers": 30, "layer_mib": 475, "kv_kib_per_tok": 1.4, "hidden": 2816, "ctx": 8192, "active_fraction": 0.12},
-  "Qwen3.6-35B-A3B Q4_K_M": {"layers": 40, "layer_mib": 490, "kv_kib_per_tok": 0.5, "hidden": 2048, "ctx": 8192, "active_fraction": 0.06}
+  "Qwen3-14B Q4_K_M": {
+   "layers": 40,
+   "layer_mib": 190,
+   "kv_kib_per_tok": 4,
+   "hidden": 5120,
+   "ctx": 8192
+  },
+  "Qwen3.6-27B Q4_K_M": {
+   "layers": 64,
+   "layer_mib": 220,
+   "kv_kib_per_tok": 1,
+   "hidden": 5120,
+   "ctx": 8192
+  },
+  "Qwen3-32B Q4_K_M": {
+   "layers": 64,
+   "layer_mib": 280,
+   "kv_kib_per_tok": 4,
+   "hidden": 5120,
+   "ctx": 8192
+  },
+  "Gemma-4-26B-A4B Q4_K_M": {
+   "layers": 30,
+   "layer_mib": 475,
+   "kv_kib_per_tok": 1.4,
+   "hidden": 2816,
+   "ctx": 8192,
+   "active_fraction": 0.12
+  },
+  "Qwen3.6-35B-A3B Q4_K_M": {
+   "layers": 40,
+   "layer_mib": 490,
+   "kv_kib_per_tok": 0.5,
+   "hidden": 2048,
+   "ctx": 8192,
+   "active_fraction": 0.06
+  },
+  "Qwen3.6-35B-A3B IQ4_XS": {
+   "layers": 40,
+   "layer_mib": 430,
+   "kv_kib_per_tok": 0.5,
+   "hidden": 2048,
+   "ctx": 8192,
+   "active_fraction": 0.06
+  },
+  "Qwen3.6-35B-A3B Q3_K_M": {
+   "layers": 40,
+   "layer_mib": 395,
+   "kv_kib_per_tok": 0.5,
+   "hidden": 2048,
+   "ctx": 8192,
+   "active_fraction": 0.06
+  },
+  "Gemma-4-26B-A4B IQ4_XS": {
+   "layers": 30,
+   "layer_mib": 420,
+   "kv_kib_per_tok": 1.4,
+   "hidden": 2816,
+   "ctx": 8192,
+   "active_fraction": 0.12
+  }
  }
 }

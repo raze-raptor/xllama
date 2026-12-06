@@ -1,0 +1,53 @@
+# Coordinator survives worker loss
+
+**2026-12-06, [cloud] and [sim] on loopback; no console run.** Tags follow [rpc-feasibility.md](rpc-feasibility.md).
+
+## Problem
+
+At pin 8642541 the RPC client called `GGML_ABORT` on any failed exchange. A worker that died, refused the connection or answered with another protocol version killed the coordinator process ([host-experiments.md](host-experiments.md#failure-behaviour-cloud)). On top of that, `send()` without `MSG_NOSIGNAL` meant a write to a dead peer raised SIGPIPE, which killed the coordinator even where an error path existed, and would kill a Linux worker whose coordinator vanished mid-write.
+
+## Change
+
+`patches/experimental/rpc-coordinator-survives-worker-loss.patch`, applied after `rpc-server-memory-budget.patch`. Neither is in the shipping series.
+
+| File                              | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ggml/src/ggml-rpc/ggml-rpc.cpp`  | A failed connect, handshake, version check or exchange marks that connection's dispatcher failed (sticky, logged once). Later commands are not sent; their outputs are zeroed; `graph_compute` returns `GGML_STATUS_FAILED`. A process-wide failure counter rises. `get_dispatcher` replaces a failed dispatcher with a new connection, so the next model load reconnects. The counter is exported through the RPC registry's `get_proc_address` as `ggml_backend_rpc_get_failures`: no public header changes. |
+| `ggml/src/ggml-rpc/transport.cpp` | `send(..., MSG_NOSIGNAL)` where defined. Windows has no SIGPIPE, so the UWP path is unaffected.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `src/llama-context.{h,cpp}`       | A context that uses an RPC device looks up the counter at construction. When RPC devices are in use, `decode` finishes the batch (`synchronize`) before returning, checks the counter, and returns **-3** if it rose. The context then refuses further decodes with -3. Without RPC devices, nothing changes.                                                                                                                                                                                                  |
+| `common/arg.cpp`                  | An unreachable or incompatible `--rpc` server is an argument error with a message, exit code 1, instead of an abort inside the parser.                                                                                                                                                                                                                                                                                                                                                                         |
+
+Recovery contract for a caller (the xllama session layer, a future coordinator service): on -3, free the context and the model, then load again. Worker state is per connection, so the reload re-uploads weights (or hits the worker's `-c` cache). Output already returned before the failure is valid. The token in flight is never returned as zeros: the -3 arrives from the decode that lost the worker.
+
+Cost: one `synchronize` per decode when RPC is used. llama.cpp waits for the same result when the caller reads logits, so in a normal decode-then-sample loop this moves the wait earlier and adds no network round trip. It removes the overlap a caller could get by doing CPU work between `llama_decode` and `llama_get_logits`.
+
+Known limits: the counter is process-wide, so one lost link poisons every RPC-using context in the process (marked `ponytail:` in `llama-context.h`). A worker that hangs without closing the socket is not detected: there is no I/O timeout yet (backlog). Tensor-parallel `COMM_*` paths were not exercised.
+
+## Evidence
+
+| Test                                                                                                                                                 | Before                         | After                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Worker cut by the proxy after 600 requests, `llama-completion` (`qwen05-faults.json` vs scratch rerun summarised here)                               | SIGABRT, rc −6                 | rc 1, "an RPC worker was lost", printed text is an exact prefix of the reference                                                                                                                          |
+| Worker refuses connections                                                                                                                           | SIGABRT in the argument parser | rc 1, `RPC server ... is unreachable or incompatible`                                                                                                                                                     |
+| Worker killed (SIGKILL) mid-decode, `rpc-recover` ([`recover.json`](evidence/rpc-host/recover.json))                                                 | SIGPIPE, rc −13                | `llama_decode` = −3 within 80 ms of the kill; 8 tokens before it match the reference; after worker restart the same process reloads and regenerates **24/24 tokens identical** to the local CPU reference |
+| Coordinator SIGKILLed mid-decode                                                                                                                     | worker exposed to SIGPIPE      | worker alive, answers `--probe`                                                                                                                                                                           |
+| Budget scenarios rerun on the patched build ([`qwen05-budget-after-recovery-patch.json`](evidence/rpc-host/qwen05-budget-after-recovery-patch.json)) |                                | unchanged: automatic split top-1 100 %, greedy text identical; over-commit still a clean load error                                                                                                       |
+
+Reproduce (after the build in [hardware-handoff.md](hardware-handoff.md#build), both experimental patches applied):
+
+```bash
+B=build/rpc S=llama.cpp
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -I$S/include -I$S/ggml/include \
+  docs/research/distributed/evidence/rpc-recover.cpp -L$B/src -L$B/ggml/src -L$B/ggml/src/ggml-rpc \
+  -lllama -lggml -lggml-rpc -lggml-cpu -lggml-base -fopenmp -lpthread -ldl -o $B/bin/rpc-recover
+python3 scripts/rpc-recover-test.py --model qwen05-q8.gguf
+```
+
+Pass: `coordinator_rc` 0, `lost_rc` −3, `lost_is_prefix_of_ref` and `again_equals_ref` true.
+
+## Next
+
+1. I/O deadline on the client socket (`SO_RCVTIMEO`/`SO_SNDTIMEO`) so a hung, silent worker also becomes a failure. The worker's graph compute time bounds the deadline from below; it needs to be a parameter.
+2. Per-backend status instead of the process-wide counter.
+3. In xllama's `Session`, map -3 from an RPC session to "unload, reconnect, replay prompt" once a distributed session exists.
+4. Offer both patches upstream; the transport `MSG_NOSIGNAL` hunk stands on its own.
