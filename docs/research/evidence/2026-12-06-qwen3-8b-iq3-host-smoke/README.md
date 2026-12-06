@@ -17,3 +17,19 @@ What it means for the console: 3974 MB is over the 3584 MiB product gate ([uwp-c
 | 8192    | q8_0, FA |         4008 | 391    |
 
 q8_0 KV takes 273 MB off at 4096. 8192 context with q8_0 KV costs about the same as 4096 with f16. Neither is under the 3584 MiB policy gate; both are under the 4864 MB headless ceiling. Console measurement still needed.
+
+## Appliance suite, thinking off (`scripts/eval-appliance.py`, host llama-server of the pin, q8_0 KV, 4096)
+
+Raw rows: `appliance-suite-nothink.jsonl`. Greedy, `enable_thinking: false`, 4 vCPUs.
+
+| Category   |   n | Correct |
+| ---------- | --: | ------: |
+| tool_use   |  45 |      39 |
+| sysadmin   |  15 |      12 |
+| study      |  12 |      11 |
+| coding     |  25 |      13 |
+| reasoning  |  25 |      12 |
+| scheduling |  20 |       5 |
+| **all**    | 142 |  **92** |
+
+Tool calls: the server returned well-formed `tool_calls` on all 30 single-call tasks, and 27 named the expected tool. So the misses there are the model's (wrong tool, wrong date), not the parser's. Arithmetic, weekday and date-difference tasks fail mostly because thinking is off: the model answers at once and is wrong (for example `Sunday` for a date that is not one). The next run is the same suite with thinking on and a reasoning budget, which costs far more tokens per task.
