@@ -1,0 +1,4 @@
+x64/
+AppPackages/
+build.log
+*.user
