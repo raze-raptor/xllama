@@ -19,8 +19,10 @@ while hi - lo > 2000:
     lo, hi = (mid, hi) if n < target - 400 else (lo, mid)
 body = src[:lo]; cut = len(body) // 50
 doc = body[:cut] + "\n" + A + body[cut:-cut] + "\n" + B + body[-cut:]
-Q = [("Using only the document: in which data hall and row is the Orion build server? Answer in one short sentence.", ["leeds", "3"]),
-     ("Using only the document: which rack holds the Orion build server, and where is that rack? One sentence.", ["k7", "leeds"])]
+# Robust phrasings: greedy Spark echo-loops on under-specified / "step by step" 2-hop wording (seen in the
+# GPU run). Both need both facts; the cached one is worded differently so it is not a verbatim repeat.
+Q = [("Where is the Orion build server located? Give the rack, the data hall, and the row.", ["k7", "leeds", "row 3"]),
+     ("An engineer must physically visit the Orion build server. Which data hall and row should they go to, and which rack holds it?", ["leeds", "k7", "row 3"])]
 for i, (q, must) in enumerate(Q):
     # model's own template (Spark: <|User|>/<|Bot|><think>); empty think block = answer directly
     prompt = post("/apply-template", {"messages": [{"role": "user", "content": f"<document>\n{doc}\n</document>\n{q}"}]})["prompt"] + "\n</think>\n"
