@@ -1,0 +1,126 @@
+{
+ "score": 23,
+ "cases": 24,
+ "results": [
+  {
+   "prompt": "What's the weather like in Leeds right now?",
+   "verdict": "ok",
+   "seconds": 3.6
+  },
+  {
+   "prompt": "Is it raining in Glasgow?",
+   "verdict": "ok",
+   "seconds": 3.5
+  },
+  {
+   "prompt": "Set a timer for 12 minutes for the pasta.",
+   "verdict": "ok",
+   "seconds": 3.6
+  },
+  {
+   "prompt": "Remind me in half an hour, just a timer please.",
+   "verdict": "ok",
+   "seconds": 3.2
+  },
+  {
+   "prompt": "Put on some calm jazz.",
+   "verdict": "ok",
+   "seconds": 3.7
+  },
+  {
+   "prompt": "I need something upbeat, play some drum and bass",
+   "verdict": "ok",
+   "seconds": 3.7
+  },
+  {
+   "prompt": "Add dentist appointment on 2026-12-15 at 09:30 to my calendar",
+   "verdict": "ok",
+   "seconds": 4.7
+  },
+  {
+   "prompt": "Put 'Mum's birthday' in the calendar for 2027-03-02",
+   "verdict": "ok",
+   "seconds": 4.2
+  },
+  {
+   "prompt": "Find my notes about the boiler service",
+   "verdict": "ok",
+   "seconds": 3.3
+  },
+  {
+   "prompt": "Did I write anything down about the car insurance?",
+   "verdict": "ok",
+   "seconds": 3.1
+  },
+  {
+   "prompt": "Turn off the kitchen lights",
+   "verdict": "ok",
+   "seconds": 3.5
+  },
+  {
+   "prompt": "Dim the living room lights to 30 percent",
+   "verdict": "ok",
+   "seconds": 3.8
+  },
+  {
+   "prompt": "Text Sam that I'm running ten minutes late",
+   "verdict": "ok",
+   "seconds": 3.5
+  },
+  {
+   "prompt": "Message Priya: dinner at 7?",
+   "verdict": "ok",
+   "seconds": 3.6
+  },
+  {
+   "prompt": "How much is 250 euros in pounds?",
+   "verdict": "ok",
+   "seconds": 3.8
+  },
+  {
+   "prompt": "Convert 40 USD to JPY",
+   "verdict": "ok",
+   "seconds": 3.7
+  },
+  {
+   "prompt": "Lights on in the bedroom please",
+   "verdict": "ok",
+   "seconds": 3.2
+  },
+  {
+   "prompt": "Play some 80s synthpop",
+   "verdict": "ok",
+   "seconds": 3.1
+  },
+  {
+   "prompt": "What is the capital of Portugal?",
+   "verdict": "ok",
+   "seconds": 2.6
+  },
+  {
+   "prompt": "Explain in one sentence what a heat pump does.",
+   "verdict": "ok",
+   "seconds": 3.6
+  },
+  {
+   "prompt": "Thanks, that's all for now.",
+   "verdict": "ok",
+   "seconds": 3.2
+  },
+  {
+   "prompt": "Write a two-line poem about autumn.",
+   "verdict": "spurious",
+   "seconds": 3.1
+  },
+  {
+   "prompt": "What's 17 times 23?",
+   "verdict": "ok",
+   "seconds": 2.9
+  },
+  {
+   "prompt": "Who wrote Pride and Prejudice?",
+   "verdict": "ok",
+   "seconds": 3.5
+  }
+ ]
+}

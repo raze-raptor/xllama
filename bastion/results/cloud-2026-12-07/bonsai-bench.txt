@@ -1,0 +1,8 @@
+bonsai8-q1 | qwen3 8B Q1_0                  |   1.07 GiB |     8.19 B | CPU        |       4 |           pp128 |         16.01 ± 0.50 |
+bonsai8-q1 | qwen3 8B Q1_0                  |   1.07 GiB |     8.19 B | CPU        |       4 |            tg64 |          7.51 ± 0.00 |
+qwen35-4b-q4km | qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       4 |           pp128 |         91.19 ± 4.17 |
+qwen35-4b-q4km | qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       4 |            tg64 |          7.50 ± 0.29 |
+qwen3-8b-q4km | qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CPU        |       4 |           pp128 |         63.90 ± 0.61 |
+qwen3-8b-q4km | qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CPU        |       4 |            tg64 |          5.60 ± 0.17 |
+tbonsai8-q2g64 | qwen3 8B Q2_0                  |   2.15 GiB |     8.19 B | CPU        |       4 |           pp128 |         13.15 ± 0.22 |
+tbonsai8-q2g64 | qwen3 8B Q2_0                  |   2.15 GiB |     8.19 B | CPU        |       4 |            tg64 |          4.42 ± 0.09 |

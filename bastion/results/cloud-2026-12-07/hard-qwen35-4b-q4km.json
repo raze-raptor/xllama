@@ -1,0 +1,86 @@
+{
+ "score": 15,
+ "cases": 16,
+ "results": [
+  {
+   "prompt": "Today is 2026-12-07. Book 'boiler service' for next Friday at 14:00.",
+   "verdict": "ok",
+   "seconds": 18.4
+  },
+  {
+   "prompt": "Today is 2026-12-07. Put 'bins out' in the calendar for tomorrow.",
+   "verdict": "ok",
+   "seconds": 7.1
+  },
+  {
+   "prompt": "Set a timer for an hour and a quarter.",
+   "verdict": "bad_args",
+   "seconds": 3.8
+  },
+  {
+   "prompt": "Set a timer for two and a half hours.",
+   "verdict": "ok",
+   "seconds": 4.5
+  },
+  {
+   "prompt": "Turn the hallway lights on at half brightness",
+   "verdict": "ok",
+   "seconds": 7.9
+  },
+  {
+   "prompt": "Convert a thousand Swiss francs to euros",
+   "verdict": "ok",
+   "seconds": 7.7
+  },
+  {
+   "prompt": "Send a message saying I'll be home at six",
+   "verdict": "ok",
+   "seconds": 5.7
+  },
+  {
+   "prompt": "Add something to my calendar",
+   "verdict": "ok",
+   "seconds": 7.9
+  },
+  {
+   "prompt": "What's the weather?",
+   "verdict": "ok",
+   "seconds": 4.2
+  },
+  {
+   "prompt": "Is it colder in Oslo or in Helsinki right now?",
+   "verdict": "ok",
+   "seconds": 7.4
+  },
+  {
+   "prompt": "Turn off the kitchen and the bedroom lights",
+   "verdict": "ok",
+   "seconds": 11.3
+  },
+  {
+   "prompt": "Text Alex 'on my way' and start a 20 minute timer",
+   "verdict": "ok",
+   "seconds": 9.7
+  },
+  {
+   "prompt": "Have I got anything saved about the wifi password?",
+   "verdict": "ok",
+   "seconds": 4.1
+  },
+  {
+   "prompt": "What did the weather do in Leeds last Tuesday?",
+   "verdict": "ok",
+   "seconds": 4.8
+  },
+  {
+   "prompt": "Tell me a fact about the weather on Mars.",
+   "verdict": "ok",
+   "seconds": 12.2
+  },
+  {
+   "prompt": "How do you convert Celsius to Fahrenheit?",
+   "verdict": "ok",
+   "seconds": 16.1
+  }
+ ]
+}

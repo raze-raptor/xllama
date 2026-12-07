@@ -1,0 +1,10 @@
+Qwen3-8B Q4_K_M target, llama-server at the xllama pin, 4 threads, cloud Xeon (4 vCPU, AVX-512 VNNI).
+3 prompts (code, explanation, list), 160 tokens each, temperature 0, thinking off. tok/s = decode only.
+
+plain (no speculation)                                   5.31 tok/s
+--spec-type draft-simple, Qwen3-0.6B Q8_0, n-max 4       7.78 tok/s   acceptance 0.58   (+47%)
+--spec-type draft-simple, Qwen3-0.6B Q8_0, n-max 8       7.45 tok/s   acceptance 0.43   (+40%)
+--spec-type ngram-mod                                     5.24 tok/s   (no gain on fresh text)
+
+Per prompt (n-max 4): code 9.22, explanation 6.32, list 7.81 tok/s.
+Note: --draft-max is removed at this pin; --spec-type must be set or -md is loaded and ignored.

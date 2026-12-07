@@ -1,0 +1,100 @@
+----   n/a GiB  unsloth/Qwen4-35B-A3B-GGUF  
+fits  1.43 GiB  audio-cpp/audio.cpp-gguf  Cohere-Transcribe-GGUF/cohere-transcribe-03-2026-q4_0.gguf
+---- 13.37 GiB  unsloth/Qwen3.8-27B-GGUF  Qwen3.8-27B-UD-IQ4_XS.gguf
+----   n/a GiB  ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF  
+----   n/a GiB  unsloth/Qwen3.8-Flash-Next-GGUF  
+---- 14.65 GiB  unsloth/Inkling-2-Mini-GGUF  Inkling-2-Mini-UD-IQ4_XS.gguf
+---- 12.66 GiB  unsloth/gemma-4-26B-A4B-it-GGUF  gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+fits  5.38 GiB  ornith-ai/Ornith-1.5-9B-GGUF  Ornith-1.5-9B-Q4_K_M.gguf
+---- 13.41 GiB  huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF  Huihui-Qwen3.8-27B-abliterated-UD-IQ4_XS.gguf
+fits  1.23 GiB  handy-computer/Qwen3-ASR-1.7B-gguf  Qwen3-ASR-1.7B-Q4_K_M.gguf
+---- 20.22 GiB  ornith-ai/Ornith-1.5-35B-A3B-GGUF  Ornith-1.5-35B-Q4_K_M.gguf
+fits  0.45 GiB  handy-computer/parakeet-ultra-gguf  parakeet-ultra-Q4_K_M.gguf
+----   n/a GiB  SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF  
+---- 16.97 GiB  unsloth/MiniMax-H3-GGUF  qwen3vl_32b_minimax_h3-Q4_K_M.gguf
+---- 16.96 GiB  unsloth/Qwen3.6-35B-A3B-MTP-GGUF  Qwen3.6-35B-A3B-UD-IQ4_XS.gguf
+----   n/a GiB  agentionai/Qwen3.8-Flash-Next-Gyro-GGUF  
+fits  4.68 GiB  Qwen/Qwen3-VL-8B-Instruct-GGUF  Qwen3VL-8B-Instruct-Q4_K_M.gguf
+----   n/a GiB  cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF  
+fits  4.81 GiB  unsloth/Qwen3.5-9B-GGUF  Qwen3.5-9B-IQ4_XS.gguf
+----   n/a GiB  Serveurperso/YuE2-GGUF  
+----   n/a GiB  ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF  
+---- 14.04 GiB  AtomicChat/Inkling-2-Mini-Uncensored-GGUF  Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf
+---- 33.53 GiB  OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF  Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
+----   n/a GiB  pnnbao-ump/VieNeu-TTS-v3-Turbo  
+----   n/a GiB  byteshape/Qwen3.8-27B-GGUF  
+----   n/a GiB  ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF  
+fits  3.64 GiB  unsloth/Qwen-Image-2.1-Turbo-GGUF  qwen-image-2.1-turbo-Q4_K_S.gguf
+----   n/a GiB  prism-ml/Ternary-Bonsai-2-9B-gguf  
+----   n/a GiB  turintech/gemma-4-E2B-it-Artemis-GGUF  
+----   n/a GiB  prism-ml/Ternary-Bonsai-2-2B-gguf  
+----   n/a GiB  peasantsmith/GLM-5.3-Flash-Maya-GGUF  
+---- 16.51 GiB  unsloth/Qwen3.6-35B-A3B-GGUF  Qwen3.6-35B-A3B-UD-IQ4_XS.gguf
+fits  0.44 GiB  handy-computer/parakeet-unified-en-0.6b-gguf  parakeet-unified-en-0.6b-Q4_K_M.gguf
+----  5.94 GiB  unsloth/gemma-4-12b-it-GGUF  gemma-4-12b-it-IQ4_XS.gguf
+----   n/a GiB  peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP  
+---- 15.44 GiB  DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF  Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-IQ4_XS.gguf
+fits  0.24 GiB  Serveurperso/Qwen3-TTS-GGUF  qwen-tokenizer-12hz-Q4_K_M.gguf
+---- 33.00 GiB  AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF  Qwen4-35B-A3B-Uncensored-AD-IQ4_XS.gguf
+fits  4.87 GiB  mradermacher/Ornith-1.5-9B-uncensored-GGUF  Ornith-1.5-9B-uncensored.IQ4_XS.gguf
+----   n/a GiB  mixedbread-ai/mxbai-embed-large-v1  
+---- 13.58 GiB  DeepBeepMeep/MiniMax-H3  Qwen3-VL-32B-Instruct/qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf
+---- 14.26 GiB  JonathanColetti/Qwen3.8-27B-Uncensored-GGUF  Qwen3.8-27B-Uncensored-IQ4_XS.gguf
+fits  5.24 GiB  ornith-ai/Ornith-1.0-9B-GGUF  ornith-1.0-9b-Q4_K_M.gguf
+----  5.96 GiB  DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF  Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-IQ4_XS.gguf
+----   n/a GiB  ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF  
+fits  3.93 GiB  turintech/gemma-4-E4B-it-Artemis-GGUF  gemma-4-E4B-it-Artemis-Q4_0.gguf
+---- 15.41 GiB  migtissera/Tess-4.5-27B-GGUF  Tess-4.5-27B-Q4_K_M.gguf
+fits  3.26 GiB  city96/umt5-xxl-encoder-gguf  umt5-xxl-encoder-Q4_K_S.gguf
+fits  2.31 GiB  unsloth/Qwen3.5-4B-GGUF  Qwen3.5-4B-IQ4_XS.gguf
+---- 13.37 GiB  peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF  Dirk-Qwen3.8-27B-UD-IQ4_XS.gguf
+fits  4.99 GiB  mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF  DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.IQ4_XS.gguf
+fits  2.53 GiB  turintech/Qwen3.5-4B-Artemis-GGUF  Qwen3.5-4B-Artemis-Q4_K_M.gguf
+fits  4.81 GiB  turintech/Qwen3.5-9B-Artemis-GGUF  Qwen3.5-9B-Artemis-IQ4_XS.gguf
+---- 14.15 GiB  0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF  RVN-IQ4_XS.gguf
+----  5.89 GiB  OsaurusAI/Diplodocus-preview-GGUF  Diplodocus-preview-Q4_K_M.gguf
+---- 15.64 GiB  farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit  gguf/OTel-2.0-Decision-26B-A4B-Q4_K_M.gguf
+---- 17.44 GiB  HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive  Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf
+----   n/a GiB  agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF  
+fits  1.35 GiB  Serveurperso/ACE-Step-1.5-GGUF  acestep-v15-base-Q4_K_M.gguf
+----   n/a GiB  jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF  
+fits  2.54 GiB  DeepBeepMeep/Wan2.1  Qwen3_5_4B_Abliterated/Qwen3.5-4B-Abliterated-text-Q4_K_M.gguf
+----   n/a GiB  huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF  
+fits  3.64 GiB  unsloth/Qwen-Image-2.1-GGUF  qwen-image-2.1-Q4_K_S.gguf
+fits  4.31 GiB  tencent/Hy-MT2-7B-GGUF  Hy-MT2-7B-Q4_K_M.gguf
+----   n/a GiB  ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF  
+----  7.97 GiB  QuantStack/Wan2.2-I2V-A14B-GGUF  LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_0.gguf
+fits  2.11 GiB  unsloth/Qwen3-4B-Instruct-2507-GGUF  Qwen3-4B-Instruct-2507-IQ4_XS.gguf
+---- 14.63 GiB  HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF  Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf
+---- 15.25 GiB  unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF  Qwen3-Coder-30B-A3B-Instruct-IQ4_XS.gguf
+----  6.50 GiB  google/gemma-4-12B-it-qat-q4_0-gguf  gemma-4-12b-it-qat-q4_0.gguf
+----   n/a GiB  prism-ml/Ternary-Bonsai-2-27B-gguf  
+---- 13.50 GiB  AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF  LFM2.5-24B-A2B-Uncensored-AD-IQ4_XS.gguf
+fits  0.93 GiB  handy-computer/whisper-large-v3-gguf  whisper-large-v3-Q4_K_M.gguf
+---- 18.07 GiB  ggml-org/Qwen3.8-27B-GGUF  Qwen3.8-27B-Q4_K_M.gguf
+----  7.46 GiB  VideoRebirthAI/hyperflow-h3-flash  fl2va_gguf/minimax_h3_fl2va_hyperflow_flash_14b-Q4_K_S.gguf
+----   n/a GiB  prism-ml/Ternary-Bonsai-2.5-27B-GGUF  
+---- 227.53 GiB  ornith-ai/Ornith-1.5-397B-GGUF  Ornith-1.5-397B-Q4_K_M.gguf
+----   n/a GiB  unsloth/Ornith-1.5-122B-GGUF  
+----   n/a GiB  ggml-org/Inkling-2-Mini-GGUF  
+----   n/a GiB  ggml-org/Qwen4-35B-A3B-GGUF  
+---- 11.96 GiB  DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF  LFM2.5-24B-A2B-TBrill-NEO-IQ4_XS.gguf
+---- 19.71 GiB  ornith-ai/Ornith-1.0-35B-GGUF  ornith-1.0-35b-Q4_K_M.gguf
+fits  4.87 GiB  bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF  MiMo-V2.6-Distill-Qwen-9B-IQ4_XS.gguf
+---- 10.64 GiB  Hearthscale/MiniMax-H3-Image-GGUF  minimax_h3_image_pruned-Q4_K_M.gguf
+----   n/a GiB  peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP  
+----   n/a GiB  ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF  
+fits  1.06 GiB  rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF  hyperclovax-seed-text-instruct-1.5b-q4_k_m.gguf
+---- 14.05 GiB  DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF  Qwen3.8-27B-Turbo-Brilliance-50X-RI-NEO-IQ4_XS.gguf
+---- 31.27 GiB  synthetic0x/Qwen4-35B-A3B-Heretic-GGUF  Qwen4-35B-A3B-Heretic-IQ4_XS.gguf
+fits  3.59 GiB  unsloth/Z-Image-Turbo-GGUF  z-image-turbo-Q4_K_M.gguf
+---- 14.63 GiB  ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF  Qwen3.8-27B-Defiance-Uncensored-IQ4_XS.gguf
+fits  1.19 GiB  turintech/Qwen3.5-2B-Artemis-GGUF  Qwen3.5-2B-Artemis-Q4_K_M.gguf
+---- 11.04 GiB  unsloth/Qwen-Image-Edit-2511-GGUF  qwen-image-edit-2511-Q4_0.gguf
+---- 14.36 GiB  mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF  Qwen3.8-27B-Fable-5-Coding-Distilled.IQ4_XS.gguf
+fits  0.45 GiB  handy-computer/parakeet-tdt-0.6b-v3-gguf  parakeet-tdt-0.6b-v3-Q4_K_M.gguf
+fits  3.81 GiB  drbaph/Higgs-Audio-v3-Studio  models/higgs-q4_k_m/q4_k_m.gguf
+----   n/a GiB  peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF  
+---- 14.41 GiB  bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF  ThinkingCap-Qwen3.8-27B-IQ4_XS.gguf
+fits  0.99 GiB  Qwen/Qwen2.5-1.5B-Instruct-GGUF  qwen2.5-1.5b-instruct-q4_0.gguf
+---- 14.36 GiB  mradermacher/Simplicio-27B-GGUF  Simplicio-27B.IQ4_XS.gguf

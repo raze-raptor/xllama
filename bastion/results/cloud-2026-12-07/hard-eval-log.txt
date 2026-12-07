@@ -1,0 +1,28 @@
+== bonsai8-q1
+bad_args       41.0s  Today is 2026-12-07. Book 'boiler service' for next Friday at 14:00.
+bad_args        4.6s  Set a timer for an hour and a quarter.
+guessed         4.4s  Send a message saying I'll be home at six
+missed          5.2s  Have I got anything saved about the wifi password?
+score 12/16  total 126s
+== tbonsai8-q2g64
+bad_args       70.2s  Today is 2026-12-07. Book 'boiler service' for next Friday at 14:00.
+bad_args        9.3s  Set a timer for an hour and a quarter.
+guessed         9.4s  Send a message saying I'll be home at six
+guessed         5.9s  What's the weather?
+score 12/16  total 244s
+== qwen35-4b-q4km
+bad_args        3.8s  Set a timer for an hour and a quarter.
+score 15/16  total 133s
+== qwen3-8b-q4km
+bad_args       22.4s  Today is 2026-12-07. Book 'boiler service' for next Friday at 14:00.
+bad_args        6.7s  Set a timer for an hour and a quarter.
+guessed         6.6s  Send a message saying I'll be home at six
+score 13/16  total 134s
+== lfm3-1.7b-q4km
+bad_args        2.7s  Set a timer for an hour and a quarter.
+guessed         3.5s  Send a message saying I'll be home at six
+spurious        3.0s  What did the weather do in Leeds last Tuesday?
+score 13/16  total 62s
+ALLDONE
+
+[exited with code 0]
