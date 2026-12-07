@@ -1,0 +1,326 @@
+{
+ "simulated": true,
+ "model": "qwen05-q8.gguf",
+ "ctx": 256,
+ "host": {
+  "nproc": 4
+ },
+ "scenarios": [
+  {
+   "name": "deadline-3s-hetero-slow-links",
+   "workers": [
+    {
+     "threads": 2,
+     "cpus": "0,1",
+     "mbps": 800,
+     "rtt_ms": 0.5
+    },
+    {
+     "threads": 1,
+     "cpus": "2",
+     "mbps": 800,
+     "rtt_ms": 0.5
+    },
+    {
+     "threads": 1,
+     "cpus": "3",
+     "mbps": 100,
+     "rtt_ms": 5
+    }
+   ],
+   "ngl": 99,
+   "split": "12,8,4",
+   "kld": {
+    "rc": 1,
+    "seconds": 7.13,
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:55179] compute": 28.78,
+     "RPC0[127.0.0.1:33735] compute": 24.39,
+     "RPC0[127.0.0.1:54613] compute": 156.77,
+     "CPU compute": 9.29,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:33735] model": 120.95,
+     "RPC0[127.0.0.1:54613] model": 183.3,
+     "RPC0[127.0.0.1:55179] model": 196.54,
+     "RPC0[127.0.0.1:33735] KV": 1.0,
+     "RPC0[127.0.0.1:54613] KV": 0.38
+    },
+    "tail": " llama_kv_cache: layer  13: dev = RPC1\n0.07.050.007 D llama_kv_cache: layer  14: dev = RPC1\n0.07.050.019 D llama_kv_cache: layer  15: dev = RPC1\n0.07.050.021 D llama_kv_cache: layer  16: dev = RPC1\n0.07.050.024 D llama_kv_cache: layer  17: dev = RPC1\n0.07.050.026 D llama_kv_cache: layer  18: dev = RPC1\n0.07.050.028 D llama_kv_cache: layer  19: dev = RPC1\n0.07.050.029 D llama_kv_cache: layer  20: dev = RPC1\n0.07.050.031 D llama_kv_cache: layer  21: dev = RPC2\n0.07.050.036 D llama_kv_cache: layer  22: dev = RPC2\n0.07.050.037 D llama_kv_cache: layer  23: dev = RPC2\n0.07.055.426 I llama_kv_cache: RPC0[127.0.0.1:33735] KV buffer size =     1.00 MiB\n0.07.069.025 I llama_kv_cache: RPC0[127.0.0.1:54613] KV buffer size =     0.38 MiB\n0.07.091.528 E recv failed or timed out (bytes_recv=0, size_to_recv=8)\n0.07.091.542 E RPC server 127.0.0.1:55179: ALLOC_BUFFER; connection marked failed\n0.07.091.638 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 127.0.0.1:55179, device: 0, size: 1.62 MiB -> failed\n0.07.091.654 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[127.0.0.1:55179] buffer of size 1703936\n0.07.093.151 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache\n0.07.093.168 E cmn  common_init_: failed to create context with model 'build/models/qwen05-q8.gguf'\n0.07.093.169 E cmn  common_init_: failed to create context with model 'build/models/qwen05-q8.gguf'\n0.07.093.171 E llama_perplexity: failed to create context\n"
+   },
+   "kld_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_GET_BASE": 17,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 29421,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 206138712
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_GET_BASE": 1,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 9,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 156
+     },
+     "connections": 16,
+     "down_bytes": 1008,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 287,
+     "rtt_ms": 0.5,
+     "up_bytes": 206196607,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 34,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 34,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 26152,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495,
+      "INIT_TENSOR": 17080,
+      "SET_TENSOR": 126854592
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 2,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 2,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 8,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15,
+      "INIT_TENSOR": 56,
+      "SET_TENSOR": 96
+     },
+     "connections": 16,
+     "down_bytes": 1032,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 195,
+     "rtt_ms": 0.5,
+     "up_bytes": 126898612,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 34,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 17,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 32690,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 528,
+      "INIT_TENSOR": 6710,
+      "SET_TENSOR": 5698669,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 2,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 10,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 16,
+      "INIT_TENSOR": 22,
+      "SET_TENSOR": 2,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 17,
+     "down_bytes": 1109,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 70,
+     "rtt_ms": 5.0,
+     "up_bytes": 5739194,
+     "upstream_failures": 0
+    }
+   ],
+   "gen": {
+    "rc": 1,
+    "seconds": 7.15,
+    "text": "",
+    "offloaded": "25/25",
+    "buffers_mib": {
+     "RPC0[127.0.0.1:41517] compute": 60.55,
+     "RPC0[127.0.0.1:42615] compute": 51.79,
+     "RPC0[127.0.0.1:34273] compute": 316.55,
+     "CPU compute": 21.58,
+     "CPU_Mapped model": 137.94,
+     "RPC0[127.0.0.1:34273] model": 183.3,
+     "RPC0[127.0.0.1:41517] model": 196.54,
+     "RPC0[127.0.0.1:42615] model": 120.95,
+     "RPC0[127.0.0.1:34273] KV": 1.5,
+     "RPC0[127.0.0.1:41517] KV": 6.5
+    },
+    "tail": "kv_cache: layer  13: dev = RPC1\n0.07.058.381 D llama_kv_cache: layer  14: dev = RPC1\n0.07.058.383 D llama_kv_cache: layer  15: dev = RPC1\n0.07.058.384 D llama_kv_cache: layer  16: dev = RPC1\n0.07.058.386 D llama_kv_cache: layer  17: dev = RPC1\n0.07.058.388 D llama_kv_cache: layer  18: dev = RPC1\n0.07.058.390 D llama_kv_cache: layer  19: dev = RPC1\n0.07.058.392 D llama_kv_cache: layer  20: dev = RPC1\n0.07.058.393 D llama_kv_cache: layer  21: dev = RPC2\n0.07.058.396 D llama_kv_cache: layer  22: dev = RPC2\n0.07.058.398 D llama_kv_cache: layer  23: dev = RPC2\n0.07.071.807 I llama_kv_cache: RPC0[127.0.0.1:34273] KV buffer size =     1.50 MiB\n0.07.077.565 I llama_kv_cache: RPC0[127.0.0.1:41517] KV buffer size =     6.50 MiB\n0.07.098.174 E recv failed or timed out (bytes_recv=0, size_to_recv=8)\n0.07.098.192 E RPC server 127.0.0.1:42615: ALLOC_BUFFER; connection marked failed\n0.07.098.260 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 127.0.0.1:42615, device: 0, size: 4.00 MiB -> failed\n0.07.098.275 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[127.0.0.1:42615] buffer of size 4194304\n0.07.099.331 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache\n0.07.099.355 E cmn  common_init_: failed to create context with model 'build/models/qwen05-q8.gguf'\n0.07.099.356 E cmn  common_init_: failed to create context with model 'build/models/qwen05-q8.gguf'\n0.07.099.358 E llama_completion: error: unable to create context\n",
+    "same_text_as_reference": false
+   },
+   "gen_traffic": [
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 34,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 34,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 29421,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495,
+      "INIT_TENSOR": 27755,
+      "SET_TENSOR": 206138712
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 2,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 2,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 9,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15,
+      "INIT_TENSOR": 91,
+      "SET_TENSOR": 156
+     },
+     "connections": 16,
+     "down_bytes": 1048,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 291,
+     "rtt_ms": 0.5,
+     "up_bytes": 206196676,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_GET_BASE": 17,
+      "DEVICE_COUNT": 9,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 26152,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 495,
+      "INIT_TENSOR": 17080,
+      "SET_TENSOR": 126854592
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_GET_BASE": 1,
+      "DEVICE_COUNT": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 8,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 15,
+      "INIT_TENSOR": 56,
+      "SET_TENSOR": 96
+     },
+     "connections": 16,
+     "down_bytes": 992,
+     "dropped": false,
+     "mbps": 800.0,
+     "requests": 191,
+     "rtt_ms": 0.5,
+     "up_bytes": 126898543,
+     "upstream_failures": 0
+    },
+    {
+     "cmd_bytes": {
+      "ALLOC_BUFFER": 42,
+      "BUFFER_CLEAR": 18,
+      "BUFFER_GET_BASE": 34,
+      "DEVICE_COUNT": 9,
+      "FREE_BUFFER": 17,
+      "GET_ALIGNMENT": 13,
+      "GET_ALLOC_SIZE": 32690,
+      "GET_DEVICE_MEMORY": 130,
+      "GET_MAX_SIZE": 13,
+      "HELLO": 528,
+      "INIT_TENSOR": 6710,
+      "SET_TENSOR": 4839887,
+      "SET_TENSOR_HASH": 321
+     },
+     "cmd_count": {
+      "ALLOC_BUFFER": 2,
+      "BUFFER_CLEAR": 1,
+      "BUFFER_GET_BASE": 2,
+      "DEVICE_COUNT": 1,
+      "FREE_BUFFER": 1,
+      "GET_ALIGNMENT": 1,
+      "GET_ALLOC_SIZE": 10,
+      "GET_DEVICE_MEMORY": 10,
+      "GET_MAX_SIZE": 1,
+      "HELLO": 16,
+      "INIT_TENSOR": 22,
+      "SET_TENSOR": 2,
+      "SET_TENSOR_HASH": 1
+     },
+     "connections": 17,
+     "down_bytes": 1109,
+     "dropped": false,
+     "mbps": 100.0,
+     "requests": 70,
+     "rtt_ms": 5.0,
+     "up_bytes": 4880412,
+     "upstream_failures": 0
+    }
+   ]
+  }
+ ],
+ "reference": {
+  "kld_base": {
+   "rc": 0,
+   "seconds": 44.17,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 305.76,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 3.0
+   }
+  },
+  "gen": {
+   "rc": 0,
+   "seconds": 1.74,
+   "text": "Explain in two sentences why the sky is blue. The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. These particles, called aerosols, scatter the blue light from the\n\n",
+   "prompt_tok_s": 108.21,
+   "gen_tok_s": 24.66,
+   "offloaded": "0/25",
+   "buffers_mib": {
+    "CPU compute": 613.04,
+    "CPU_Mapped model": 638.74,
+    "CPU KV": 12.0
+   }
+  }
+ }
+}

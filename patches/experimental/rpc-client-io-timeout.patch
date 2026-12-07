@@ -1,0 +1,61 @@
+xllama patch, experimental distributed lane only (docs/research/distributed/coordinator-recovery.md).
+Apply after rpc-coordinator-survives-worker-loss.patch.
+
+GGML_RPC_TIMEOUT_MS (unset or 0 keeps the upstream blocking behaviour) sets
+SO_RCVTIMEO and SO_SNDTIMEO on every client socket before connect, which on Linux
+also bounds connect(). A worker that hangs with its socket open then fails the
+exchange, and the recovery patch turns that into llama_decode -3. The deadline must
+exceed the slowest graph compute and the largest buffer allocation the worker
+performs, since GET_TENSOR and ALLOC_BUFFER wait for them. Upstream candidate.
+
+--- a/ggml/src/ggml-rpc/transport.cpp
++++ b/ggml/src/ggml-rpc/transport.cpp
+@@ -582,7 +582,7 @@
+         size_t size_to_recv = std::min(size - bytes_recv, MAX_CHUNK_SIZE);
+         ssize_t n = recv(fd, (char *)data + bytes_recv, size_to_recv, 0);
+         if (n < 0) {
+-            LOG_ERROR("recv failed (bytes_recv=%zu, size_to_recv=%zu)\n",
++            LOG_ERROR("recv failed or timed out (bytes_recv=%zu, size_to_recv=%zu)\n",
+                            bytes_recv, size_to_recv);
+             return false;
+         }
+@@ -712,6 +712,28 @@
+     return ret == 0;
+ }
+ 
++// xllama: client I/O deadline. GGML_RPC_TIMEOUT_MS (unset or 0 = block forever, the
++// upstream behaviour) bounds every send and recv on a client socket, and connect() on
++// Linux. A worker that hangs without closing the socket then fails the exchange like a
++// lost one. The deadline must exceed the slowest graph compute the worker runs, because
++// GET_TENSOR waits for it.
++static bool set_io_timeout(sockfd_t sockfd) {
++    const char * env = std::getenv("GGML_RPC_TIMEOUT_MS");
++    const long ms = env ? std::strtol(env, nullptr, 10) : 0;
++    if (ms <= 0) {
++        return true;
++    }
++#ifdef _WIN32
++    DWORD tv = (DWORD) ms;
++#else
++    struct timeval tv;
++    tv.tv_sec = ms / 1000;
++    tv.tv_usec = (ms % 1000) * 1000;
++#endif
++    return setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof(tv)) == 0 &&
++           setsockopt(sockfd, SOL_SOCKET, SO_SNDTIMEO, (const char *)&tv, sizeof(tv)) == 0;
++}
++
+ static bool set_reuse_addr(sockfd_t sockfd) {
+     int flag = 1;
+     int ret = setsockopt(sockfd, SOL_SOCKET, SO_REUSEADDR, (char *)&flag, sizeof(int));
+@@ -768,6 +790,10 @@
+         LOG_ERROR("Failed to set TCP_NODELAY\n");
+         return nullptr;
+     }
++    if (!set_io_timeout(sockfd)) {
++        LOG_ERROR("Failed to set GGML_RPC_TIMEOUT_MS socket deadline\n");
++        return nullptr;
++    }
+     struct sockaddr_in addr;
+     addr.sin_family = AF_INET;
+     addr.sin_port = htons(port);

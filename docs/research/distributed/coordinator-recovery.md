@@ -21,7 +21,7 @@ Recovery contract for a caller (the xllama session layer, a future coordinator s
 
 Cost: one `synchronize` per decode when RPC is used. llama.cpp waits for the same result when the caller reads logits, so in a normal decode-then-sample loop this moves the wait earlier and adds no network round trip. It removes the overlap a caller could get by doing CPU work between `llama_decode` and `llama_get_logits`.
 
-Known limits: the counter is process-wide, so one lost link poisons every RPC-using context in the process (marked `ponytail:` in `llama-context.h`). A worker that hangs without closing the socket is not detected: there is no I/O timeout yet (backlog). Tensor-parallel `COMM_*` paths were not exercised.
+Known limits: the counter is process-wide, so one lost link poisons every RPC-using context in the process (marked `ponytail:` in `llama-context.h`). A worker that hangs without closing the socket is detected only with the I/O deadline below. Tensor-parallel `COMM_*` paths were not exercised.
 
 ## Evidence
 
@@ -45,9 +45,28 @@ python3 scripts/rpc-recover-test.py --model qwen05-q8.gguf
 
 Pass: `coordinator_rc` 0, `lost_rc` −3, `lost_is_prefix_of_ref` and `again_equals_ref` true.
 
+## Hung workers: client I/O deadline
+
+`patches/experimental/rpc-client-io-timeout.patch`, applied third. `GGML_RPC_TIMEOUT_MS` sets `SO_RCVTIMEO` and `SO_SNDTIMEO` on every client socket before `connect`. Unset or 0 keeps the upstream behaviour (block forever). A timed-out read or write fails the exchange, and the recovery path above turns it into `llama_decode` −3. Worker sockets are not given a deadline: an idle coordinator between requests is normal.
+
+| Test **[cloud]/[sim]**                                                                                                                     | Result                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Worker frozen with SIGSTOP mid-decode, socket left open, deadline 3 s ([`recover-hang-3s.json`](evidence/rpc-host/recover-hang-3s.json))   | −3 after **3.27 s**; 8 tokens before it match the reference; after worker restart the same process regenerates 24/24 identical tokens                                                                                                   |
+| Same, no deadline ([`recover-hang-no-deadline.json`](evidence/rpc-host/recover-hang-no-deadline.json))                                     | coordinator still blocked after 45 s, killed by the harness: the failure the patch exists for                                                                                                                                           |
+| Worker SIGKILLed, deadline 3 s ([`recover-kill-3s.json`](evidence/rpc-host/recover-kill-3s.json))                                          | −3 after 0.05 s; the deadline does not slow detection of a closed socket                                                                                                                                                                |
+| Deadline 3 s, 3 workers on shaped links (one at 100 Mbit/s, 5 ms) ([`qwen05-deadline-3s.json`](evidence/rpc-host/qwen05-deadline-3s.json)) | no false timeout: top-1 100 %, mean KLD 0, greedy text identical, 6.5 tok/s                                                                                                                                                             |
+| Deadline 20 ms, same cluster ([`qwen05-deadline-20ms.json`](evidence/rpc-host/qwen05-deadline-20ms.json))                                  | `ALLOC_BUFFER` exceeds 20 ms during load; clean load failure, rc 1. A deadline set too short is an error, never a hang                                                                                                                  |
+| `connect` to an address that never answers                                                                                                 | **not run**: the cloud session's policy blocks connecting to private addresses. Source-level only (Linux applies `SO_SNDTIMEO` to `connect`; Windows does not, so on Windows connect still uses the OS SYN timeout). In the handoff, H4 |
+
+Choosing the value: it bounds the longest single wait, which is the slowest of a weight-buffer allocation, a full prefill graph on the slowest worker, or one weight-tensor upload at the link rate. For a 3 GB console share over gigabit the largest tensor upload is well under a second, but a prefill of 2048 tokens on a console CPU stage can take several seconds. Start at 30 000 ms on the LAN, then lower it from the per-stage times the handoff benchmarks record. Reproduce:
+
+```bash
+python3 scripts/rpc-recover-test.py --model qwen05-q8.gguf --mode hang --timeout-ms 3000
+```
+
 ## Next
 
-1. I/O deadline on the client socket (`SO_RCVTIMEO`/`SO_SNDTIMEO`) so a hung, silent worker also becomes a failure. The worker's graph compute time bounds the deadline from below; it needs to be a parameter.
+1. ~~Client I/O deadline~~ done (section above). Remaining: a Windows connect timeout (non-blocking connect + select), since `SO_SNDTIMEO` does not bound `connect` there.
 2. Per-backend status instead of the process-wide counter.
 3. In xllama's `Session`, map -3 from an RPC session to "unload, reconnect, replay prompt" once a distributed session exists.
 4. Offer both patches upstream; the transport `MSG_NOSIGNAL` hunk stands on its own.

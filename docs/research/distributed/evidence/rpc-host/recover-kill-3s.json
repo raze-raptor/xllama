@@ -1,0 +1,100 @@
+{
+ "mode": "kill",
+ "timeout_ms": 3000,
+ "detect_s": 0.05,
+ "coordinator_rc": 0,
+ "events": [
+  {
+   "t": 2.0,
+   "line": "KILL"
+  },
+  {
+   "t": 2.05,
+   "line": "LOST rc=-3"
+  },
+  {
+   "t": 2.05,
+   "line": "RESTART"
+  },
+  {
+   "t": 4.23,
+   "line": "{\"ref\":[576,12884,374,6303,1576,315,279,71816,315,39020,553,13673,18730,304,279,"
+  }
+ ],
+ "result": {
+  "ref": [
+   576,
+   12884,
+   374,
+   6303,
+   1576,
+   315,
+   279,
+   71816,
+   315,
+   39020,
+   553,
+   13673,
+   18730,
+   304,
+   279,
+   9237,
+   594,
+   16566,
+   13,
+   4220,
+   18730,
+   11,
+   2598,
+   48725
+  ],
+  "lost": [
+   576,
+   12884,
+   374,
+   6303,
+   1576,
+   315,
+   279,
+   71816
+  ],
+  "lost_rc": -3,
+  "again": [
+   576,
+   12884,
+   374,
+   6303,
+   1576,
+   315,
+   279,
+   71816,
+   315,
+   39020,
+   553,
+   13673,
+   18730,
+   304,
+   279,
+   9237,
+   594,
+   16566,
+   13,
+   4220,
+   18730,
+   11,
+   2598,
+   48725
+  ],
+  "again_rc": 0,
+  "lost_is_prefix_of_ref": true,
+  "again_equals_ref": true
+ },
+ "log": [
+  "llama_kv_cache: layer  21: dev = RPC0",
+  "llama_kv_cache: layer  22: dev = RPC0",
+  "llama_kv_cache: layer  23: dev = RPC0",
+  "llama_kv_cache: RPC0[127.0.0.1:60059] KV buffer size =     6.00 MiB",
+  "sched_reserve: RPC0[127.0.0.1:60059] compute buffer size =   304.27 MiB",
+  "~llama_context: RPC0[127.0.0.1:60059] compute buffer size is 304.2656 MiB, matches expectation of 304.2656 MiB"
+ ]
+}

@@ -14,13 +14,14 @@ git submodule update --init --recursive
 ./scripts/apply-llama-patches.sh
 git -C llama.cpp apply ../patches/experimental/rpc-server-memory-budget.patch   # RPC lane only
 git -C llama.cpp apply ../patches/experimental/rpc-coordinator-survives-worker-loss.patch
+git -C llama.cpp apply ../patches/experimental/rpc-client-io-timeout.patch
 cmake -S llama.cpp -B build/rpc -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
   -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_RPC=ON -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_TESTS=OFF \
   -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_CURL=OFF
 cmake --build build/rpc --target ggml-rpc-server llama-perplexity llama-completion llama-bench -j"$(nproc)"
 ```
 
-Windows PC (Vega 56): same CMake options plus `-DGGML_VULKAN=ON` (Vulkan SDK installed), built with MSVC or clang-cl from a Developer prompt. All machines must build the **same commit with the same patches** (numbered series plus both experimental patches): the RPC handshake is version-checked and a mismatch aborts the coordinator.
+Windows PC (Vega 56): same CMake options plus `-DGGML_VULKAN=ON` (Vulkan SDK installed), built with MSVC or clang-cl from a Developer prompt. All machines must build the **same commit with the same patches** (numbered series plus the three experimental patches, in order): the RPC handshake is version-checked and a mismatch aborts the coordinator.
 
 Expected outputs: `build/rpc/bin/{ggml-rpc-server,llama-perplexity,llama-completion,llama-bench}` (`.exe` on Windows).
 
@@ -94,6 +95,8 @@ python3 scripts/rpc-recover-test.py --model qwen05-q8.gguf   # loopback first, a
 ```
 
 Then by hand over the LAN: start `llama-completion ... --rpc <bastion-IP>:50052 -ngl 99 -n 400`, stop Bastion's worker with Ctrl-C mid-generation. Expected: the coordinator prints `an RPC worker was lost` and exits with rc 1, not SIGABRT; restart the worker and rerun H2, which must pass unchanged. Also stop the coordinator with Ctrl-C mid-generation and check Bastion's worker still answers `--probe`.
+
+Hung worker over the LAN: run the coordinator with `GGML_RPC_TIMEOUT_MS=30000`, then freeze Bastion's worker mid-generation with `kill -STOP <pid>`. Expected: `recv failed or timed out` and `an RPC worker was lost` after about 30 s, coordinator rc 1. `kill -CONT` or kill and restart the worker before rerunning H2. Connect deadline (could not be tested in the cloud): with the worker stopped and Bastion's port firewalled to DROP, `GGML_RPC_TIMEOUT_MS=2000 llama-completion ... --rpc <bastion-IP>:50052` should fail in about 2 s from Linux/WSL; from native Windows expect the OS SYN timeout (about 21 s) instead.
 
 ## Console: DC-1 network survey only
 

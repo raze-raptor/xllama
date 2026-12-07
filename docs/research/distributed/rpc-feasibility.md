@@ -40,13 +40,14 @@ Evidence tags used on this page and the other December pages:
 
 ## Minimum modifications, ranked
 
-| Change                                                       | Where                                                 | Status                                                    |
-| ------------------------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------- |
-| Worker memory budget                                         | `patches/experimental/rpc-server-memory-budget.patch` | Done, tested **[cloud]**                                  |
-| Coordinator survives a lost or mismatched worker             | llama.cpp client (`RPC_STATUS_ASSERT`)                | Not started. Upstream candidate.                          |
-| Stoppable server loop (suspend, exit on flag removal)        | `ggml_backend_rpc_start_server` has no stop handle    | Not started. Needed before any UWP worker.                |
-| Worker refuses, rather than asserts on, an unsupported graph | `rpc_server::graph_compute`                           | Not started. Upstream candidate.                          |
-| Worker-side scheduler device for D3D12+CPU                   | `src/bridge/`                                         | Designed ([xbox-worker-design.md](xbox-worker-design.md)) |
-| Allowlist of client addresses                                | worker accept loop                                    | Designed ([security.md](security.md))                     |
+| Change                                                       | Where                                                 | Status                                                                                                        |
+| ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Worker memory budget                                         | `patches/experimental/rpc-server-memory-budget.patch` | Done, tested **[cloud]**                                                                                      |
+| Coordinator survives a lost or mismatched worker             | llama.cpp client, `llama_context`, transport          | Done, tested **[cloud]** ([coordinator-recovery.md](coordinator-recovery.md))                                 |
+| Client I/O deadline for a hung worker                        | transport (`GGML_RPC_TIMEOUT_MS`)                     | Done, tested **[cloud]** ([coordinator-recovery.md](coordinator-recovery.md#hung-workers-client-io-deadline)) |
+| Stoppable server loop (suspend, exit on flag removal)        | `ggml_backend_rpc_start_server` has no stop handle    | Not started. Needed before any UWP worker.                                                                    |
+| Worker refuses, rather than asserts on, an unsupported graph | `rpc_server::graph_compute`                           | Not started. Upstream candidate.                                                                              |
+| Worker-side scheduler device for D3D12+CPU                   | `src/bridge/`                                         | Designed ([xbox-worker-design.md](xbox-worker-design.md))                                                     |
+| Allowlist of client addresses                                | worker accept loop                                    | Designed ([security.md](security.md))                                                                         |
 
 Security posture is unchanged from [security.md](security.md): the protocol has no authentication or encryption, upstream calls it unsafe on untrusted networks, and nothing here changes that.

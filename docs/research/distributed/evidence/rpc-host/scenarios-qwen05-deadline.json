@@ -1,0 +1,27 @@
+[
+ {
+  "name": "deadline-3s-hetero-slow-links",
+  "ngl": 99,
+  "split": "12,8,4",
+  "workers": [
+   {
+    "threads": 2,
+    "cpus": "0,1",
+    "mbps": 800,
+    "rtt_ms": 0.5
+   },
+   {
+    "threads": 1,
+    "cpus": "2",
+    "mbps": 800,
+    "rtt_ms": 0.5
+   },
+   {
+    "threads": 1,
+    "cpus": "3",
+    "mbps": 100,
+    "rtt_ms": 5
+   }
+  ]
+ }
+]
