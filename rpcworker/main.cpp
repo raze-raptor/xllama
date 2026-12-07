@@ -29,7 +29,7 @@ using namespace Windows::UI::Core;
 
 static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
     std::map<std::string, std::string> kv = {
-        {"endpoint", "0.0.0.0:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}};
+        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}};
     std::ifstream f(path);
     for (std::string line; std::getline(f, line);) {
         auto eq = line.find('=');
@@ -62,6 +62,10 @@ struct View : implements<View, IFrameworkView> {
             auto d = ggml_backend_dev_get(i);
             fprintf(stderr, "[rpcworker] device %zu: %s (%s)\n", i, ggml_backend_dev_name(d), ggml_backend_dev_description(d));
         }
+        if (cfg["allow"].empty()) {
+            // Fail closed: never listen without an explicit client allowlist (no cfg file = no server).
+            fprintf(stderr, "[rpcworker] no allow= in rpcworker.cfg -> not listening\n");
+        } else {
         std::string ep = cfg["endpoint"];
         size_t threads = std::stoul(cfg["threads"]);
         std::thread([ep, threads] {
@@ -69,6 +73,7 @@ struct View : implements<View, IFrameworkView> {
             ggml_backend_rpc_start_server(ep.c_str(), nullptr, threads, 1, &dev);
             fprintf(stderr, "[rpcworker] server loop returned (bind/accept failure)\n");
         }).detach();
+        }
         CoreWindow::GetForCurrentThread().Activate();
         CoreWindow::GetForCurrentThread().Dispatcher().ProcessEvents(CoreProcessEventsOption::ProcessUntilQuit);
     }

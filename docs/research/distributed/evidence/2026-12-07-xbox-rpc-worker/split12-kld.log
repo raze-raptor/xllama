@@ -1,0 +1,83 @@
+0.00.246.953 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 12, abort
+0.00.321.858 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.13.840.487 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 4096
+0.14.013.311 I cmn          init: llama threadpool init, n_threads = 4
+0.14.140.975 I 
+0.14.141.023 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.14.146.912 I kl_divergence: computing over 9 chunks, n_ctx=128, batch_size=2048, n_seq=16
+0.37.804.390 I kl_divergence: 23.66 seconds per pass - ETA 0.22 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1       2.7025 ±    0.7792      -0.00118 ±    0.00410       0.00045 ±    0.00011     0.527 ±  0.107 %    100.000 ±  0.000 %
+   2       2.1030 ±    0.3548       0.00007 ±    0.00247       0.00042 ±    0.00008     0.629 ±  0.111 %    100.000 ±  0.000 %
+   3       2.2070 ±    0.3304      -0.00113 ±    0.00200       0.00043 ±    0.00006     0.663 ±  0.091 %    100.000 ±  0.000 %
+   4       2.9934 ±    0.4581      -0.00027 ±    0.00177       0.00047 ±    0.00006     0.614 ±  0.077 %    99.603 ±  0.397 %
+   5       3.7028 ±    0.5713       0.00061 ±    0.00157       0.00048 ±    0.00005     0.558 ±  0.068 %    99.365 ±  0.448 %
+   6       4.1939 ±    0.6291       0.00012 ±    0.00144       0.00045 ±    0.00004     0.520 ±  0.061 %    98.942 ±  0.527 %
+   7       4.5488 ±    0.6450      -0.00030 ±    0.00136       0.00047 ±    0.00004     0.489 ±  0.056 %    98.866 ±  0.505 %
+   8       5.5296 ±    0.7647      -0.00096 ±    0.00138       0.00050 ±    0.00004     0.494 ±  0.052 %    98.810 ±  0.484 %
+   9       5.8303 ±    0.7579      -0.00144 ±    0.00138       0.00053 ±    0.00004     0.547 ±  0.056 %    98.765 ±  0.464 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   5.830350 ±   0.757939
+Mean PPL(base)                :   5.838753 ±   0.759723
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.99%
+Mean ln(PPL(Q)/PPL(base))     :  -0.001440 ±   0.001378
+Mean PPL(Q)/PPL(base)         :   0.998561 ±   0.001376
+Mean PPL(Q)-PPL(base)         :  -0.008403 ±   0.008204
+
+====== KL divergence statistics ======
+Mean    KLD:   0.000534 ±   0.000035
+Maximum KLD:   0.005480
+99.9%   KLD:   0.005170
+99.0%   KLD:   0.003738
+95.0%   KLD:   0.002170
+90.0%   KLD:   0.001665
+Median  KLD:   0.000083
+10.0%   KLD:  -0.000000
+ 5.0%   KLD:  -0.000001
+ 1.0%   KLD:  -0.000012
+ 0.1%   KLD:  -0.000031
+Minimum KLD:  -0.000039
+
+====== Token probability statistics ======
+Mean    Δp:  0.013 ± 0.023 %
+Maximum Δp:  3.472%
+99.9%   Δp:  3.324%
+99.0%   Δp:  2.085%
+95.0%   Δp:  0.581%
+90.0%   Δp:  0.281%
+75.0%   Δp:  0.018%
+Median  Δp:  0.000%
+25.0%   Δp: -0.020%
+10.0%   Δp: -0.211%
+ 5.0%   Δp: -0.620%
+ 1.0%   Δp: -1.636%
+ 0.1%   Δp: -3.962%
+Minimum Δp: -4.663%
+RMS Δp    :  0.547 ± 0.056 %
+Same top p: 98.765 ± 0.464 %
+
+	Command being timed: "./build/rpc/bin/llama-perplexity -m models/qwen05-q8.gguf --rpc 192.168.0.141:50052 -ngl 12 -f runs/ref.txt -c 128 -t 4 --kl-divergence-base runs/base.kld --kl-divergence"
+	User time (seconds): 8.68
+	System time (seconds): 0.46
+	Percent of CPU this job got: 23%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1010212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 175104
+	Voluntary context switches: 3821
+	Involuntary context switches: 275
+	Swaps: 0
+	File system inputs: 183304
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,69 @@
+diff --git a/ggml/src/ggml-rpc/transport.cpp b/ggml/src/ggml-rpc/transport.cpp
+index 413beba..8b26191 100644
+--- a/ggml/src/ggml-rpc/transport.cpp
++++ b/ggml/src/ggml-rpc/transport.cpp
+@@ -8,6 +8,7 @@
+ #  endif
+ #  include <windows.h>
+ #  include <winsock2.h>
++#  include <ws2tcpip.h>
+ #else
+ #  include <arpa/inet.h>
+ #  include <sys/socket.h>
+@@ -17,7 +18,9 @@
+ #  include <netdb.h>
+ #  include <unistd.h>
+ #endif
++#include <algorithm>
+ #include <cstdlib>
++#include <string>
+ #include <cstring>
+ #include <mutex>
+ #include <optional>
+@@ -740,10 +743,43 @@ static bool set_reuse_addr(sockfd_t sockfd) {
+     return ret == 0;
+ }
+ 
++// GGML_RPC_ALLOW: comma-separated IPv4 addresses allowed to connect (experimental, xllama
++// distributed lane). Unset = accept anyone (stock behaviour). A rejected peer is closed and
++// the server keeps listening.
++static bool rpc_peer_allowed(const sockaddr_in & peer) {
++    const char * allow = std::getenv("GGML_RPC_ALLOW");
++    if (allow == nullptr || *allow == '\0') {
++        return true;
++    }
++    char ip[INET_ADDRSTRLEN] = {};
++    if (inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof(ip)) == nullptr) {
++        return false;
++    }
++    std::string list = std::string(",") + allow + ",";
++    list.erase(std::remove(list.begin(), list.end(), ' '), list.end());
++    return list.find(std::string(",") + ip + ",") != std::string::npos;
++}
++
+ socket_ptr socket_t::accept() {
+-    auto client_socket_fd = ::accept(pimpl->fd, NULL, NULL);
+-    if (!is_valid_fd(client_socket_fd)) {
+-        return nullptr;
++    sockfd_t client_socket_fd;
++    for (;;) {
++        sockaddr_in peer = {};
++        socklen_t peer_len = sizeof(peer);
++        client_socket_fd = ::accept(pimpl->fd, (sockaddr *) &peer, &peer_len);
++        if (!is_valid_fd(client_socket_fd)) {
++            return nullptr;
++        }
++        if (rpc_peer_allowed(peer)) {
++            break;
++        }
++        char ip[INET_ADDRSTRLEN] = "?";
++        inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof(ip));
++        LOG_INFO("[%s] rejected connection from %s (not in GGML_RPC_ALLOW)\n", __func__, ip);
++#ifdef _WIN32
++        closesocket(client_socket_fd);
++#else
++        close(client_socket_fd);
++#endif
+     }
+     if (!set_no_delay(client_socket_fd)) {
+         LOG_ERROR("Failed to set TCP_NODELAY\n");
