@@ -48,3 +48,28 @@ Continues `../2026-12-07-xbox-rpc-worker/`. Citadel did no work; the PC built an
   - **Load** (first 160 s): ~496 MB swapped in, **~673 MB swapped out** (to zram).
   - **Serving** (~107 s): ~67 MB in / **~37 MB out**; minimum available RAM **5,596 MB**; swap in use at the end 1,919 MB.
 - **Verdict:** the model loads and serves reliably across both machines without exhausting Bastion's RAM. It is **not a zero-swap fit**: `swappiness=100` + zram moves idle memory out while 6.6 GB of weights stream through the page cache at load, and a trickle continues while serving.
+
+## 4. Native long context: Spark-X2.6-4B over the split, 32K
+- **Model:** `XHToken/Spark-X2.6-4B-GGUF` `Spark-X2.6-4B-Q4_K_M.gguf`, 3,543,441,312 bytes, SHA-256 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`.
+  - Architecture `spark2_5` (supported at the pin: `LLM_ARCH_SPARK2_5`). `n_ctx_train` 1,048,576.
+  - 36 blocks: sliding-window attention (window 512) in three of every four layers, full attention in every fourth.
+- **Server:** `llama-server` on 127.0.0.1, `-ngl 19 -c 32768`, f16 KV. Placement from `spark32k.log`: blocks **0–17 on Bastion**, **18–35 + output (layer 36) on RPC0**. Ready after 66 s.
+- **Cache allocation per device:**
+  - Full-attention KV: Bastion **512 MiB**, Xbox **640 MiB**.
+  - Sliding-window KV: Bastion 56 MiB, Xbox 52 MiB.
+  - Compute buffers: Bastion 118 MiB, Xbox 103 MiB.
+- **Probe** (`scripts/rpc-longctx-probe.py`, `spark32k-probe.jsonl`):
+  - Filler is real `llama.cpp/src/*.cpp` source.
+  - Fact A ("Orion is in rack K7") sits about 2% into the document; fact B ("rack K7 is in the Leeds data hall, row 3") about 98%. 88,212 characters of code separate them, and the question needs both.
+  - The prompt is rendered with the model's own template (`/apply-template`), with an empty think block.
+
+| Run | Input tokens | Evaluated | Time to first answer | Prefill | Decode | Correct |
+|---|---|---|---|---|---|---|
+| cold | **30,438** | 30,438 | **918.8 s** | 33.1 t/s | 1.58 t/s | ✔ "rack K7 … Leeds data hall, row 3" |
+| reused prefix (new question) | 30,487 | 25 (30,462 cached) | **10.4 s** | — | 1.57 t/s | ✔ |
+
+  The first line of the jsonl comes from an earlier attempt with a hand-written ChatML prompt (wrong template for this model). The client was cancelled but the server finished it. It is also correct (915.4 s) but is **not** counted.
+- **Peaks:**
+  - Bastion: llama-server RSS **4,371 MB**. This includes mapped weight pages read while uploading the Xbox share. Minimum available RAM was **2,648 MB**; swap 89 MB in / 13 MB out over the whole session (`spark32k.summary.txt`).
+  - Xbox worker: private memory **2,453 MB** (`spark32k.xbox.mon`).
+- This is **native context, not retrieval**: the whole document was in the cache. The Bastion BM25 results are recorded separately in XboxAI-Bench `CONTEXT-AND-RAG.md`.
