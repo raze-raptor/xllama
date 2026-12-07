@@ -19,6 +19,7 @@
 #include <map>
 #include <string>
 #include <thread>
+#include <vector>
 
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
@@ -30,7 +31,7 @@ using namespace Windows::UI::Core;
 
 static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
     std::map<std::string, std::string> kv = {
-        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}};
+        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}};
     std::ifstream f(path);
     for (std::string line; std::getline(f, line);) {
         auto eq = line.find('=');
@@ -40,6 +41,38 @@ static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
         kv[line.substr(0, eq)] = v;
     }
     return kv;
+}
+
+// Opt-in RAM probe (cfg: probe_mb=<upper bound MiB>). Commits + touches memory in 64 MiB steps,
+// logging the OS-reported limit, usage, and cumulative written bytes. Stops at the first
+// memory-pressure warning (AppMemoryUsageLevel High+), the first allocation failure, or the
+// upper bound, then releases everything. A limit in the log is not usable RAM; this writes to prove it.
+static void run_probe(size_t upper_mb) {
+    using Windows::System::AppMemoryUsageLevel;
+    using Windows::System::MemoryManager;
+    const size_t STEP = 64ull << 20, PAGE = 4096;
+    std::vector<void *> blocks;
+    size_t written = 0;
+    const char * stop = "upper_bound";
+    fprintf(stderr, "[probe] start upper_mb=%zu limit_mb=%llu usage_mb=%llu\n", upper_mb,
+            (unsigned long long)(MemoryManager::AppMemoryUsageLimit() >> 20),
+            (unsigned long long)(MemoryManager::AppMemoryUsage() >> 20));
+    while ((written >> 20) < upper_mb) {
+        void * p = VirtualAlloc(nullptr, STEP, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+        if (!p) { stop = "alloc_fail"; fprintf(stderr, "[probe] alloc_fail written_mb=%zu err=%lu\n", written >> 20, GetLastError()); break; }
+        for (size_t off = 0; off < STEP; off += PAGE) ((volatile char *)p)[off] = 1;
+        blocks.push_back(p);
+        written += STEP;
+        int lvl = (int)MemoryManager::AppMemoryUsageLevel();
+        fprintf(stderr, "[probe] written_mb=%zu usage_mb=%llu level=%d\n", written >> 20,
+                (unsigned long long)(MemoryManager::AppMemoryUsage() >> 20), lvl);
+        if (lvl >= (int)AppMemoryUsageLevel::High) { stop = "pressure_warning"; break; }
+    }
+    fprintf(stderr, "[probe] PEAK written_mb=%zu stop=%s limit_mb=%llu usage_mb=%llu\n", written >> 20, stop,
+            (unsigned long long)(MemoryManager::AppMemoryUsageLimit() >> 20),
+            (unsigned long long)(MemoryManager::AppMemoryUsage() >> 20));
+    for (void * p : blocks) VirtualFree(p, 0, MEM_RELEASE);
+    fprintf(stderr, "[probe] released blocks=%zu, idle\n", blocks.size());
 }
 
 struct View : implements<View, IFrameworkView> {
@@ -68,7 +101,11 @@ struct View : implements<View, IFrameworkView> {
             auto d = ggml_backend_dev_get(i);
             fprintf(stderr, "[rpcworker] device %zu: %s (%s)\n", i, ggml_backend_dev_name(d), ggml_backend_dev_description(d));
         }
-        if (cfg["allow"].empty()) {
+        size_t probe_mb = cfg["probe_mb"].empty() ? 0 : std::stoul(cfg["probe_mb"]);
+        if (probe_mb > 0) {
+            // Opt-in probe mode: measure usable RAM, keep the worker idle (no RPC server started).
+            run_probe(probe_mb);
+        } else if (cfg["allow"].empty()) {
             // Fail closed: never listen without an explicit client allowlist (no cfg file = no server).
             fprintf(stderr, "[rpcworker] no allow= in rpcworker.cfg -> not listening\n");
         } else {

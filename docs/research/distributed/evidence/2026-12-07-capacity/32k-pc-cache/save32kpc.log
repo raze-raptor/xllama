@@ -1,0 +1,5 @@
+SAVE_START 17:01:04
+{"phase": "save", "ts": "17:01:04", "prefill_tokens": 29585, "prefill_ttft_s": 2837.1, "n_saved": 29609, "n_written_bytes": 355256424, "save_ms": 1597.0, "mb_on_disk": 338.8}
+slot_sha256: 334ec54303f1be647f8942e9b9a4f9c8dbc8a197f2f26d5e605d9ba6be689c15
+slot_bytes: 355256424
+SAVE_DONE
