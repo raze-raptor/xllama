@@ -1,0 +1,60 @@
+[llama] load_tensors: offloading output layer to GPU
+[llama] load_tensors: offloading 35 repeating layers to GPU
+[llama] load_tensors: offloaded 37/37 layers to GPU
+[llama] load_tensors:          CPU model buffer size =     0.00 MiB
+[llama] load_tensors: D3D12_Weights model buffer size =     0.00 MiB
+[llama] llama_context: D3D12_Host  output buffer size =     0.50 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+[llama] sched_reserve: D3D12_Host compute buffer size =   101.03 MiB
+[llama] sched_reserve: D3D12_Host compute buffer size =   101.03 MiB
+[xllama] Session: memory estimate n_ctx=8192 (n_ctx_train 1048576) host 4730 MB (weights 3375, context 1152, compute 203), device 2211 MB, 147 MB in use
+[llama] load_tensors: layer   0 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   1 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   2 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   3 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer   4 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   5 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   6 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   7 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer   8 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer   9 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  10 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  11 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  12 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  13 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  14 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  15 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  16 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  17 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  18 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  19 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  20 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  21 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  22 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  23 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  24 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  25 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  26 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  27 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  28 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  29 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  30 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  31 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  32 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  33 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  34 assigned to device D3D12, is_swa = 1
+[llama] load_tensors: layer  35 assigned to device D3D12, is_swa = 0
+[llama] load_tensors: layer  36 assigned to device D3D12, is_swa = 0
+[xllama] d3d12: D3D12_Weights buffer 2008.2 MiB
+[llama] load_tensors: offloading output layer to GPU
+[llama] load_tensors: offloading 35 repeating layers to GPU
+[llama] load_tensors: offloaded 37/37 layers to GPU
+[llama] load_tensors:          CPU model buffer size =  1366.03 MiB
+[llama] load_tensors: D3D12_Weights model buffer size =  2008.16 MiB
+[llama] load_all_data: buffer type D3D12_Weights is not the default buffer type for device D3D12 for async uploads
+[llama] llama_context: D3D12_Host  output buffer size =     0.50 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =   288.00 MiB
+[llama] llama_kv_cache:        CPU KV buffer size =   864.00 MiB
+[xllama] d3d12: D3D12_Host buffer 101.0 MiB
+[llama] sched_reserve: D3D12_Host compute buffer size =   101.03 MiB
