@@ -1,0 +1,325 @@
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=1024 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+[rpcworker] no allow= in rpcworker.cfg -> not listening
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=1024 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+[rpcworker] no allow= in rpcworker.cfg -> not listening
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=1024 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+[rpcworker] no allow= in rpcworker.cfg -> not listening
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+Starting RPC server v8.0.1
+  endpoint       : 192.168.0.141:50052
+  local cache    : n/a
+Devices:
+  CPU: CPU (5120 MiB, 5111 MiB free)
+  transport      : TCP
+[accept] rejected connection from 192.168.0.71 (not in GGML_RPC_ALLOW)
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+Starting RPC server v8.0.1
+  endpoint       : 192.168.0.141:50052
+  local cache    : n/a
+Devices:
+  CPU: CPU (5120 MiB, 5111 MiB free)
+  transport      : TCP
+[accept] rejected connection from 192.168.0.71 (not in GGML_RPC_ALLOW)
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+Starting RPC server v8.0.1
+  endpoint       : 192.168.0.141:50052
+  local cache    : n/a
+Devices:
+  CPU: CPU (5120 MiB, 5111 MiB free)
+  transport      : TCP
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+[probe] start upper_mb=5200 limit_mb=5120 usage_mb=4
+[probe] written_mb=64 usage_mb=68 level=0
+[probe] written_mb=128 usage_mb=133 level=0
+[probe] written_mb=192 usage_mb=197 level=0
+[probe] written_mb=256 usage_mb=261 level=0
+[probe] written_mb=320 usage_mb=325 level=0
+[probe] written_mb=384 usage_mb=389 level=0
+[probe] written_mb=448 usage_mb=453 level=0
+[probe] written_mb=512 usage_mb=517 level=0
+[probe] written_mb=576 usage_mb=581 level=0
+[probe] written_mb=640 usage_mb=646 level=0
+[probe] written_mb=704 usage_mb=710 level=0
+[probe] written_mb=768 usage_mb=774 level=0
+[probe] written_mb=832 usage_mb=838 level=0
+[probe] written_mb=896 usage_mb=902 level=0
+[probe] written_mb=960 usage_mb=966 level=0
+[probe] written_mb=1024 usage_mb=1030 level=0
+[probe] written_mb=1088 usage_mb=1094 level=0
+[probe] written_mb=1152 usage_mb=1159 level=0
+[probe] written_mb=1216 usage_mb=1223 level=0
+[probe] written_mb=1280 usage_mb=1287 level=0
+[probe] written_mb=1344 usage_mb=1351 level=0
+[probe] written_mb=1408 usage_mb=1415 level=0
+[probe] written_mb=1472 usage_mb=1479 level=0
+[probe] written_mb=1536 usage_mb=1543 level=0
+[probe] written_mb=1600 usage_mb=1607 level=0
+[probe] written_mb=1664 usage_mb=1672 level=0
+[probe] written_mb=1728 usage_mb=1736 level=0
+[probe] written_mb=1792 usage_mb=1800 level=0
+[probe] written_mb=1856 usage_mb=1864 level=0
+[probe] written_mb=1920 usage_mb=1928 level=0
+[probe] written_mb=1984 usage_mb=1992 level=0
+[probe] written_mb=2048 usage_mb=2056 level=0
+[probe] written_mb=2112 usage_mb=2120 level=0
+[probe] written_mb=2176 usage_mb=2185 level=0
+[probe] written_mb=2240 usage_mb=2249 level=0
+[probe] written_mb=2304 usage_mb=2313 level=0
+[probe] written_mb=2368 usage_mb=2377 level=0
+[probe] written_mb=2432 usage_mb=2441 level=0
+[probe] written_mb=2496 usage_mb=2505 level=0
+[probe] written_mb=2560 usage_mb=2569 level=1
+[probe] written_mb=2624 usage_mb=2633 level=1
+[probe] written_mb=2688 usage_mb=2698 level=1
+[probe] written_mb=2752 usage_mb=2762 level=1
+[probe] written_mb=2816 usage_mb=2826 level=1
+[probe] written_mb=2880 usage_mb=2890 level=1
+[probe] written_mb=2944 usage_mb=2954 level=1
+[probe] written_mb=3008 usage_mb=3018 level=1
+[probe] written_mb=3072 usage_mb=3082 level=1
+[probe] written_mb=3136 usage_mb=3147 level=1
+[probe] written_mb=3200 usage_mb=3211 level=1
+[probe] written_mb=3264 usage_mb=3275 level=1
+[probe] written_mb=3328 usage_mb=3339 level=1
+[probe] written_mb=3392 usage_mb=3403 level=1
+[probe] written_mb=3456 usage_mb=3467 level=1
+[probe] written_mb=3520 usage_mb=3531 level=1
+[probe] written_mb=3584 usage_mb=3595 level=1
+[probe] written_mb=3648 usage_mb=3660 level=1
+[probe] written_mb=3712 usage_mb=3724 level=1
+[probe] written_mb=3776 usage_mb=3788 level=1
+[probe] written_mb=3840 usage_mb=3852 level=1
+[probe] written_mb=3904 usage_mb=3916 level=1
+[probe] written_mb=3968 usage_mb=3980 level=1
+[probe] written_mb=4032 usage_mb=4044 level=1
+[probe] written_mb=4096 usage_mb=4108 level=1
+[probe] written_mb=4160 usage_mb=4173 level=1
+[probe] written_mb=4224 usage_mb=4237 level=1
+[probe] written_mb=4288 usage_mb=4301 level=1
+[probe] written_mb=4352 usage_mb=4365 level=1
+[probe] written_mb=4416 usage_mb=4429 level=1
+[probe] written_mb=4480 usage_mb=4493 level=1
+[probe] written_mb=4544 usage_mb=4557 level=1
+[probe] written_mb=4608 usage_mb=4621 level=2
+[probe] PEAK written_mb=4608 stop=pressure_warning limit_mb=5120 usage_mb=4621
+[probe] released blocks=72, idle
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+Starting RPC server v8.0.1
+  endpoint       : 192.168.0.141:50052
+  local cache    : n/a
+Devices:
+  CPU: CPU (5120 MiB, 5111 MiB free)
+  transport      : TCP
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+[probe] start upper_mb=5200 limit_mb=5120 usage_mb=4
+[probe] written_mb=64 usage_mb=68 level=0
+[probe] written_mb=128 usage_mb=133 level=0
+[probe] written_mb=192 usage_mb=197 level=0
+[probe] written_mb=256 usage_mb=261 level=0
+[probe] written_mb=320 usage_mb=325 level=0
+[probe] written_mb=384 usage_mb=389 level=0
+[probe] written_mb=448 usage_mb=453 level=0
+[probe] written_mb=512 usage_mb=517 level=0
+[probe] written_mb=576 usage_mb=581 level=0
+[probe] written_mb=640 usage_mb=646 level=0
+[probe] written_mb=704 usage_mb=710 level=0
+[probe] written_mb=768 usage_mb=774 level=0
+[probe] written_mb=832 usage_mb=838 level=0
+[probe] written_mb=896 usage_mb=902 level=0
+[probe] written_mb=960 usage_mb=966 level=0
+[probe] written_mb=1024 usage_mb=1030 level=0
+[probe] written_mb=1088 usage_mb=1094 level=0
+[probe] written_mb=1152 usage_mb=1159 level=0
+[probe] written_mb=1216 usage_mb=1223 level=0
+[probe] written_mb=1280 usage_mb=1287 level=0
+[probe] written_mb=1344 usage_mb=1351 level=0
+[probe] written_mb=1408 usage_mb=1415 level=0
+[probe] written_mb=1472 usage_mb=1479 level=0
+[probe] written_mb=1536 usage_mb=1543 level=0
+[probe] written_mb=1600 usage_mb=1607 level=0
+[probe] written_mb=1664 usage_mb=1672 level=0
+[probe] written_mb=1728 usage_mb=1736 level=0
+[probe] written_mb=1792 usage_mb=1800 level=0
+[probe] written_mb=1856 usage_mb=1864 level=0
+[probe] written_mb=1920 usage_mb=1928 level=0
+[probe] written_mb=1984 usage_mb=1992 level=0
+[probe] written_mb=2048 usage_mb=2056 level=0
+[probe] written_mb=2112 usage_mb=2120 level=0
+[probe] written_mb=2176 usage_mb=2185 level=0
+[probe] written_mb=2240 usage_mb=2249 level=0
+[probe] written_mb=2304 usage_mb=2313 level=0
+[probe] written_mb=2368 usage_mb=2377 level=0
+[probe] written_mb=2432 usage_mb=2441 level=0
+[probe] written_mb=2496 usage_mb=2505 level=0
+[probe] written_mb=2560 usage_mb=2569 level=0
+[probe] written_mb=2624 usage_mb=2633 level=0
+[probe] written_mb=2688 usage_mb=2698 level=0
+[probe] written_mb=2752 usage_mb=2762 level=0
+[probe] written_mb=2816 usage_mb=2826 level=0
+[probe] written_mb=2880 usage_mb=2890 level=0
+[probe] written_mb=2944 usage_mb=2954 level=0
+[probe] written_mb=3008 usage_mb=3018 level=0
+[probe] written_mb=3072 usage_mb=3082 level=0
+[probe] written_mb=3136 usage_mb=3146 level=0
+[probe] written_mb=3200 usage_mb=3211 level=0
+[probe] written_mb=3264 usage_mb=3275 level=0
+[probe] written_mb=3328 usage_mb=3339 level=0
+[probe] written_mb=3392 usage_mb=3403 level=0
+[probe] written_mb=3456 usage_mb=3467 level=0
+[probe] written_mb=3520 usage_mb=3531 level=0
+[probe] written_mb=3584 usage_mb=3595 level=0
+[probe] written_mb=3648 usage_mb=3659 level=0
+[probe] written_mb=3712 usage_mb=3724 level=0
+[probe] written_mb=3776 usage_mb=3788 level=0
+[probe] written_mb=3840 usage_mb=3852 level=0
+[probe] written_mb=3904 usage_mb=3916 level=0
+[probe] written_mb=3968 usage_mb=3980 level=0
+[probe] written_mb=4032 usage_mb=4044 level=0
+[probe] written_mb=4096 usage_mb=4108 level=0
+[probe] written_mb=4160 usage_mb=4173 level=0
+[probe] written_mb=4224 usage_mb=4237 level=0
+[probe] written_mb=4288 usage_mb=4301 level=0
+[probe] written_mb=4352 usage_mb=4365 level=0
+[probe] written_mb=4416 usage_mb=4429 level=0
+[probe] written_mb=4480 usage_mb=4493 level=0
+[probe] written_mb=4544 usage_mb=4557 level=0
+[probe] written_mb=4608 usage_mb=4621 level=0
+[probe] written_mb=4672 usage_mb=4686 level=0
+[probe] written_mb=4736 usage_mb=4750 level=0
+[probe] written_mb=4800 usage_mb=4814 level=0
+[probe] written_mb=4864 usage_mb=4878 level=0
+[probe] written_mb=4928 usage_mb=4942 level=0
+[probe] written_mb=4992 usage_mb=5006 level=0
+[probe] written_mb=5056 usage_mb=5070 level=0
+[probe] alloc_fail written_mb=5056 err=1455
+[probe] PEAK written_mb=5056 stop=alloc_fail limit_mb=5120 usage_mb=5070
+[probe] released blocks=79, idle

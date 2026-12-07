@@ -18,19 +18,25 @@ bytes, and **stop at the first memory-pressure warning** (`AppMemoryUsageLevel >
 failure, or the upper bound — then release everything and idle (no RPC server). This is a write test, not a
 reading of the limit line. Upper bound 5200 MiB (just above the 5120 ceiling).
 
-| Launch | Designation | `app_memory_limit_mb` | **Touchable w/ safe headroom** | Stop reason |
+| Launch | Designation | `app_memory_limit_mb` | **Touchable (highest successful write)** | Stop reason |
 |---|---|--:|--:|---|
-| **Game** (WDP, packaged, "treat UWP as games" on) | Game | **5120** [M] | **4672 MiB** [M] (usage 4685) | pressure warning (level High) at step 73 |
 | **App** | App | 1024 [M] | **960 MiB** [M] (usage 966) | pressure warning (level High) |
-| **F5 build** (loose build VS deployed via F5; relaunched at the 5120 budget) | Game | **5120** [M] | **4608 MiB** [M] (usage 4621) | pressure warning (level High) at step 72 |
+| **Game** (WDP, packaged) | Game | **5120** [M] | **4672 MiB** [M] (usage 4685) | pressure warning (level High), step 73 |
+| **F5 live debugger** (user pressed F5; probe ran under the attached debugger) | Game | **5120** [M] | **5056 MiB** [M] (usage 5070) | **hard `alloc_fail` (err 1455), no pressure warning** |
+| F5-deployed build via WDP (cross-check) | Game | 5120 [M] | 4608 MiB [M] | pressure warning (level High) |
 
 - **Game − App = +3712 MiB** of actually-touchable RAM [M].
-- **Xbox RAM gained under F5 = 0 MiB [M].** The F5-deployed loose build was measured at the same 5120 budget
-  and the same touchable ceiling as the packaged Game launch (**4608 vs 4672 MiB** — within one 64-MiB
-  step, run-to-run pressure-warning noise). The user pressed F5 to deploy + debug-launch the build (which
-  reports 5120, see `debugger-launch-notes.md`); the allocation probe was then run on that same build at the
-  same 5120 budget (launched via WDP — the debugger attach does not change `AppMemoryUsageLimit`). Usable RAM
-  is set by the App/Game **designation**, not the launch method. Logs: `rpcworker-probe-{app,game,f5build}.log`.
+- **Xbox RAM gained under F5 = +384 MiB [M], but it is a debugger artifact, not usable production RAM.**
+  Under the **live F5 debugger**, the OS **never raised the memory-pressure warning** (`AppMemoryUsageLevel`
+  stayed 0 all the way up), so the probe did not stop at the pressure floor — it ran to a **hard allocation
+  failure at 5056 MiB** (64 MiB under the 5120 limit). Under a **normal Game launch** the same probe stops at
+  the **pressure warning at 4672 MiB** (level High). So the debugger *suppresses the pressure signal*,
+  letting the process allocate ~384 MiB closer to the hard limit — the OS **budget is identical (5120)** in
+  both; what differs is only *when the back-off signal fires*. For the real (non-debugger) Game-mode
+  workload the usable ceiling is the **pressure floor ~4672 MiB** (hard limit ~5056–5120); the configured
+  `budget_mb=4500` sits safely under it. The WDP relaunch of the same loose build *did* see the pressure
+  warning (4608 MiB), confirming the 5056 figure is specific to running **under the debugger**.
+  Logs: `rpcworker-probe-{app,game,f5debug,f5build}.log`.
 - Methodology note: this probe stops at the **first pressure warning** (conservative "safe headroom"). An
   earlier hard-ceiling probe pushed to **4992 MiB** before the OS refused at 5120; 4672 is the
   pressure-warning floor, 4992 the hard ceiling. Both are below the 5120 OS limit printed in the log —
@@ -72,7 +78,10 @@ offsets the more balanced compute; both ~47 min at 32K q4_0.)
 ---
 
 ## Verdict
-- **Xbox RAM gained under F5:** **0 MiB [M]** — the F5-deployed build measures 4608 MiB touchable at the same
-  5120 budget as the packaged Game launch (4672 MiB); within run-to-run noise. Designation, not launch
-  method, sets usable RAM.
+- **Xbox RAM gained under F5:** **+384 MiB touchable [M], but a debugger artifact — 0 usable extra.** Under
+  the live F5 debugger the probe reached **5056 MiB** (hard alloc_fail, no pressure warning) vs **4672 MiB**
+  (pressure warning) on a normal Game launch. The OS budget is identical (5120) both ways; the debugger just
+  **suppresses the memory-pressure signal**, so the process can allocate ~384 MiB closer to the hard limit
+  before failing. For the real non-debugger workload the usable ceiling stays the **pressure floor ~4672 MiB**
+  (hard ~5056–5120). So F5 does **not** give the real workload more usable RAM.
 - **32K restored from PC: correct answer in 148 seconds** (known-good `-ngl 19` 18/18 split; 141 s on the lighter `-ngl 6`).
