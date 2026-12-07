@@ -24,6 +24,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "ggml-rpc.h"
+#include "worker_gpu.h"
 
 using namespace winrt;
 using namespace Windows::ApplicationModel::Core;
@@ -31,7 +32,7 @@ using namespace Windows::UI::Core;
 
 static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
     std::map<std::string, std::string> kv = {
-        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}};
+        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}, {"device", "cpu"}};
     std::ifstream f(path);
     for (std::string line; std::getline(f, line);) {
         auto eq = line.find('=');
@@ -111,8 +112,20 @@ struct View : implements<View, IFrameworkView> {
         } else {
         std::string ep = cfg["endpoint"];
         size_t threads = std::stoul(cfg["threads"]);
-        std::thread([ep, threads] {
-            ggml_backend_dev_t dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
+        std::string device = cfg["device"];
+        std::thread([ep, threads, device] {
+            ggml_backend_dev_t dev = nullptr;
+            if (device == "d3d12") {
+                std::string err;
+                dev = worker_gpu_device_init((int)threads, err);
+                if (!dev) {
+                    fprintf(stderr, "[rpcworker] device=d3d12 init failed: %s -> not listening\n", err.c_str());
+                    return;
+                }
+                fprintf(stderr, "[rpcworker] device=d3d12: GPU+CPU worker device ready\n");
+            } else {
+                dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
+            }
             ggml_backend_rpc_start_server(ep.c_str(), nullptr, threads, 1, &dev);
             fprintf(stderr, "[rpcworker] server loop returned (bind/accept failure)\n");
         }).detach();

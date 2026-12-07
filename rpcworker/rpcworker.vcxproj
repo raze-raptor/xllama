@@ -35,8 +35,8 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated;$(ProjectDir)..\llama.cpp\ggml\include;$(ProjectDir)..\llama.cpp\ggml\src;$(ProjectDir)..\llama.cpp\ggml\src\ggml-cpu;$(ProjectDir)..\llama.cpp\ggml\src\ggml-rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>XLLAMA_UWP=1;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GGML_USE_CPU;GGML_USE_CPU_REPACK;GGML_USE_RPC;GGML_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated;$(ProjectDir)..\include;$(ProjectDir)..\src;$(ProjectDir)..\src\bridge;$(ProjectDir)..\shaders\generated;$(ProjectDir)..\llama.cpp\vendor;$(ProjectDir)..\llama.cpp\ggml\include;$(ProjectDir)..\llama.cpp\ggml\src;$(ProjectDir)..\llama.cpp\ggml\src\ggml-cpu;$(ProjectDir)..\llama.cpp\ggml\src\ggml-rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>XLLAMA_UWP=1;XLLAMA_USE_LLAMA=1;_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GGML_USE_CPU;GGML_USE_CPU_REPACK;GGML_USE_RPC;GGML_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -52,11 +52,11 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
-      <AdditionalDependencies>WindowsApp.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>WindowsApp.lib;ws2_32.lib;dxgi.lib;d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp"><LanguageStandard>stdcpp20</LanguageStandard></ClCompile>
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="..\llama.cpp\ggml\src\ggml.c" />
     <ClCompile Include="..\llama.cpp\ggml\src\ggml.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)ggml_cxx.obj</ObjectFileName></ClCompile>
     <ClCompile Include="..\llama.cpp\ggml\src\ggml-alloc.c" />
@@ -86,6 +86,25 @@
     <ClCompile Include="..\llama.cpp\ggml\src\ggml-rpc\ggml-rpc.cpp" />
     <ClCompile Include="..\llama.cpp\ggml\src\ggml-rpc\transport.cpp" />
     <ClCompile Include="..\llama.cpp\ggml\src\ggml-rpc\log.cpp" />
+    <!-- stage 2: D3D12 GPU backend (dynamic d3d12.dll; shaders prebaked to DXIL headers) -->
+    <ClCompile Include="worker_gpu.cpp" />
+    <ClCompile Include="worker_shim.cpp" />
+    <ClCompile Include="..\src\bridge\d3d12_capabilities.cpp" />
+    <ClCompile Include="..\src\bridge\d3d12_compute.cpp" />
+    <ClCompile Include="..\src\bridge\d3d12_q8_quant.cpp" />
+    <ClCompile Include="..\src\bridge\d3d12_queue_probe.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_buffers.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_device.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_graph.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_init.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_rules.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_report.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_emulation.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_stub.cpp" />
+    <ClCompile Include="..\src\bridge\ggml_d3d12_selftest.cpp" />
+    <ClCompile Include="..\src\bridge\platform.cpp" />
+    <ClCompile Include="..\src\bridge\local_knob.cpp" />
+    <ClCompile Include="..\src\bridge\utf8_utils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
