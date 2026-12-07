@@ -1,0 +1,39 @@
+# 2026-12-07: capacity test, Xbox worker as Game + Bastion (measured on hardware)
+
+Continues `../2026-12-07-xbox-rpc-worker/`. Citadel did no work; the PC built and deployed only.
+
+## 1. Worker designation and usable memory (Xbox Series S)
+- Worker package `XboxAI.RpcWorker` 0.1.0.2 (it now logs `MemoryManager.AppMemoryUsageLimit` at start). Stock xllama was not touched.
+- Dev Home → Games and apps → XboxAI RPC Worker → View details showed **App type: App** (0.1.0.2, after the upgrade). Changed it to **Game** with DevLink `press_buttons`; screenshot checked at each step.
+- The running process confirms it in `rpcworker.log`: `app_memory_limit_mb=1024` before and **`app_memory_limit_mb=5120`** after.
+- **Real allocatable memory** (`scripts/rpc-alloc-probe.py` from Bastion, ALLOC_BUFFER in one session, freed when the session closes):
+  - RPC cap 4500 MiB: 4352 MiB allocated in 256 MiB steps; the next step was refused **by the cap**.
+  - RPC cap 6000 MiB: **4992 MiB** allocated in 128 MiB steps; refused at 5120 MiB **by the OS** (Game limit).
+  - After the session: 2 MB private working set, so everything was freed.
+- **Configured cap: `budget_mb=4500`.** That leaves 492 MiB below the measured allocatable maximum and 620 MiB below the OS limit, for the process, the transport and graph spikes. The Bastion-only allowlist and fail-closed start are unchanged.
+- Note: under App, HELLO reported free 336–474 MiB (that is the real free memory, below the 1024 cap). Under Game it reports the full 4500 cap.
+
+## 2. Bastion under its normal workload (2026-12-07, before the test)
+`free -m`: total 7719, used 2588, **available 5130 MB**; swap 7955 MB total (4 GB file + 3.8 GB zram), 1060 MB already in use (mostly zram, carried over from earlier); `vmstat`: si/so 0 while idle. 6 containers running. Reserve about 1.6 GB for services → about **3.5 GB for model memory**.
+
+## 3. Model that needs both machines: Qwen3-14B Q3_K_S
+`unsloth/Qwen3-14B-GGUF` `Qwen3-14B-Q3_K_S.gguf`, **6,657,106,304 bytes**, SHA-256 `b5dad229e5b047f2627bd90bc0ab1e6dfc02510b904aa1b13d1e152e067d8736`. 40 blocks plus output; dense qwen3.
+
+**Solo cases:**
+- **Xbox alone** (`-ngl 99`, cap 4500): **refused by admission**: `failed to allocate RPC0 buffer of size 6316887040` (5.88 GiB of weights), rc 1, clean. It is also above the 5120 MiB OS limit even without the cap.
+- **Bastion alone:** not run. The 6.66 GB file and 5.88 GiB of weights exceed the **5,130 MB available** measured under its normal load, so it could only run by paging or swapping, which this test excludes.
+
+**Split run A** (`-ngl 21`, c=1024, greedy, cold load), from the runtime log (`q14-split21-a.err`):
+| | Bastion (CPU) | Xbox (`RPC0`) |
+|---|---|---|
+| Layers | blocks **0–19** | blocks **20–39 + output (layer 40)** (`offloaded 21/41`) |
+| Weights | 3026.61 MiB (CPU_Mapped) | 3316.42 MiB |
+| KV (f16, c=1024) | 80 MiB | 80 MiB |
+| Compute | 153.02 MiB | 306.75 MiB |
+| Peak | coordinator max RSS **3.84 GiB** (4,024,964 kB) | worker peak private **3414 MB** (`q14-split21-a.xbox.mon`) |
+
+- Load (cold, 3.3 GB of weights to the Xbox over Bastion's Wi-Fi): about 2 min 23 s to context ready.
+- Prompt: 37 tokens in 6.67 s (**5.55 t/s**), which is also the time to first token after load. Decode: **3.40 t/s** (294 ms/token).
+- Output: "Usable storage is 8 TB, and 1 disk can fail." This is correct; it then continues in raw-completion style.
+- **Bastion swap (`q14-split21-a.mon`):** swap-out bursts at load (about 08:38:13–08:38:22) and at KV/compute allocation (08:40:37–08:40:40), about 0.33 GB in total. **No swap-out during prefill or decode**, only small swap-ins. Swap use was already 1.9 GB at the start (1.06 GB earlier in the day). Available RAM never fell below 5,194 MB, because the kernel counts mmapped weights as reclaimable. `vm.swappiness=100` with zram, left unchanged. **This is a fit with transient swap-out at load, not a zero-swap fit.**
+- No reference run: neither machine can hold the model alone without paging. The controlled parity check remains Qwen2.5-0.5B (`../2026-12-07-xbox-rpc-worker/`).

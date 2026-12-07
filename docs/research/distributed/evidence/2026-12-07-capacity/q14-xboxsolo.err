@@ -1,0 +1,9 @@
+0.00.021.198 I llama_completion: llama backend init
+0.00.021.201 I llama_completion: load the model and apply lora adapter, if any
+0.00.115.471 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.09.660.123 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 192.168.0.141:50052, device: 0, size: 5.88 GiB -> failed
+0.09.660.178 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[192.168.0.141:50052] buffer of size 6316887040
+0.09.741.807 E llama_model_load: error loading model: unable to allocate RPC0[192.168.0.141:50052] buffer
+0.09.742.301 E llama_model_load_from_file_impl: failed to load model
+0.09.742.808 E cmn  common_init_: failed to load model 'models/qwen3-14b-q3ks.gguf'
+0.09.743.450 E llama_completion: error: unable to create context

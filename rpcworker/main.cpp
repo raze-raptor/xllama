@@ -10,6 +10,7 @@
 #include <winrt/Windows.ApplicationModel.Core.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Storage.h>
+#include <winrt/Windows.System.h>
 #include <winrt/Windows.UI.Core.h>
 
 #include <cstdio>
@@ -58,6 +59,11 @@ struct View : implements<View, IFrameworkView> {
         fprintf(stderr, "[rpcworker] start endpoint=%s budget_mb=%s allow=%s threads=%s rpc_proto=%d.%d.%d ggml=%s\n",
                 cfg["endpoint"].c_str(), cfg["budget_mb"].c_str(), cfg["allow"].c_str(), cfg["threads"].c_str(),
                 RPC_PROTO_MAJOR_VERSION, RPC_PROTO_MINOR_VERSION, RPC_PROTO_PATCH_VERSION, ggml_version());
+        {
+            using Windows::System::MemoryManager;
+            fprintf(stderr, "[rpcworker] resources app_memory_limit_mb=%llu app_memory_usage_mb=%llu (1024 = App, 5120 = Game)\n",
+                    (unsigned long long)(MemoryManager::AppMemoryUsageLimit() >> 20), (unsigned long long)(MemoryManager::AppMemoryUsage() >> 20));
+        }
         for (size_t i = 0; i < ggml_backend_dev_count(); i++) {
             auto d = ggml_backend_dev_get(i);
             fprintf(stderr, "[rpcworker] device %zu: %s (%s)\n", i, ggml_backend_dev_name(d), ggml_backend_dev_description(d));

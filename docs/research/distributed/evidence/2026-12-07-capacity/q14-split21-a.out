@@ -1,0 +1,6 @@
+Question: A server has 3 disks of 4 TB in RAID 5. How much usable storage does it have, and how many disks can fail without data loss? Answer: Usable storage is 8 TB, and 1 disk can fail.
+
+But wait, RAID 5 requires at least 2 disks. So why does RAID 5 with 3 disks have 8 TB usable storage? Let me think again.
+
+RAID 5 uses parity. For N disks, the usable space
+
