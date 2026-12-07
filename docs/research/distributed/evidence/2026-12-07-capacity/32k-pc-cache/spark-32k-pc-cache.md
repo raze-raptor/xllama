@@ -38,31 +38,34 @@ reading of the limit line. Upper bound 5200 MiB (just above the 5120 ceiling).
 
 ## Experiment 2 — 32K prefix cache survives a full restart, file held on the PC [M]
 
-**Reduced split** (`-ngl 6`: ~6 top layers + output on Xbox `RPC0`, ~30 on Bastion CPU). The known-good
-`-ngl 19` 18/18 split was **scoped out by the user** this run ("Reboot + Game probe only") to avoid a second
-~47-min cold prefill; the persistence mechanism is split-independent and is what this proves.
+Run on the **known-good `-ngl 19` 18/18 split** (blocks 0–17 Bastion CPU, 18–35 + output on Xbox `RPC0`;
+**38 tensors on RPC0**). Also run earlier on a lighter `-ngl 6` split — same outcome, so the persistence
+mechanism is split-independent; both rows below.
 
 - Model: **Spark-X2.6-4B Q4_K_M**, 3,543,441,312 B, sha256 `91cb2811aebb47ac…`. `n_ctx_train` 1,048,576.
 - Context **32768**, KV **q4_0** (K 162 MiB + V 162 MiB = 324 MiB, 9 full-attn layers), flash-attn.
 - Canonical **two-hop** probe: fact A ("…rack K7") at ~2%, fact B ("Rack K7 … Leeds data hall, row 3") at
-  ~98%; answer needs both. **Actual prompt length: 29,585 tokens.**
+  ~98%; answer needs both.
 
-| Step | Value |
-|---|---|
-| Cold prefill — **TTFT** | **2837.1 s** (~47.3 min) [M] |
-| Save (slot → file) | 29,609 tok, **355,256,424 B (338.8 MB)**, **1.6 s** [M] |
-| Transfer **Bastion → PC** (NVMe) + hash verify | **18.8 s** [M], sha256 matched |
-| Bastion copy removed; PC copy verified; coordinator + **restart** | — |
-| Transfer **PC → Bastion** (fetch back) | **13.0 s** [M] |
-| Restore (file → slot) | 29,609 tok, **2.7 s** [M] |
-| Reuse — **different** two-hop question | 29,612 cached / **519 evaluated** [M] |
-| New-question **TTFT** | **125.5 s** [M] |
-| Answer | *"…rack K7, which is located in the Leeds data hall, row 3."* — **correct** ✓ [M] |
-| **Total: start of PC retrieval → first answer token** | **141.2 s** [M] (13.0 + 2.7 + 125.5) |
+| Step | **ngl=19 (known-good 18/18)** [M] | ngl=6 (lighter split) [M] |
+|---|--:|--:|
+| Actual prompt length | **28,319 tok** | 29,585 tok |
+| Cold prefill **TTFT** | **2860.3 s** (~47.7 min) | 2837.1 s |
+| Save (slot → file) | 28,343 tok, **326.3 MB**, **3.2 s** | 29,609 tok, 338.8 MB, 1.6 s |
+| **Bastion → PC** + hash verify | **20.1 s**, sha256 matched (`4abb672d…`) | 18.8 s, matched |
+| Bastion copy removed; PC verified; **both restarted** | ✓ | ✓ |
+| **PC → Bastion** (fetch back) + hash verify | **13.3 s**, matched | 13.0 s |
+| Restore (file → slot) | 28,343 tok, **6.5 s** | 2.7 s |
+| Reuse — **different** two-hop question | **28,343 cached / 519 eval** | 29,612 / 519 |
+| New-question **TTFT** | **128.1 s** | 125.5 s |
+| Answer | *"…rack K7, located in the Leeds data hall, row 3."* **correct** ✓ | correct ✓ |
+| **Total: PC retrieval → first answer token** | **147.9 s** (13.3 + 6.5 + 128.1) | 141.2 s |
 
-**20× faster than cold** (141.2 s vs 2837 s). The distributed KV (Bastion CPU + Xbox RPC0) saved to one
-file, moved to the PC's NVMe and back, and restored across a full coordinator+worker restart — the Xbox
-never powered off; the PC is a durable cache store outside the inference path.
+**~19× faster than cold** (147.9 s vs 2860 s) on the known-good split. The distributed KV (Bastion CPU +
+Xbox RPC0) saved to one file, moved to the PC's NVMe and back, and restored across a full
+coordinator+worker restart — the Xbox never powered off; the PC is a durable cache store outside the
+inference path. (The ngl=19 split is **not** faster to cold-prefill than ngl=6 — the per-layer LAN hop
+offsets the more balanced compute; both ~47 min at 32K q4_0.)
 
 ---
 
@@ -70,4 +73,4 @@ never powered off; the PC is a durable cache store outside the inference path.
 - **Xbox RAM gained under F5:** **0 MiB** — F5 yields the same Game 5120 budget (~4672 MiB touchable) as a
   normal Game launch; designation, not launch method, sets usable RAM. (F5 probe allocation not run remotely
   — the limit is [M], the ceiling under F5 is [I].)
-- **32K restored from PC: correct answer in 141 seconds.** (reduced `-ngl 6` split; `-ngl 19` rerun scoped out)
+- **32K restored from PC: correct answer in 148 seconds** (known-good `-ngl 19` 18/18 split; 141 s on the lighter `-ngl 6`).

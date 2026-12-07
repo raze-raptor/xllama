@@ -1,0 +1,2 @@
+{"phase": "save", "ts": "19:19:49", "prefill_tokens": 28319, "prefill_ttft_s": 2860.3, "n_saved": 28343, "n_written_bytes": 342110280, "save_ms": 3175.6, "mb_on_disk": 326.3}
+{"phase": "restore", "ts": "20:11:04", "n_restored": 28343, "n_read_bytes": 342110280, "restore_ms": 6468.8, "tokens_evaluated": 519, "tokens_cached": 28343, "reuse_ttft_s": 128.1, "decode_tps": 2.6, "correct": true, "answer": "The Orion build server is in rack K7, located in the Leeds data hall, row 3."}
