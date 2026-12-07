@@ -1,0 +1,15 @@
+[setup] W in buffer type: CPU (host side / RPC default)
+[worker] repack #1: moved weight 'W' (48 bytes) host -> SimGPU_W
+[sched] matmul 'mm'  ran on: SimGPU
+[sched] scale  'out' ran on: CPU
+[sched] n_splits=2 n_copies=1
+
+==== RESULTS ====
+repacks performed over 5 tokens: 1  (expect 1)
+output max |gpu+cpu - cpu_only| = 0  (expect 0)
+simgpu sched buffer bytes: 64   cpu sched buffer bytes: 0
+peak RSS: 6384 kB
+gpu+cpu out: 30.0 70.0 110.0 70.0 174.0 278.0 
+cpu_only out: 30.0 70.0 110.0 70.0 174.0 278.0 
+
+PASS
