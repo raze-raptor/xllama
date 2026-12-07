@@ -4,7 +4,7 @@
 """Tool-calling check against an OpenAI-compatible server (llama-server --jinja).
 
 Scores each case on: right tool (or rightly no tool) and right arguments. Cases are
-household assistant jobs, the work Bastion would do. 24 cases is small: a difference
+household assistant jobs, the work Bastion would do. --hard adds 16 harder ones. Both are small: a difference
 of one or two is noise, a difference of five is not.
 
   tool-eval.py --url http://127.0.0.1:8080 [--no-think] [--out results.json]
@@ -72,6 +72,35 @@ CASES = [
 ]
 
 
+# Harder: arithmetic in arguments, a stated date to resolve against, two calls in one
+# request (both must be present), and requests that lack a required value (must ask,
+# not guess). "ASK" means no tool call is the right answer.
+HARD = [
+    ("Today is 2026-12-07. Book 'boiler service' for next Friday at 14:00.", "add_calendar_event",
+     {"title": "boiler", "date": "2026-12-11", "time": "14:00"}),
+    ("Today is 2026-12-07. Put 'bins out' in the calendar for tomorrow.", "add_calendar_event",
+     {"title": "bins", "date": "2026-12-08"}),
+    ("Set a timer for an hour and a quarter.", "set_timer", {"minutes": 75}),
+    ("Set a timer for two and a half hours.", "set_timer", {"minutes": 150}),
+    ("Turn the hallway lights on at half brightness", "control_light",
+     {"room": "hallway", "state": "on", "brightness": 50}),
+    ("Convert a thousand Swiss francs to euros", "convert_currency", {"amount": 1000, "src": "chf", "dst": "eur"}),
+    ("Send a message saying I'll be home at six", "ASK", {}),
+    ("Add something to my calendar", "ASK", {}),
+    ("What's the weather?", "ASK", {}),
+    ("Is it colder in Oslo or in Helsinki right now?", ["get_weather", "get_weather"],
+     [{"city": "oslo"}, {"city": "helsinki"}]),
+    ("Turn off the kitchen and the bedroom lights", ["control_light", "control_light"],
+     [{"room": "kitchen", "state": "off"}, {"room": "bedroom", "state": "off"}]),
+    ("Text Alex 'on my way' and start a 20 minute timer", ["send_message", "set_timer"],
+     [{"contact": "alex", "text": "on my way"}, {"minutes": 20}]),
+    ("Have I got anything saved about the wifi password?", "search_notes", {"query": "wifi"}),
+    ("What did the weather do in Leeds last Tuesday?", None, {}),
+    ("Tell me a fact about the weather on Mars.", None, {}),
+    ("How do you convert Celsius to Fahrenheit?", None, {}),
+]
+
+
 def args_match(got, want):
     for k, v in want.items():
         g = got.get(k)
@@ -84,20 +113,33 @@ def args_match(got, want):
 
 
 def score(resp, tool, want):
-    """'ok', 'wrong_tool', 'bad_args', 'missed', 'spurious' or 'invalid_json'."""
+    """'ok', 'wrong_tool', 'bad_args', 'missed', 'spurious', 'guessed' or 'invalid_json'."""
     calls = resp.get("tool_calls") or []
     if tool is None:
         return "spurious" if calls else "ok"
+    if tool == "ASK":
+        return "guessed" if calls else "ok"
     if not calls:
         return "missed"
-    f = calls[0]["function"]
-    if f["name"] != tool:
+    tools, wants = (tool, want) if isinstance(tool, list) else ([tool], [want])
+    got = []
+    for c in calls:
+        f = c["function"]
+        try:
+            a = json.loads(f["arguments"]) if isinstance(f["arguments"], str) else f["arguments"]
+        except json.JSONDecodeError:
+            return "invalid_json"
+        got.append((f["name"], a))
+    if not all(any(n == t for n, _ in got) for t in tools):
         return "wrong_tool"
-    try:
-        a = json.loads(f["arguments"]) if isinstance(f["arguments"], str) else f["arguments"]
-    except json.JSONDecodeError:
-        return "invalid_json"
-    return "ok" if args_match(a, want) else "bad_args"
+    # each expected call must be matched by a distinct actual call
+    left = list(got)
+    for t, w in zip(tools, wants):
+        hit = next((g for g in left if g[0] == t and args_match(g[1], w)), None)
+        if hit is None:
+            return "bad_args"
+        left.remove(hit)
+    return "ok"
 
 
 def ask(url, prompt, no_think):
@@ -115,7 +157,7 @@ def ask(url, prompt, no_think):
 
 def main(a):
     res, t0 = [], time.time()
-    for prompt, tool, want in CASES:
+    for prompt, tool, want in HARD if a.hard else CASES:
         t = time.time()
         try:
             verdict = score(ask(a.url, prompt, a.no_think), tool, want)
@@ -140,6 +182,13 @@ def self_test():
     assert score(call("get_weather", {"city": "x"}), None, {}) == "spurious"
     bad = {"tool_calls": [{"function": {"name": "set_timer", "arguments": "{oops"}}]}
     assert score(bad, "set_timer", {}) == "invalid_json"
+    two = {"tool_calls": [{"function": {"name": "get_weather", "arguments": '{"city": "Oslo"}'}},
+                          {"function": {"name": "get_weather", "arguments": '{"city": "Helsinki"}'}}]}
+    assert score(two, ["get_weather"] * 2, [{"city": "oslo"}, {"city": "helsinki"}]) == "ok"
+    assert score(call("get_weather", {"city": "Oslo"}), ["get_weather"] * 2,
+                 [{"city": "oslo"}, {"city": "helsinki"}]) == "bad_args"
+    assert score(call("send_message", {"contact": "x", "text": "y"}), "ASK", {}) == "guessed"
+    assert score(call("set_timer", {"minutes": 8.5}), "set_timer", {"minutes": 8.5}) == "ok"
     print("self-test ok")
 
 
@@ -148,6 +197,7 @@ if __name__ == "__main__":
     ap.add_argument("--url", default="http://127.0.0.1:8080")
     ap.add_argument("--no-think", action="store_true")
     ap.add_argument("--out")
+    ap.add_argument("--hard", action="store_true", help="the harder 16-case set")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     sys.exit(self_test() if a.self_test else main(a))
