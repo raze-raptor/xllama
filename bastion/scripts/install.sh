@@ -46,6 +46,11 @@ done
 src=$BASTION_ROOT/src/llama.cpp
 [[ -d $src/.git ]] || git clone https://github.com/ggml-org/llama.cpp "$src"
 git -C "$src" fetch origin "$REF" && git -C "$src" checkout --detach "$REF"
+# Bastion's own kernel patches (patches/README in the report). Skip any already applied.
+for p in "$here"/../patches/0*.patch; do
+    git -C "$src" apply --check -R "$p" 2>/dev/null && continue
+    git -C "$src" apply "$p"
+done
 
 build() { # name, cmake flags...
     local name=$1
