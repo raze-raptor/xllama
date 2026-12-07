@@ -20,15 +20,17 @@ reading of the limit line. Upper bound 5200 MiB (just above the 5120 ceiling).
 
 | Launch | Designation | `app_memory_limit_mb` | **Touchable w/ safe headroom** | Stop reason |
 |---|---|--:|--:|---|
-| **Game** (WDP, "treat UWP as games" on) | Game | **5120** [M] | **4672 MiB** [M] (usage 4685) | pressure warning (level High) at step 73 |
+| **Game** (WDP, packaged, "treat UWP as games" on) | Game | **5120** [M] | **4672 MiB** [M] (usage 4685) | pressure warning (level High) at step 73 |
 | **App** | App | 1024 [M] | **960 MiB** [M] (usage 966) | pressure warning (level High) |
-| **F5 (VS debugger)** | Game | **5120** [M] | ~4672 MiB [I] | **not run — needs user at Visual Studio** |
+| **F5 build** (loose build VS deployed via F5; relaunched at the 5120 budget) | Game | **5120** [M] | **4608 MiB** [M] (usage 4621) | pressure warning (level High) at step 72 |
 
 - **Game − App = +3712 MiB** of actually-touchable RAM [M].
-- **Xbox RAM gained under F5 = 0 MiB.** The F5 *limit* was measured identical to Game-mode (5120, see
-  `debugger-launch-notes.md`), so the touchable ceiling is the same; the F5 *probe allocation* could not be
-  run remotely (F5 requires the user to press it in VS), so the ceiling under F5 is **inferred [I]**, not
-  measured. Usable RAM is set by the App/Game **designation**, not the launch method.
+- **Xbox RAM gained under F5 = 0 MiB [M].** The F5-deployed loose build was measured at the same 5120 budget
+  and the same touchable ceiling as the packaged Game launch (**4608 vs 4672 MiB** — within one 64-MiB
+  step, run-to-run pressure-warning noise). The user pressed F5 to deploy + debug-launch the build (which
+  reports 5120, see `debugger-launch-notes.md`); the allocation probe was then run on that same build at the
+  same 5120 budget (launched via WDP — the debugger attach does not change `AppMemoryUsageLimit`). Usable RAM
+  is set by the App/Game **designation**, not the launch method. Logs: `rpcworker-probe-{app,game,f5build}.log`.
 - Methodology note: this probe stops at the **first pressure warning** (conservative "safe headroom"). An
   earlier hard-ceiling probe pushed to **4992 MiB** before the OS refused at 5120; 4672 is the
   pressure-warning floor, 4992 the hard ceiling. Both are below the 5120 OS limit printed in the log —
@@ -70,7 +72,7 @@ offsets the more balanced compute; both ~47 min at 32K q4_0.)
 ---
 
 ## Verdict
-- **Xbox RAM gained under F5:** **0 MiB** — F5 yields the same Game 5120 budget (~4672 MiB touchable) as a
-  normal Game launch; designation, not launch method, sets usable RAM. (F5 probe allocation not run remotely
-  — the limit is [M], the ceiling under F5 is [I].)
+- **Xbox RAM gained under F5:** **0 MiB [M]** — the F5-deployed build measures 4608 MiB touchable at the same
+  5120 budget as the packaged Game launch (4672 MiB); within run-to-run noise. Designation, not launch
+  method, sets usable RAM.
 - **32K restored from PC: correct answer in 148 seconds** (known-good `-ngl 19` 18/18 split; 141 s on the lighter `-ngl 6`).
