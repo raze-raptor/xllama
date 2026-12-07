@@ -73,3 +73,6 @@ Continues `../2026-12-07-xbox-rpc-worker/`. Citadel did no work; the PC built an
   - Bastion: llama-server RSS **4,371 MB**. This includes mapped weight pages read while uploading the Xbox share. Minimum available RAM was **2,648 MB**; swap 89 MB in / 13 MB out over the whole session (`spark32k.summary.txt`).
   - Xbox worker: private memory **2,453 MB** (`spark32k.xbox.mon`).
 - This is **native context, not retrieval**: the whole document was in the cache. The Bastion BM25 results are recorded separately in XboxAI-Bench `CONTEXT-AND-RAG.md`.
+
+## 5. Distillation / training dataset
+`distill-dataset.jsonl` (9 records) is the measured evidence normalized for training/distillation — one self-contained example per line: `{id, kind, model, quant, placement, context, reference, prediction, correct, metrics, source, label}`. Only `[V]` (measured) records. Kinds: `graded_qa` (6), `long_context_twohop` (2), `parity` (1, greedy split vs single-machine reference with KLD/top-1). Regenerate with `python scripts/make-distill-dataset.py` (self-check: `--selftest`). Train only on these measured records; keep native-context (`long_context_twohop`) separate from repo-retrieval results.
