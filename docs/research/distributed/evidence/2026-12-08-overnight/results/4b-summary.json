@@ -1,0 +1,80 @@
+[
+  {
+    "name": "4b-bastion-only",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 0,
+    "ctx": 4096,
+    "mode": "none",
+    "load_s": 6.1,
+    "decode_tps_med": 6.807,
+    "decode_tps_all": [
+      6.807,
+      6.815,
+      6.804
+    ],
+    "ttft_ms_med": 2366.6,
+    "ttft_ms_all": [
+      2398.9,
+      2364.0,
+      2366.6
+    ],
+    "peak_rss_mib": 5343.0,
+    "peak_swap_mib": 1841,
+    "peak_ws_mib": 0.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": null
+  },
+  {
+    "name": "4b-cpu-split",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "cpu",
+    "load_s": 46.5,
+    "decode_tps_med": 3.05,
+    "decode_tps_all": [
+      3.05,
+      3.075,
+      3.037
+    ],
+    "ttft_ms_med": 3157.9,
+    "ttft_ms_all": [
+      3157.9,
+      3116.9,
+      3253.6
+    ],
+    "peak_rss_mib": 3967.0,
+    "peak_swap_mib": 1803,
+    "peak_ws_mib": 2102.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": null
+  },
+  {
+    "name": "4b-gpu-split",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 46.5,
+    "decode_tps_med": 2.943,
+    "decode_tps_all": [
+      2.934,
+      2.943,
+      2.951
+    ],
+    "ttft_ms_med": 3186.6,
+    "ttft_ms_all": [
+      3186.6,
+      3182.1,
+      3233.0
+    ],
+    "peak_rss_mib": 3972.0,
+    "peak_swap_mib": 1730,
+    "peak_ws_mib": 2102.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": null
+  }
+]

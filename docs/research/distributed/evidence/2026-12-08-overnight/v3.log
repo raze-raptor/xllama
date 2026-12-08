@@ -1,0 +1,60 @@
+
+=== v3-q14-q3ks-D3D12batch-ngl20 === model=qwen3-14b-q3ks.gguf ngl=20 ctx=4096 mode=d3d12
+{
+  "name": "v3-q14-q3ks-D3D12batch-ngl20",
+  "model": "qwen3-14b-q3ks.gguf",
+  "ngl": 20,
+  "ctx": 4096,
+  "mode": "d3d12",
+  "load_s": 168.8,
+  "decode_tps_med": 0.905,
+  "decode_tps_all": [
+    0.905,
+    0.905,
+    0.907
+  ],
+  "ttft_ms_med": 5453.8,
+  "ttft_ms_all": [
+    5453.8,
+    5457.7,
+    5442.4
+  ],
+  "peak_rss_mib": 3362.0,
+  "peak_swap_mib": 1803,
+  "peak_ws_mib": 3770.0,
+  "predicted_n": 200,
+  "worker_repacks": 0,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+}
+
+=== v3-4b-D3D12batch-ngl10 === model=spark-x26-4b-q4km.gguf ngl=10 ctx=4096 mode=d3d12
+{
+  "name": "v3-4b-D3D12batch-ngl10",
+  "model": "spark-x26-4b-q4km.gguf",
+  "ngl": 10,
+  "ctx": 4096,
+  "mode": "d3d12",
+  "load_s": 52.0,
+  "decode_tps_med": 3.125,
+  "decode_tps_all": [
+    3.125,
+    3.108,
+    3.136
+  ],
+  "ttft_ms_med": 3234.6,
+  "ttft_ms_all": [
+    3234.6,
+    3224.5,
+    3245.8
+  ],
+  "peak_rss_mib": 3908.0,
+  "peak_swap_mib": 1727,
+  "peak_ws_mib": 2102.0,
+  "predicted_n": 200,
+  "worker_repacks": 36,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36"
+}
+
+=== V3 (batched dispatch) DONE ===
+v3-q14-q3ks-D3D12batch-ngl20 -> 0.905 tok/s | ws 3770.0 | [xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0
+v3-4b-D3D12batch-ngl10 -> 3.125 tok/s | ws 2102.0 | [xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36

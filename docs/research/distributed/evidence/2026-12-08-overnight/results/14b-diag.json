@@ -1,0 +1,36 @@
+[
+  {
+    "name": "q14-q3ks-cpu-ngl20-c2k",
+    "model": "qwen3-14b-q3ks.gguf",
+    "ngl": 20,
+    "ctx": 2048,
+    "mode": "cpu",
+    "load_s": 150.8,
+    "decode_tps_med": 0.842,
+    "decode_tps_all": [
+      0.842,
+      0.842,
+      0.841
+    ],
+    "ttft_ms_med": 5467.0,
+    "ttft_ms_all": [
+      5467.0,
+      5457.5,
+      5488.5
+    ],
+    "peak_rss_mib": 3287.0,
+    "peak_swap_mib": 1874,
+    "peak_ws_mib": 3617.0,
+    "predicted_n": 200,
+    "worker_repacks": 180,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+  },
+  {
+    "name": "q14-q4km-cpu-ngl20-c2k",
+    "error": "server not ready: 0.11.335.285 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'\n0.11.336.342 I srv    operator(): operator(): cleaning up before exit...\n0.11.340.968 E srv  server_run_i: exiting due to model loading error"
+  },
+  {
+    "name": "q14-q4km-gpu-ngl20-c2k",
+    "error": "server not ready: 0.11.439.635 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'\n0.11.440.701 I srv    operator(): operator(): cleaning up before exit...\n0.11.445.940 E srv  server_run_i: exiting due to model loading error"
+  }
+]

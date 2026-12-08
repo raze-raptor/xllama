@@ -1,0 +1,54 @@
+[
+  {
+    "name": "q14-q3ks-cpu-ngl20",
+    "model": "qwen3-14b-q3ks.gguf",
+    "ngl": 20,
+    "ctx": 4096,
+    "mode": "cpu",
+    "load_s": 170.3,
+    "decode_tps_med": 0.855,
+    "decode_tps_all": [
+      0.855,
+      0.855,
+      0.855
+    ],
+    "ttft_ms_med": 5474.3,
+    "ttft_ms_all": [
+      5486.9,
+      5471.5,
+      5474.3
+    ],
+    "peak_rss_mib": 3270.0,
+    "peak_swap_mib": 1768,
+    "peak_ws_mib": 3771.0,
+    "predicted_n": 200,
+    "worker_repacks": 180,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+  },
+  {
+    "name": "q14-q3ks-gpu-ngl20",
+    "model": "qwen3-14b-q3ks.gguf",
+    "ngl": 20,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 158.5,
+    "decode_tps_med": 0.836,
+    "decode_tps_all": [
+      0.834,
+      0.838,
+      0.836
+    ],
+    "ttft_ms_med": 5532.3,
+    "ttft_ms_all": [
+      5519.7,
+      5532.3,
+      5533.2
+    ],
+    "peak_rss_mib": 3355.0,
+    "peak_swap_mib": 1865,
+    "peak_ws_mib": 3771.0,
+    "predicted_n": 200,
+    "worker_repacks": 180,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+  }
+]

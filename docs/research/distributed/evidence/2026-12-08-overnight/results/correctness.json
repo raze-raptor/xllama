@@ -1,0 +1,30 @@
+{
+  "round1": {
+    "arithmetic": {
+      "ok": true,
+      "ans": "language\nOkay, let's see. I need to calculate 17 multiplied by 23. Hmm, how do I do this? Maybe I can break it down. Let me think. 17 times 20 is 340, right? An"
+    },
+    "coding": {
+      "ok": true,
+      "ans": " Okay, I need to write a Python one-liner that reverses a string s. Let me think about how to do this.\n\nHmm, reversing a string can be done by slicing. The stan"
+    },
+    "reasoning": {
+      "ok": true,
+      "ans": ": Okay, let's see. I need to figure out how long the train journey is from departure at 14:35 to arrival at 17:10. Hmm, so first, I should probably calculate th"
+    }
+  },
+  "round2": {
+    "arithmetic": {
+      "ok": true,
+      "ans": "language\nOkay, let's see. I need to calculate 17 multiplied by 23. Hmm, how do I do this? Maybe I can break it down. Let me think. 17 times 20 is 340, right? An"
+    },
+    "coding": {
+      "ok": true,
+      "ans": " Okay, I need to write a Python one-liner that reverses a string s. Let me think about how to do this.\n\nHmm, reversing a string can be done by slicing. The stan"
+    },
+    "reasoning": {
+      "ok": true,
+      "ans": ": Okay, let's see. I need to figure out how long the train journey is from departure at 14:35 to arrival at 17:10. Hmm, so first, I should probably calculate th"
+    }
+  }
+}

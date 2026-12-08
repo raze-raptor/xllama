@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "4b-gpu-split",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 46.5,
+    "decode_tps_med": 2.943,
+    "decode_tps_all": [
+      2.934,
+      2.943,
+      2.951
+    ],
+    "ttft_ms_med": 3186.6,
+    "ttft_ms_all": [
+      3186.6,
+      3182.1,
+      3233.0
+    ],
+    "peak_rss_mib": 3972.0,
+    "peak_swap_mib": 1730,
+    "peak_ws_mib": 2102.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": null
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.9336638457007216,
+      "prompt_n": 97,
+      "ttft_ms": 3186.603,
+      "peak_rss_mib": 3972.0,
+      "peak_swap_mib": 1730,
+      "peak_ws_mib": 2099.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.942700185608966,
+      "prompt_n": 97,
+      "ttft_ms": 3182.133,
+      "peak_rss_mib": 3972.0,
+      "peak_swap_mib": 1730,
+      "peak_ws_mib": 2100.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.9510984158844784,
+      "prompt_n": 97,
+      "ttft_ms": 3233.019,
+      "peak_rss_mib": 3972.0,
+      "peak_swap_mib": 1730,
+      "peak_ws_mib": 2102.0
+    }
+  ]
+}

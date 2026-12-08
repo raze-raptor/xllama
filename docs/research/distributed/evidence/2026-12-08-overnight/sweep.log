@@ -1,0 +1,36 @@
+
+=== sweep-q14-CPU-ngl28 === model=qwen3-14b-q3ks.gguf ngl=28 ctx=4096 mode=cpu
+
+=== sweep-q14-CPU-ngl14 === model=qwen3-14b-q3ks.gguf ngl=14 ctx=4096 mode=cpu
+{
+  "name": "sweep-q14-CPU-ngl14",
+  "model": "qwen3-14b-q3ks.gguf",
+  "ngl": 14,
+  "ctx": 4096,
+  "mode": "cpu",
+  "load_s": 123.0,
+  "decode_tps_med": 3.254,
+  "decode_tps_all": [
+    3.253,
+    3.254,
+    3.261
+  ],
+  "ttft_ms_med": 4402.6,
+  "ttft_ms_all": [
+    4402.6,
+    4361.0,
+    4414.6
+  ],
+  "peak_rss_mib": 4153.0,
+  "peak_swap_mib": 2161,
+  "peak_ws_mib": 2622.0,
+  "predicted_n": 200,
+  "worker_repacks": 36,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36"
+}
+
+=== SWEEP DONE ===
+sweep-q14-CPU-ngl28 -> ERR server not ready: 3.18.943.344 E srv    load_model: failed to create_context with model '/home/matt/xboxai-rpc/models/qwen3-14b-q3ks.gguf'
+3.18.944.018 I srv    operator(): operator(): cleaning up before exit...
+3.18.945.464 E srv  server_run_i: exiting due to model loading error
+sweep-q14-CPU-ngl14 -> 3.254 tok/s | rss 4153.0 swap 2161 ws 2622.0

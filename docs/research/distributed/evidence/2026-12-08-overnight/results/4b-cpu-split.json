@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "4b-cpu-split",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "cpu",
+    "load_s": 46.5,
+    "decode_tps_med": 3.05,
+    "decode_tps_all": [
+      3.05,
+      3.075,
+      3.037
+    ],
+    "ttft_ms_med": 3157.9,
+    "ttft_ms_all": [
+      3157.9,
+      3116.9,
+      3253.6
+    ],
+    "peak_rss_mib": 3967.0,
+    "peak_swap_mib": 1803,
+    "peak_ws_mib": 2102.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": null
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.049584839634133,
+      "prompt_n": 97,
+      "ttft_ms": 3157.853,
+      "peak_rss_mib": 3967.0,
+      "peak_swap_mib": 1803,
+      "peak_ws_mib": 2099.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.074548959418905,
+      "prompt_n": 97,
+      "ttft_ms": 3116.898,
+      "peak_rss_mib": 3967.0,
+      "peak_swap_mib": 1801,
+      "peak_ws_mib": 2100.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.0371579795732355,
+      "prompt_n": 97,
+      "ttft_ms": 3253.638,
+      "peak_rss_mib": 3965.0,
+      "peak_swap_mib": 1801,
+      "peak_ws_mib": 2102.0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "v3-q14-q3ks-D3D12batch-ngl20",
+    "model": "qwen3-14b-q3ks.gguf",
+    "ngl": 20,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 168.8,
+    "decode_tps_med": 0.905,
+    "decode_tps_all": [
+      0.905,
+      0.905,
+      0.907
+    ],
+    "ttft_ms_med": 5453.8,
+    "ttft_ms_all": [
+      5453.8,
+      5457.7,
+      5442.4
+    ],
+    "peak_rss_mib": 3362.0,
+    "peak_swap_mib": 1803,
+    "peak_ws_mib": 3770.0,
+    "predicted_n": 200,
+    "worker_repacks": 0,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "Okay, so the user wants me to list the first 12 prime numbers first. Let me recall what prime numbers are. A prime number is a number greater than 1 that has no divisors other than 1 and itself. So st",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 0.9045093851780175,
+      "prompt_n": 38,
+      "ttft_ms": 5453.789,
+      "peak_rss_mib": 3361.0,
+      "peak_swap_mib": 1803,
+      "peak_ws_mib": 3757.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, so the user wants me to list the first 12 prime numbers first. Let me recall what prime numbers are. A prime number is a number greater than 1 that has no divisors other than 1 and itself. So st",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 0.9051610875160229,
+      "prompt_n": 38,
+      "ttft_ms": 5457.663,
+      "peak_rss_mib": 3362.0,
+      "peak_swap_mib": 1797,
+      "peak_ws_mib": 3768.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, so the user wants me to list the first 12 prime numbers first. Let me recall what prime numbers are. A prime number is a number greater than 1 that has no divisors other than 1 and itself. So st",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 0.9074619713240558,
+      "prompt_n": 38,
+      "ttft_ms": 5442.424,
+      "peak_rss_mib": 3362.0,
+      "peak_swap_mib": 1782,
+      "peak_ws_mib": 3770.0
+    }
+  ]
+}

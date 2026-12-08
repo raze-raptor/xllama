@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "v2-4b-CPU-ngl10",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "cpu",
+    "load_s": 52.0,
+    "decode_tps_med": 6.711,
+    "decode_tps_all": [
+      6.72,
+      6.711,
+      6.684
+    ],
+    "ttft_ms_med": 3025.6,
+    "ttft_ms_all": [
+      3013.8,
+      3025.6,
+      3208.2
+    ],
+    "peak_rss_mib": 3969.0,
+    "peak_swap_mib": 1815,
+    "peak_ws_mib": 1121.0,
+    "predicted_n": 200,
+    "worker_repacks": 180,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.719664219391972,
+      "prompt_n": 97,
+      "ttft_ms": 3013.848,
+      "peak_rss_mib": 3969.0,
+      "peak_swap_mib": 1815,
+      "peak_ws_mib": 1119.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.711231492092922,
+      "prompt_n": 97,
+      "ttft_ms": 3025.58,
+      "peak_rss_mib": 3969.0,
+      "peak_swap_mib": 1815,
+      "peak_ws_mib": 1120.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.683953811931072,
+      "prompt_n": 97,
+      "ttft_ms": 3208.207,
+      "peak_rss_mib": 3969.0,
+      "peak_swap_mib": 1797,
+      "peak_ws_mib": 1121.0
+    }
+  ]
+}
