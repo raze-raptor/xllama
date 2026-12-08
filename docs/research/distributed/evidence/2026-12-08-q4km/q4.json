@@ -1,0 +1,12 @@
+[
+  {
+    "name": "q4-cpu-ngl20",
+    "error": "server not ready: 3.14.868.779 E srv    load_model: failed to create_context with model '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'\n3.14.869.519 I srv    operator(): operator(): cleaning up before exit...\n3.14.871.287 E srv  server_run_i: exiting due to model loading error",
+    "worker_logtail": ""
+  },
+  {
+    "name": "q4-d3d12-ngl20",
+    "error": "server not ready: 0.12.131.483 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'\n0.12.132.519 I srv    operator(): operator(): cleaning up before exit...\n0.12.135.165 E srv  server_run_i: exiting due to model loading error",
+    "worker_logtail": ""
+  }
+]

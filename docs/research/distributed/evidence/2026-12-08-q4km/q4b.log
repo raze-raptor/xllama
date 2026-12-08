@@ -1,0 +1,89 @@
+
+=== q4-cpu-ngl19-c4k === model=qwen3-14b-q4km.gguf ngl=19 ctx=4096 mode=cpu
+{
+  "name": "q4-cpu-ngl19-c4k",
+  "model": "qwen3-14b-q4km.gguf",
+  "ngl": 19,
+  "ctx": 4096,
+  "mode": "cpu",
+  "load_s": 206.6,
+  "decode_tps_med": 2.767,
+  "decode_tps_all": [
+    2.767,
+    2.767,
+    2.765
+  ],
+  "ttft_ms_med": 4324.4,
+  "ttft_ms_all": [
+    4250.2,
+    4324.4,
+    4333.7
+  ],
+  "peak_rss_mib": 4780.0,
+  "peak_swap_mib": 3409,
+  "peak_ws_mib": 4366.0,
+  "predicted_n": 200,
+  "worker_repacks": 72,
+  "last_token_line": "[xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36"
+}
+
+=== q4-cpu-ngl20-c2k === model=qwen3-14b-q4km.gguf ngl=20 ctx=2048 mode=cpu
+{
+  "name": "q4-cpu-ngl20-c2k",
+  "model": "qwen3-14b-q4km.gguf",
+  "ngl": 20,
+  "ctx": 2048,
+  "mode": "cpu",
+  "load_s": 193.0,
+  "decode_tps_med": 2.792,
+  "decode_tps_all": [
+    2.795,
+    2.792,
+    2.792
+  ],
+  "ttft_ms_med": 4404.1,
+  "ttft_ms_all": [
+    4374.1,
+    4404.1,
+    4427.0
+  ],
+  "peak_rss_mib": 4350.0,
+  "peak_swap_mib": 3004,
+  "peak_ws_mib": 4407.0,
+  "predicted_n": 200,
+  "worker_repacks": 72,
+  "last_token_line": "[xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36"
+}
+
+=== q4-d3d12-ngl10-c2k === model=qwen3-14b-q4km.gguf ngl=10 ctx=2048 mode=d3d12
+{
+  "name": "q4-d3d12-ngl10-c2k",
+  "model": "qwen3-14b-q4km.gguf",
+  "ngl": 10,
+  "ctx": 2048,
+  "mode": "d3d12",
+  "load_s": 134.4,
+  "decode_tps_med": 2.464,
+  "decode_tps_all": [
+    2.458,
+    2.465,
+    2.464
+  ],
+  "ttft_ms_med": 3387.3,
+  "ttft_ms_all": [
+    3728.1,
+    3268.2,
+    3387.3
+  ],
+  "peak_rss_mib": 5895.0,
+  "peak_swap_mib": 2917,
+  "peak_ws_mib": 3854.0,
+  "predicted_n": 200,
+  "worker_repacks": 122,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=38400 cpu_nodes=208128 weights_on_gpu=50"
+}
+
+=== Q4B DONE ===
+q4-cpu-ngl19-c4k -> 2.767 tok/s | load 206.6 | rss 4780.0 swap 3409 ws 4366.0 | repacks 72 | [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+q4-cpu-ngl20-c2k -> 2.792 tok/s | load 193.0 | rss 4350.0 swap 3004 ws 4407.0 | repacks 72 | [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+q4-d3d12-ngl10-c2k -> 2.464 tok/s | load 134.4 | rss 5895.0 swap 2917 ws 3854.0 | repacks 122 | [xbox0] token=768 gpu_matmuls=38400 cpu_nodes=208128 weights_on_gpu=50
