@@ -126,7 +126,8 @@ void be_sync(ggml_backend_t) { ggml_backend_synchronize(g_gpu); ggml_backend_syn
 ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, std::string & err) {
     if (!ggml_d3d12_register()) { err = "ggml_d3d12_register failed (no D3D12 device)"; return nullptr; }
     g_gpu_dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_GPU);
-    if (!g_gpu_dev) { err = "no GGML_BACKEND_DEVICE_TYPE_GPU after register"; return nullptr; }
+    if (!g_gpu_dev) g_gpu_dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_IGPU); // Series S = unified-memory iGPU
+    if (!g_gpu_dev) { err = "no GPU/iGPU device after D3D12 register"; return nullptr; }
     g_cpu_dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
     g_gpu = ggml_backend_dev_init(g_gpu_dev, nullptr);
     g_cpu = ggml_backend_dev_init(g_cpu_dev, nullptr);
