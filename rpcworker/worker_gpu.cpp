@@ -226,8 +226,14 @@ bool stage_reserve(size_t need) {           // only called with no outputs pendi
     return true;
 }
 
+// Profiling: wall time per phase, averaged over each 64-graph log window.
+static double prof_now() { static LARGE_INTEGER f = []{ LARGE_INTEGER x; QueryPerformanceFrequency(&x); return x; }();
+    LARGE_INTEGER t; QueryPerformanceCounter(&t); return (double) t.QuadPart * 1000.0 / (double) f.QuadPart; }
+static double p_gpu = 0, p_cpu = 0, p_setup = 0, p_total = 0, p_idle = 0, p_last_end = 0; static long long p_n = 0, p_gpu_runs = 0, p_cpu_runs = 0;
 enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     std::lock_guard<std::recursive_mutex> l(g_mu);
+    const double t0 = prof_now();
+    if (p_last_end > 0) p_idle += t0 - p_last_end;
     g_tok++;
     const int N = ggml_graph_n_nodes(g);
     // 1) swap placed weights in (cached across tokens); remember the RPC-side source
@@ -268,12 +274,15 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     };
     auto flush = [&]() -> enum ggml_status {
         enum ggml_status st = GGML_STATUS_SUCCESS;
+        const double tf = prof_now();
         if (run->n_nodes) st = ggml_backend_graph_compute(cur == 1 ? g_gpu : g_cpu, run);
         restore_outs(st == GGML_STATUS_SUCCESS);
+        if (run->n_nodes) { if (cur == 1) { p_gpu += prof_now() - tf; p_gpu_runs++; } else { p_cpu += prof_now() - tf; p_cpu_runs++; } }
         run->n_nodes = 0; run->n_leafs = 0;
         return st;
     };
     enum ggml_status st = GGML_STATUS_SUCCESS;
+    p_setup += prof_now() - t0;
     for (int i = 0; i < N && st == GGML_STATUS_SUCCESS; i++) {
         ggml_tensor * n = ggml_graph_node(g, i);
         if (ggml_is_empty(n) || n->op == GGML_OP_NONE) continue;
@@ -312,6 +321,13 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     // put every swapped weight back so the next run starts from the RPC-side source.
     for (auto & kv : orig) kv.first->src[0] = kv.second;
     ggml_free(gc);
+    p_last_end = prof_now(); p_total += p_last_end - t0; p_n++;
+    if (g_tok % 64 == 0) {
+        fprintf(stderr, "[xbox0] prof graphs=%lld ms/graph: total=%.1f gpu=%.1f cpu=%.1f setup=%.1f other=%.1f idle_between=%.1f gpu_runs=%.1f cpu_runs=%.1f\n",
+                p_n, p_total / p_n, p_gpu / p_n, p_cpu / p_n, p_setup / p_n, (p_total - p_gpu - p_cpu - p_setup) / p_n,
+                p_idle / p_n, (double) p_gpu_runs / p_n, (double) p_cpu_runs / p_n);
+        p_gpu = p_cpu = p_setup = p_total = p_idle = 0; p_n = p_gpu_runs = p_cpu_runs = 0;
+    }
     if (g_tok == 1 || g_tok % 64 == 0)
         fprintf(stderr, "[xbox0] token=%lld gpu_matmuls=%lld cpu_nodes=%lld weights_on_gpu=%zu gpu_mib=%zu decommitted_mib=%zu restores=%lld\n",
                 g_tok, g_gpu_matmuls, g_cpu_nodes, g_placed.size(), g_gpu_bytes >> 20, g_decommitted >> 20, g_restores);
