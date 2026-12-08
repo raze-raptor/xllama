@@ -1,0 +1,33 @@
+stopped stock
+
+=== q4-d3d12-ngl20-c2k-MATCH === model=qwen3-14b-q4km.gguf ngl=20 ctx=2048 mode=d3d12
+
+[q4-d3d12-ngl20-c2k-MATCH] FAILED: server not ready: 0.11.107.344 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'
+0.11.108.421 I srv    operator(): operator(): cleaning up before exit...
+0.11.113.516 E srv  server_run_i: exiting due to model loading error
+  BASTION: 
+   0.00.269.924 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 20, abort 
+   0.11.014.738 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 192.168.0.141:50052, device: 0, size: 4.11 GiB -> failed 
+   0.11.014.846 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[192.168.0.141:50052] buffer of size 4412348416 
+   0.11.105.275 E llama_model_load: error loading model: unable to allocate RPC0[192.168.0.141:50052] buffer 
+   0.11.105.754 E llama_model_load_from_file_impl: failed to load model 
+   0.11.106.294 E cmn  common_init_: failed to load model '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf' 
+   0.11.107.344 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf' 
+  WORKER:
+
+=== q4-d3d12-ngl19-c4k-MATCH === model=qwen3-14b-q4km.gguf ngl=19 ctx=4096 mode=d3d12
+
+[q4-d3d12-ngl19-c4k-MATCH] FAILED: server not ready: 0.11.095.581 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'
+0.11.096.710 I srv    operator(): operator(): cleaning up before exit...
+0.11.102.048 E srv  server_run_i: exiting due to model loading error
+  BASTION: 
+   0.00.295.329 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 19, abort 
+   0.11.001.259 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 192.168.0.141:50052, device: 0, size: 3.94 GiB -> failed 
+   0.11.001.402 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[192.168.0.141:50052] buffer of size 4226511872 
+   0.11.093.415 E llama_model_load: error loading model: unable to allocate RPC0[192.168.0.141:50052] buffer 
+   0.11.093.894 E llama_model_load_from_file_impl: failed to load model 
+   0.11.094.538 E cmn  common_init_: failed to load model '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf' 
+   0.11.095.581 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf' 
+  WORKER:
+
+=== D3D12 MATCH DONE ===

@@ -11,7 +11,11 @@
 
 ## The three questions
 1. **Did Q4_K_M fit?** **Yes — CPU split, `-ngl 19`, ctx 4096 = 2.77 tok/s**, verified correct and **repeatable across a worker restart**. Also `-ngl 20`, ctx 2048 = 2.79 tok/s. `-ngl 20` at ctx 4096 does **not** fit (see blocker).
-2. **Did D3D12 improve that split?** **No.** Q4_K *is* a D3D12-supported matmul type, and the GPU genuinely engaged (38 400 matmuls/token, 50 weights repacked to the GPU) — yet D3D12 (ngl10, ctx 2048) ran at **2.46 tok/s, slower than the CPU split**, and it only fits by pushing 30 layers onto Bastion (heavy paging). Same root cause as Q3_K_S: CPU-fallback ops over CPU-slow D3D12 memory dominate.
+2. **Did D3D12 improve that split?** **No — and at the placements the CPU split uses it cannot even load** (tested directly, not inferred):
+   - **D3D12 ngl20/ctx2048** (= the 2.79 CPU reference): **REFUSED** — worker rejects the 4.11 GiB RPC0 weight buffer at load.
+   - **D3D12 ngl19/ctx4096** (= the 2.77 CPU winner): **REFUSED** — worker rejects the 3.94 GiB RPC0 weight buffer at load.
+
+   CPU mode fits those same weight buffers (at ngl20/4K only the extra 304 MiB KV overflowed); **D3D12 fails earlier on the identical weights because it must also reserve the repacked GPU weights buffer inside the same 4500 MiB budget.** D3D12 loads *only* at the smaller ngl10/ctx2048 placement, where Q4_K genuinely engaged the GPU (38 400 matmuls/token, 50 weights repacked) yet still ran **2.46 tok/s — slower than CPU** — while forcing 30 layers onto Bastion (heavy paging). Net: where CPU runs, D3D12 won't load; where D3D12 loads, it's slower. The GPU does not make this split faster at any placement.
 3. **Fast enough to replace the 3.29 tok/s Q3_K_S fallback?** **No.** 2.77 vs 3.29 is ~16% slower, and Q4_K_M pushes Bastion into sustained paging. Keep Q3_K_S as default.
 
 ## Exact fit blocker (the ngl20 @ 4K refusal)
@@ -31,6 +35,8 @@ Halving context (`-ngl 20`, ctx 2048) also fits (KV 152 MiB).
 |---|---|---|---|---|---|---|---|
 | **Q4_K_M CPU** | 19 (21/19) | 4096 | **2.77** | 4324 | 4780 / 3409 MiB | 4366 MiB | 0 (CPU) |
 | Q4_K_M CPU | 20 (20/20) | 2048 | 2.79 | 4404 | 4350 / 3004 MiB | 4407 MiB | 0 (CPU) |
+| Q4_K_M D3D12 | 20 (20/20) | 2048 | **refused** | — | — (4.11 GiB RPC0 buffer alloc fails) | — | — |
+| Q4_K_M D3D12 | 19 (21/19) | 4096 | **refused** | — | — (3.94 GiB RPC0 buffer alloc fails) | — | — |
 | Q4_K_M D3D12 | 10 (30/10) | 2048 | 2.46 | 3387 | 5895 / 2917 MiB | 3854 MiB | 38 400 |
 | — Q3_K_S CPU (ref) | 20 (20/20) | 4096 | **3.29** | 4767 | 3254 / ~1800 MiB | 3533 MiB | 0 (CPU) |
 | — LM Studio on PC (ref) | — | — | 6.12 | — | — | — | — |
@@ -39,7 +45,9 @@ Halving context (`-ngl 20`, ctx 2048) also fits (KV 152 MiB).
 3.0–3.4 GiB vs the ~1.8 GiB baseline Q3_K_S holds, RSS up to 4.8 GiB against
 5.5 GiB free. Q4_K_M sits at the edge of Bastion's 7.7 GiB RAM; Q3_K_S has real
 headroom. The D3D12 row is worst (30 layers on Bastion), and it fits at all only
-because the repacked weights buffer caps the Xbox at ~ngl10.
+because the repacked weights buffer reservation caps the D3D12 Xbox allocation at
+~ngl10 (verified: D3D12 refuses the weight buffer at ngl19 and ngl20, which CPU
+mode loads fine).
 
 ## What the slower quant buys you — same prompts, both quants (ctx 4096, 200-token cap)
 Both run in Qwen3 "thinking" mode; at 200 tokens the reasoning examples were still
