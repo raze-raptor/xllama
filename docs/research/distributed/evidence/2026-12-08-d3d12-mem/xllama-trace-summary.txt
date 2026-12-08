@@ -1,0 +1,17 @@
+xllama.log line-pattern counts (digits -> N):
+ 131816  
+ 119535  [xllama] dNdN: DNDN_Weights buffer N.N MiB
+  12159  [xllama] dNdN: allocation of N bytes failed: CreateCommittedResource DNDN_Weights hr=NxNe
+     25  [xllama] dNdN: DNDN_Host buffer N.N MiB
+     12  [xllama] dNdN: prefill_columns=N
+     12  [xllama] dNdN: bias_add=N
+     12  [xllama] dNdN: rope=N
+     12  [xllama] dNdN: gpu_quant=N
+     12  [xllama] dNdN: dispatch_timing=N
+      8  [xllama] dNdN: MUL_MAT refused: qN_K NxN x [N,N,N,N] srcN=fN dst=fN
+      8  [xllama] dNdN: MUL_MAT refused: bfN NxN x [N,N,N,N] srcN=fN dst=fN
+      8  [xllama] dNdN: MUL_MAT refused: qN_N NxN x [N,N,N,N] srcN=fN dst=fN
+      5  [xllama] dNdN: allocation of N bytes failed: CreateCommittedResource DNDN_Host hr=NxNaN
+      3  [xllama] dNdN: device removed, GetDeviceRemovedReason hr=NxNaN
+      3  [xllama] dNdN: allocation of N bytes failed: CreateCommittedResource DNDN_Host hr=NxNe
+      2  [xllama] dNdN: allocation of N bytes failed: CreateCommittedResource DNDN_Weights hr=NxNaN

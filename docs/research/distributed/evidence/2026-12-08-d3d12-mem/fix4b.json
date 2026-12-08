@@ -1,0 +1,154 @@
+{
+  "cpu": {
+    "arithmetic": {
+      "pass": true,
+      "ans": "391 We need answer number only. Compute 17*23 = 391. Need final only number."
+    },
+    "coding": {
+      "pass": true,
+      "ans": " We need answer only code. Need write Python one-liner reverses string s. Output only code. Need likely `s[::-1]`. But \"reverses a string s\" maybe function? One-liner could be `s[::-1]`. Need output only code. Ensure no explanation. Could be `print(s[::-1])`? The prompt: \"Write a Python one-liner that reverses a string s. Output only the code.\" Usually one-liner that reverses string s, output only code. If they expect expression? \"reverses a string s\" maybe assign? One-liner: `s = s[::-1]`. But if output only code, maybe `s[::-1]`. Need decide.\n\nThe instruction says \"Write a Python one-liner that reverses a string s. Output only the code.\" A one-liner that reverses a string s could be `s = s[::-1]`. But if they want code that when run reverses s, maybe"
+    },
+    "reasoning": {
+      "pass": true,
+      "ans": " We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hours: 17-14=3, minutes 10-35 = -25, so 2 hours 45 minutes? Let's calculate: 14:35 + 2:45 = 17:20? Wait 14:35 + 2:45 = 17:20. Actually 14:35 + 2 hours = 16:35, +45 min = 17:20. That's too long. Need 17:10. Difference: 17:10 - 14:35 = 2 hours 35 minutes? 14:35 + 2:35 = 17:10. Yes. Let's verify: 14:35 to 1"
+    }
+  },
+  "bench": {
+    "name": "fix-4b-d3d12-ngl10-c4k",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 46.0,
+    "decode_tps_med": 6.927,
+    "decode_tps_all": [
+      6.927,
+      6.927,
+      6.909
+    ],
+    "ttft_ms_med": 2601.7,
+    "ttft_ms_all": [
+      2587.9,
+      2601.7,
+      2603.3
+    ],
+    "peak_rss_mib": 3973.0,
+    "peak_swap_mib": 1805,
+    "peak_ws_mib": 1222.0,
+    "predicted_n": 200,
+    "worker_repacks": 162,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0"
+  },
+  "bench_wlog": [
+    "Client connection closed",
+    "Accepted client connection",
+    "[xbox0] XBOX0_RAM buffer 964 MiB at 0000022F80000000",
+    "[xbox0] XBOX0_RAM buffer 48 MiB at 0000022FC5800000",
+    "[xbox0] XBOX0_RAM buffer 60 MiB at 0000022FC8800000",
+    "[xbox0] XBOX0_RAM buffer 76 MiB at 0000022FCC400000",
+    "[xbox0] pack #1 'blk.27.attn_qkv.weight' 12902400 B -> D3D12_Weights (gpu 12 MiB, source decommitted 12 MiB)",
+    "[xbox0] pack #2 'blk.27.ffn_gate.weight' 14745600 B -> D3D12_Weights (gpu 26 MiB, source decommitted 26 MiB)",
+    "[xbox0] pack #3 'blk.27.ffn_up.weight' 14745600 B -> D3D12_Weights (gpu 40 MiB, source decommitted 40 MiB)",
+    "[xbox0] pack #4 'blk.27.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 60 MiB, source decommitted 60 MiB)",
+    "[xbox0] pack #32 'blk.34.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 466 MiB, source decommitted 466 MiB)",
+    "[xbox0] token=1 gpu_matmuls=36 cpu_nodes=285 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] get_tensor 'result_output' 0000022FCC40A000 +0 n=524288",
+    "[xbox0] get_tensor 'cache_k_l28 (view)' 0000022FC8800000 +0 n=124928",
+    "[xbox0] get_tensor 'cache_k_l29 (view)' 0000022FC9200000 +0 n=124928",
+    "[xbox0] get_tensor 'cache_k_l30 (view)' 0000022FC9C00000 +0 n=124928",
+    "[xbox0] get_tensor 'cache_k_l32 (view)' 0000022FCA600000 +0 n=124928",
+    "[xbox0] get_tensor 'cache_k_l33 (view)' 0000022FCB000000 +0 n=124928",
+    "[xbox0] token=64 gpu_matmuls=2298 cpu_nodes=18220 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=128 gpu_matmuls=4602 cpu_nodes=36460 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=192 gpu_matmuls=6906 cpu_nodes=54700 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=256 gpu_matmuls=9204 cpu_nodes=72920 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=320 gpu_matmuls=11508 cpu_nodes=91160 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=384 gpu_matmuls=13812 cpu_nodes=109400 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=512 gpu_matmuls=18414 cpu_nodes=145860 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=576 gpu_matmuls=20718 cpu_nodes=164100 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=640 gpu_matmuls=23016 cpu_nodes=182320 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=704 gpu_matmuls=25320 cpu_nodes=200560 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0"
+  ],
+  "d3d12_load1": {
+    "arithmetic": {
+      "pass": true,
+      "ans": "391 We need answer only number. 17*23 = 391. Need ensure no extra."
+    },
+    "coding": {
+      "pass": true,
+      "ans": " We need answer only code. Need write Python one-liner reverses string s. Output only code. Need likely `s[::-1]`. But \"reverses a string s\" maybe function? One-liner could be `s[::-1]`. Need output only code. Ensure no explanation. Could be `print(s[::-1])`? The prompt: \"Write a Python one-liner that reverses a string s. Output only the code.\" Usually one-liner that reverses string s, output only code. If they expect expression? \"reverses a string s\" maybe assign? One-liner: `s = s[::-1]`. But if output only code, maybe `s[::-1]`. Need decide.\n\nThe instruction says \"Write a Python one-liner that reverses a string s. Output only the code.\" A one-liner that reverses a string s could be `s = s[::-1]`. But if they want code that when run reverses s, maybe"
+    },
+    "reasoning": {
+      "pass": true,
+      "ans": " We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hours: 17-14=3, minutes 10-35 = -25, so 2 hours 45 minutes? Let's calculate: 14:35 + 2:45 = 17:20? Wait 14:35 + 2:45 = 17:20. Actually 14:35 + 2 hours = 16:35, +45 min = 17:20. That's too long. Let's recalc. 17:10 - 14:35. From 14:35 to 15:00 = 25 min. 15:00 to 17:10 = 2h10. Total 2h35. Yes."
+    }
+  },
+  "d3d12_load2": {
+    "arithmetic": {
+      "pass": true,
+      "ans": "391 We need answer only number. 17*23 = 391. Need ensure no extra."
+    },
+    "coding": {
+      "pass": true,
+      "ans": " We need answer only code. Need write Python one-liner reverses string s. Output only code. Need likely `s[::-1]`. But \"reverses a string s\" maybe function? One-liner could be `s[::-1]`. Need output only code. Ensure no explanation. Could be `print(s[::-1])`? The prompt: \"Write a Python one-liner that reverses a string s. Output only the code.\" Usually one-liner that reverses string s, output only code. If they expect expression? \"reverses a string s\" maybe assign? One-liner: `s = s[::-1]`. But if output only code, maybe `s[::-1]`. Need decide.\n\nThe instruction says \"Write a Python one-liner that reverses a string s. Output only the code.\" A one-liner that reverses a string s could be `s = s[::-1]`. But if they want code that when run reverses s, maybe"
+    },
+    "reasoning": {
+      "pass": true,
+      "ans": " We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hours: 17-14=3, minutes 10-35 = -25, so 2 hours 45 minutes? Let's calculate: 14:35 + 2:45 = 17:20? Wait 14:35 + 2:45 = 17:20. Actually 14:35 + 2 hours = 16:35, +45 min = 17:20. That's too long. Let's recalc. 17:10 - 14:35. From 14:35 to 15:00 = 25 min. 15:00 to 17:10 = 2h10. Total 2h35. Yes."
+    }
+  },
+  "wlog_after_reload": [
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "recv returned 0 (peer closed?)",
+    "Client connection closed",
+    "Accepted client connection",
+    "[xbox0] XBOX0_RAM buffer 964 MiB at 0000027511800000",
+    "[xbox0] XBOX0_RAM buffer 48 MiB at 000002754DC60000",
+    "[xbox0] XBOX0_RAM buffer 60 MiB at 0000027550C60000",
+    "[xbox0] XBOX0_RAM buffer 76 MiB at 0000027554860000",
+    "[xbox0] pack #64 'blk.33.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 405 MiB, source decommitted 405 MiB)",
+    "[xbox0] token=512 gpu_matmuls=18402 cpu_nodes=145820 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=576 gpu_matmuls=20706 cpu_nodes=164060 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=640 gpu_matmuls=23010 cpu_nodes=182300 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=704 gpu_matmuls=25314 cpu_nodes=200540 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=768 gpu_matmuls=27612 cpu_nodes=218760 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=832 gpu_matmuls=29916 cpu_nodes=237000 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0",
+    "[xbox0] token=896 gpu_matmuls=32220 cpu_nodes=255240 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0"
+  ],
+  "match_cpu": {
+    "arithmetic": false,
+    "coding": true,
+    "reasoning": false
+  },
+  "match_reload": {
+    "arithmetic": true,
+    "coding": true,
+    "reasoning": true
+  }
+}

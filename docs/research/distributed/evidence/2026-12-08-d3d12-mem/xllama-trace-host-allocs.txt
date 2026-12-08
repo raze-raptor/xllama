@@ -1,0 +1,40 @@
+107359:[xllama] d3d12: D3D12_Host buffer 76.5 MiB
+115494:[xllama] d3d12: prefill_columns=1
+115499:[xllama] d3d12: D3D12_Host buffer 964.3 MiB
+115500:[xllama] d3d12: D3D12_Host buffer 48.0 MiB
+115501:[xllama] d3d12: D3D12_Host buffer 60.0 MiB
+115502:[xllama] d3d12: D3D12_Host buffer 76.5 MiB
+120297:[xllama] d3d12: prefill_columns=1
+120302:[xllama] d3d12: allocation of 4412348416 bytes failed: CreateCommittedResource D3D12_Host hr=0x887a0005
+120303:[xllama] d3d12: device removed, GetDeviceRemovedReason hr=0x887a0020
+120304:[xllama] d3d12: prefill_columns=1
+120309:[xllama] d3d12: D3D12_Host buffer 2366.1 MiB
+120310:[xllama] d3d12: D3D12_Host buffer 72.0 MiB
+120311:[xllama] d3d12: D3D12_Host buffer 124.0 MiB
+131576:[xllama] d3d12: prefill_columns=1
+131581:[xllama] d3d12: allocation of 4412348416 bytes failed: CreateCommittedResource D3D12_Host hr=0x887a0005
+131582:[xllama] d3d12: device removed, GetDeviceRemovedReason hr=0x887a0020
+131583:[xllama] d3d12: prefill_columns=1
+131588:[xllama] d3d12: allocation of 4226511872 bytes failed: CreateCommittedResource D3D12_Host hr=0x8007000e
+131589:[xllama] d3d12: prefill_columns=1
+131594:[xllama] d3d12: allocation of 4226511872 bytes failed: CreateCommittedResource D3D12_Host hr=0x8007000e
+131595:[xllama] d3d12: prefill_columns=1
+131600:[xllama] d3d12: D3D12_Host buffer 3098.2 MiB
+131601:[xllama] d3d12: D3D12_Host buffer 208.0 MiB
+131602:[xllama] d3d12: D3D12_Host buffer 126.0 MiB
+131695:[xllama] d3d12: prefill_columns=1
+131700:[xllama] d3d12: allocation of 4226511872 bytes failed: CreateCommittedResource D3D12_Host hr=0x8007000e
+131701:[xllama] d3d12: prefill_columns=1
+131706:[xllama] d3d12: D3D12_Host buffer 3098.2 MiB
+131707:[xllama] d3d12: D3D12_Host buffer 208.0 MiB
+131708:[xllama] d3d12: D3D12_Host buffer 126.0 MiB
+131801:[xllama] d3d12: prefill_columns=1
+131806:[xllama] d3d12: D3D12_Host buffer 1024.0 MiB
+131807:[xllama] d3d12: D3D12_Host buffer 2048.0 MiB
+131808:[xllama] d3d12: D3D12_Host buffer 3072.0 MiB
+131809:[xllama] d3d12: D3D12_Host buffer 3584.0 MiB
+131810:[xllama] d3d12: D3D12_Host buffer 3840.0 MiB
+131811:[xllama] d3d12: allocation of 4294967296 bytes failed: CreateCommittedResource D3D12_Host hr=0x887a0005
+131812:[xllama] d3d12: device removed, GetDeviceRemovedReason hr=0x887a0020
+131813:[xllama] d3d12: allocation of 268435456 bytes failed: CreateCommittedResource D3D12_Host hr=0x887a0005
+131816:[xllama] d3d12: allocation of 268435456 bytes failed: CreateCommittedResource D3D12_Host hr=0x887a0005

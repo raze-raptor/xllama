@@ -1,0 +1,92 @@
+
+=== q4fix-d3d12-ngl19-c4k === model=qwen3-14b-q4km.gguf ngl=19 ctx=4096 mode=d3d12
+{
+  "name": "q4fix-d3d12-ngl19-c4k",
+  "model": "qwen3-14b-q4km.gguf",
+  "ngl": 19,
+  "ctx": 4096,
+  "mode": "d3d12",
+  "load_s": 197.6,
+  "decode_tps_med": 3.118,
+  "decode_tps_all": [
+    3.118,
+    3.124,
+    3.118
+  ],
+  "ttft_ms_med": 2826.9,
+  "ttft_ms_all": [
+    2695.0,
+    2826.9,
+    2829.9
+  ],
+  "peak_rss_mib": 4727.0,
+  "peak_swap_mib": 3338,
+  "peak_ws_mib": 4450.0,
+  "predicted_n": 200,
+  "worker_repacks": 162,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0"
+}
+q4fix-d3d12-ngl19-c4k {"decode_tps_med": 3.118, "decode_tps_all": [3.118, 3.124, 3.118], "ttft_ms_med": 2826.9, "peak_rss_mib": 4727.0, "peak_swap_mib": 3338, "peak_ws_mib": 4450.0, "phase_peaks": {"load": {"bast_rss": 5548, "bast_swap": 5345, "xbox_ws": 4382}, "gen": {"bast_rss": 4853, "bast_swap": 3366, "xbox_ws": 4450}}, "last_token_line": "[xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0", "error": null}
+  W| [xbox0] token=64 gpu_matmuls=7872 cpu_nodes=32832 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=128 gpu_matmuls=15744 cpu_nodes=65664 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=192 gpu_matmuls=23616 cpu_nodes=98496 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=256 gpu_matmuls=31488 cpu_nodes=131328 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=320 gpu_matmuls=39360 cpu_nodes=164160 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=384 gpu_matmuls=47232 cpu_nodes=196992 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=448 gpu_matmuls=55104 cpu_nodes=229824 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=512 gpu_matmuls=62976 cpu_nodes=262656 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=576 gpu_matmuls=70848 cpu_nodes=295488 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=640 gpu_matmuls=78720 cpu_nodes=328320 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=704 gpu_matmuls=86592 cpu_nodes=361152 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+  W| [xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0
+
+=== q4fix-cpu-ngl19-c4k === model=qwen3-14b-q4km.gguf ngl=19 ctx=4096 mode=cpu
+{
+  "name": "q4fix-cpu-ngl19-c4k",
+  "model": "qwen3-14b-q4km.gguf",
+  "ngl": 19,
+  "ctx": 4096,
+  "mode": "cpu",
+  "load_s": 187.6,
+  "decode_tps_med": 2.753,
+  "decode_tps_all": [
+    2.75,
+    2.753,
+    2.765
+  ],
+  "ttft_ms_med": 4354.7,
+  "ttft_ms_all": [
+    4318.5,
+    4354.7,
+    4590.0
+  ],
+  "peak_rss_mib": 4964.0,
+  "peak_swap_mib": 3232,
+  "peak_ws_mib": 4366.0,
+  "predicted_n": 200,
+  "worker_repacks": 162,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0"
+}
+q4fix-cpu-ngl19-c4k {"decode_tps_med": 2.753, "decode_tps_all": [2.75, 2.753, 2.765], "ttft_ms_med": 4354.7, "peak_rss_mib": 4964.0, "peak_swap_mib": 3232, "peak_ws_mib": 4366.0, "phase_peaks": {"load": {"bast_rss": 4970, "bast_swap": 5323, "xbox_ws": 4010}, "gen": {"bast_rss": 5094, "bast_swap": 5054, "xbox_ws": 4366}}, "last_token_line": "[xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0", "error": null}
+  W| [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+  W| [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+  W| register_backend: registered backend RPC (0 devices)
+  W| register_backend: registered backend CPU (1 devices)
+  W| register_device: registered device CPU (CPU)
+  W| [rpcworker] device 0: CPU (CPU)
+  W| Starting RPC server v8.0.1
+  W|   endpoint       : 192.168.0.141:50052
+  W|   local cache    : n/a
+  W| Devices:
+  W|   CPU: CPU (5120 MiB, 5111 MiB free)
+  W|   transport      : TCP
+run1 server True
+  [run1] arithmetic pass=False :: ' Okay, so I need to figure out what 17 multiplied by 23 is. Let me think about how to approach this.'
+  [run1] coding pass=True :: ' Okay, I need to write a Python one-liner that reverses a string s. Let me think about how to do thi'
+  [run1] reasoning pass=True :: ' Okay, so I need to figure out how long the train journey is from 14:35 to 17:10. Let me think about'
+after_restart server True
+  [after_restart] arithmetic pass=False :: ' Okay, so I need to figure out what 17 multiplied by 23 is. Let me think about how to approach this.'
+  [after_restart] coding pass=True :: ' Okay, I need to write a Python one-liner that reverses a string s. Let me think about how to do thi'
+  [after_restart] reasoning pass=True :: ' Okay, so I need to figure out how long the train journey is from 14:35 to 17:10. Let me think about'
+REPEATABLE: {'arithmetic': True, 'coding': True, 'reasoning': True}
+=== Q4FIX DONE ===

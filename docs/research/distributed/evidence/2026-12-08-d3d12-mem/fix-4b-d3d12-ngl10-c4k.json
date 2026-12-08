@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "fix-4b-d3d12-ngl10-c4k",
+    "model": "spark-x26-4b-q4km.gguf",
+    "ngl": 10,
+    "ctx": 4096,
+    "mode": "d3d12",
+    "load_s": 46.0,
+    "decode_tps_med": 6.927,
+    "decode_tps_all": [
+      6.927,
+      6.927,
+      6.909
+    ],
+    "ttft_ms_med": 2601.7,
+    "ttft_ms_all": [
+      2587.9,
+      2601.7,
+      2603.3
+    ],
+    "peak_rss_mib": 3973.0,
+    "peak_swap_mib": 1805,
+    "peak_ws_mib": 1222.0,
+    "predicted_n": 200,
+    "worker_repacks": 162,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.926645122595876,
+      "prompt_n": 97,
+      "ttft_ms": 2587.887,
+      "peak_rss_mib": 3973.0,
+      "peak_swap_mib": 1805,
+      "peak_ws_mib": 1220.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.92734003544779,
+      "prompt_n": 97,
+      "ttft_ms": 2601.711,
+      "peak_rss_mib": 3973.0,
+      "peak_swap_mib": 1805,
+      "peak_ws_mib": 1221.0
+    },
+    {
+      "content": "",
+      "reasoning": "We need to list the first 12 prime numbers, then explain in two or three sentences what makes a number prime and why 1 is not considered prime.\n\nFirst, list the first 12 prime numbers. Primes are numb",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.909069219221711,
+      "prompt_n": 97,
+      "ttft_ms": 2603.269,
+      "peak_rss_mib": 3973.0,
+      "peak_swap_mib": 1575,
+      "peak_ws_mib": 1222.0
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+
+######## d3d12 ngl19 c4096 ########
+server ok: False
+BASTION:
+0.00.281.514 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 19, abort
+0.11.038.632 W [ggml_backend_rpc_buffer_type_alloc_buffer] endpoint: 192.168.0.141:50052, device: 0, size: 3.94 GiB -> failed
+0.11.038.684 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate RPC0[192.168.0.141:50052] buffer of size 4226511872
+0.11.129.779 E llama_model_load: error loading model: unable to allocate RPC0[192.168.0.141:50052] buffer
+0.11.130.229 E llama_model_load_from_file_impl: failed to load model
+0.11.130.766 E cmn  common_init_: failed to load model '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'
+0.11.131.822 E srv    load_model: failed to load model, '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'
+WORKER LOG (1269654 bytes):
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=1024 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] no allow= in rpcworker.cfg -> not listening
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] token=1 gpu_matmuls=0 cpu_nodes=671 weights_on_gpu=0
+   [xbox0] token=64 gpu_matmuls=0 cpu_nodes=42944 weights_on_gpu=0
+   [xbox0] token=128 gpu_matmuls=0 cpu_nodes=85888 weights_on_gpu=0
+   [xbox0] token=192 gpu_matmuls=0 cpu_nodes=128832 weights_on_gpu=0
+   [xbox0] token=256 gpu_matmuls=0 cpu_nodes=171776 weights_on_gpu=0
+   [xbox0] token=320 gpu_matmuls=0 cpu_nodes=214720 weights_on_gpu=0
+   [xbox0] token=384 gpu_matmuls=0 cpu_nodes=257664 weights_on_gpu=0
+   [xbox0] token=448 gpu_matmuls=0 cpu_nodes=300608 weights_on_gpu=0
+   [xbox0] token=512 gpu_matmuls=0 cpu_nodes=343552 weights_on_gpu=0
+   [xbox0] token=576 gpu_matmuls=0 cpu_nodes=386496 weights_on_gpu=0
+   [xbox0] token=640 gpu_matmuls=0 cpu_nodes=429440 weights_on_gpu=0
+   [xbox0] token=704 gpu_matmuls=0 cpu_nodes=472384 weights_on_gpu=0
+   [xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.28.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.28.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.28.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.29.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.29.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.29.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.29.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.30.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.30.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.30.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.30.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.31.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.31.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.31.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.32.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.32.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.32.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.32.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.33.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.33.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.33.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.33.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.34.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.34.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.34.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.34.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.35.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=36 cpu_nodes=285 weights_on_gpu=36
+   [xbox0] token=64 gpu_matmuls=2298 cpu_nodes=18220 weights_on_gpu=36
+   [xbox0] token=128 gpu_matmuls=4602 cpu_nodes=36460 weights_on_gpu=36
+   [xbox0] token=192 gpu_matmuls=6906 cpu_nodes=54700 weights_on_gpu=36
+   [xbox0] token=256 gpu_matmuls=9204 cpu_nodes=72920 weights_on_gpu=36
+   [xbox0] token=320 gpu_matmuls=11508 cpu_nodes=91160 weights_on_gpu=36
+   [xbox0] token=384 gpu_matmuls=13812 cpu_nodes=109400 weights_on_gpu=36
+   [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+   [xbox0] token=512 gpu_matmuls=18414 cpu_nodes=145860 weights_on_gpu=36
+   [xbox0] token=576 gpu_matmuls=20718 cpu_nodes=164100 weights_on_gpu=36
+   [xbox0] token=640 gpu_matmuls=23016 cpu_nodes=182320 weights_on_gpu=36
+   [xbox0] token=704 gpu_matmuls=25320 cpu_nodes=200560 weights_on_gpu=36
+   [xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 432.00 MiB refused: budget 4.39 GiB, allocated 4.16 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.28.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.28.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.28.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.29.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.29.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.29.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.29.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.30.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.30.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.30.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.30.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.31.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.31.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.31.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.32.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.32.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.32.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.32.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.33.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.33.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.33.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.33.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.34.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.34.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.34.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.34.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.35.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=36 cpu_nodes=285 weights_on_gpu=36
+   [xbox0] token=64 gpu_matmuls=2292 cpu_nodes=18200 weights_on_gpu=36
+   [xbox0] token=128 gpu_matmuls=4596 cpu_nodes=36440 weights_on_gpu=36
+   [xbox0] token=192 gpu_matmuls=6900 cpu_nodes=54680 weights_on_gpu=36
+   [xbox0] token=256 gpu_matmuls=9198 cpu_nodes=72900 weights_on_gpu=36
+   [xbox0] token=320 gpu_matmuls=11502 cpu_nodes=91140 weights_on_gpu=36
+   [xbox0] token=384 gpu_matmuls=13806 cpu_nodes=109380 weights_on_gpu=36
+   [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 304.00 MiB refused: budget 4.39 GiB, allocated 4.11 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 4.11 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 304.00 MiB refused: budget 4.39 GiB, allocated 4.11 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.31.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.31.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.31.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.31.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.31.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.31.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.31.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.32.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.32.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.32.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.32.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.32.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.32.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.32.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.33.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.33.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.33.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.33.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.33.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.33.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.33.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.34.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.34.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.34.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.34.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.34.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.34.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.34.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.35.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.35.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.35.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.35.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.36.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #37: weight 'blk.36.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #38: weight 'blk.36.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #39: weight 'blk.36.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #40: weight 'blk.36.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #41: weight 'blk.36.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #42: weight 'blk.36.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #43: weight 'blk.37.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #44: weight 'blk.37.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #45: weight 'blk.37.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #46: weight 'blk.37.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #47: weight 'blk.38.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #48: weight 'blk.38.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #49: weight 'blk.38.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #50: weight 'blk.39.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=50 cpu_nodes=271 weights_on_gpu=50
+   [xbox0] token=64 gpu_matmuls=3200 cpu_nodes=17344 weights_on_gpu=50
+   [xbox0] token=128 gpu_matmuls=6400 cpu_nodes=34688 weights_on_gpu=50
+   [xbox0] token=192 gpu_matmuls=9600 cpu_nodes=52032 weights_on_gpu=50
+   [xbox0] token=256 gpu_matmuls=12800 cpu_nodes=69376 weights_on_gpu=50
+   [xbox0] token=320 gpu_matmuls=16000 cpu_nodes=86720 weights_on_gpu=50
+   [xbox0] token=384 gpu_matmuls=19200 cpu_nodes=104064 weights_on_gpu=50
+   [xbox0] token=448 gpu_matmuls=22400 cpu_nodes=121408 weights_on_gpu=50
+   [xbox0] token=512 gpu_matmuls=25600 cpu_nodes=138752 weights_on_gpu=50
+   [xbox0] token=576 gpu_matmuls=28800 cpu_nodes=156096 weights_on_gpu=50
+   [xbox0] token=640 gpu_matmuls=32000 cpu_nodes=173440 weights_on_gpu=50
+   [xbox0] token=704 gpu_matmuls=35200 cpu_nodes=190784 weights_on_gpu=50
+   [xbox0] token=768 gpu_matmuls=38400 cpu_nodes=208128 weights_on_gpu=50
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 4.11 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.27.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.27.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.27.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.28.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.28.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.28.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.28.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.28.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.29.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.29.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.29.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.29.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.30.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.30.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=20 cpu_nodes=441 weights_on_gpu=20
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+
+######## d3d12 ngl14 c4096 ########
+server ok: True
+BASTION:
+0.00.278.358 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 14, abort
+WORKER LOG (1280688 bytes):
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=1024 allow= threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] no allow= in rpcworker.cfg -> not listening
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] token=1 gpu_matmuls=0 cpu_nodes=671 weights_on_gpu=0
+   [xbox0] token=64 gpu_matmuls=0 cpu_nodes=42944 weights_on_gpu=0
+   [xbox0] token=128 gpu_matmuls=0 cpu_nodes=85888 weights_on_gpu=0
+   [xbox0] token=192 gpu_matmuls=0 cpu_nodes=128832 weights_on_gpu=0
+   [xbox0] token=256 gpu_matmuls=0 cpu_nodes=171776 weights_on_gpu=0
+   [xbox0] token=320 gpu_matmuls=0 cpu_nodes=214720 weights_on_gpu=0
+   [xbox0] token=384 gpu_matmuls=0 cpu_nodes=257664 weights_on_gpu=0
+   [xbox0] token=448 gpu_matmuls=0 cpu_nodes=300608 weights_on_gpu=0
+   [xbox0] token=512 gpu_matmuls=0 cpu_nodes=343552 weights_on_gpu=0
+   [xbox0] token=576 gpu_matmuls=0 cpu_nodes=386496 weights_on_gpu=0
+   [xbox0] token=640 gpu_matmuls=0 cpu_nodes=429440 weights_on_gpu=0
+   [xbox0] token=704 gpu_matmuls=0 cpu_nodes=472384 weights_on_gpu=0
+   [xbox0] token=768 gpu_matmuls=0 cpu_nodes=515328 weights_on_gpu=0
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.28.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.28.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.28.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.29.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.29.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.29.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.29.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.30.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.30.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.30.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.30.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.31.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.31.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.31.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.32.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.32.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.32.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.32.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.33.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.33.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.33.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.33.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.34.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.34.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.34.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.34.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.35.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=36 cpu_nodes=285 weights_on_gpu=36
+   [xbox0] token=64 gpu_matmuls=2298 cpu_nodes=18220 weights_on_gpu=36
+   [xbox0] token=128 gpu_matmuls=4602 cpu_nodes=36460 weights_on_gpu=36
+   [xbox0] token=192 gpu_matmuls=6906 cpu_nodes=54700 weights_on_gpu=36
+   [xbox0] token=256 gpu_matmuls=9204 cpu_nodes=72920 weights_on_gpu=36
+   [xbox0] token=320 gpu_matmuls=11508 cpu_nodes=91160 weights_on_gpu=36
+   [xbox0] token=384 gpu_matmuls=13812 cpu_nodes=109400 weights_on_gpu=36
+   [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+   [xbox0] token=512 gpu_matmuls=18414 cpu_nodes=145860 weights_on_gpu=36
+   [xbox0] token=576 gpu_matmuls=20718 cpu_nodes=164100 weights_on_gpu=36
+   [xbox0] token=640 gpu_matmuls=23016 cpu_nodes=182320 weights_on_gpu=36
+   [xbox0] token=704 gpu_matmuls=25320 cpu_nodes=200560 weights_on_gpu=36
+   [xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 432.00 MiB refused: budget 4.39 GiB, allocated 4.16 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.28.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.28.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.28.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.29.attn_qkv.weight' (8847360 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.29.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.29.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.29.ffn_down.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.30.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.30.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.30.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.30.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.31.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.31.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.31.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.32.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.32.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.32.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.32.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.33.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.33.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.33.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.33.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.34.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.34.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.34.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.34.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.attn_qkv.weight' (12902400 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_gate.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_up.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.35.ffn_down.weight' (21504000 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=36 cpu_nodes=285 weights_on_gpu=36
+   [xbox0] token=64 gpu_matmuls=2292 cpu_nodes=18200 weights_on_gpu=36
+   [xbox0] token=128 gpu_matmuls=4596 cpu_nodes=36440 weights_on_gpu=36
+   [xbox0] token=192 gpu_matmuls=6900 cpu_nodes=54680 weights_on_gpu=36
+   [xbox0] token=256 gpu_matmuls=9198 cpu_nodes=72900 weights_on_gpu=36
+   [xbox0] token=320 gpu_matmuls=11502 cpu_nodes=91140 weights_on_gpu=36
+   [xbox0] token=384 gpu_matmuls=13806 cpu_nodes=109380 weights_on_gpu=36
+   [xbox0] token=448 gpu_matmuls=16110 cpu_nodes=127620 weights_on_gpu=36
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 304.00 MiB refused: budget 4.39 GiB, allocated 4.11 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 4.11 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [alloc_buffer] size 304.00 MiB refused: budget 4.39 GiB, allocated 4.11 GiB
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.31.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.31.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.31.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.31.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.31.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.31.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.31.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.32.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.32.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.32.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.32.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.32.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.32.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.32.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.33.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.33.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.33.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.33.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.33.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.33.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #21: weight 'blk.33.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #22: weight 'blk.34.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #23: weight 'blk.34.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #24: weight 'blk.34.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #25: weight 'blk.34.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #26: weight 'blk.34.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #27: weight 'blk.34.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #28: weight 'blk.34.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #29: weight 'blk.35.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #30: weight 'blk.35.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #31: weight 'blk.35.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #32: weight 'blk.35.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #33: weight 'blk.35.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #34: weight 'blk.35.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #35: weight 'blk.35.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #36: weight 'blk.36.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #37: weight 'blk.36.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #38: weight 'blk.36.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #39: weight 'blk.36.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #40: weight 'blk.36.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #41: weight 'blk.36.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #42: weight 'blk.36.ffn_down.weight' (73113600 bytes) host -> D3D12_Weights
+   [xbox0] repack #43: weight 'blk.37.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #44: weight 'blk.37.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #45: weight 'blk.37.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #46: weight 'blk.37.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #47: weight 'blk.38.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #48: weight 'blk.38.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #49: weight 'blk.38.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #50: weight 'blk.39.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=50 cpu_nodes=271 weights_on_gpu=50
+   [xbox0] token=64 gpu_matmuls=3200 cpu_nodes=17344 weights_on_gpu=50
+   [xbox0] token=128 gpu_matmuls=6400 cpu_nodes=34688 weights_on_gpu=50
+   [xbox0] token=192 gpu_matmuls=9600 cpu_nodes=52032 weights_on_gpu=50
+   [xbox0] token=256 gpu_matmuls=12800 cpu_nodes=69376 weights_on_gpu=50
+   [xbox0] token=320 gpu_matmuls=16000 cpu_nodes=86720 weights_on_gpu=50
+   [xbox0] token=384 gpu_matmuls=19200 cpu_nodes=104064 weights_on_gpu=50
+   [xbox0] token=448 gpu_matmuls=22400 cpu_nodes=121408 weights_on_gpu=50
+   [xbox0] token=512 gpu_matmuls=25600 cpu_nodes=138752 weights_on_gpu=50
+   [xbox0] token=576 gpu_matmuls=28800 cpu_nodes=156096 weights_on_gpu=50
+   [xbox0] token=640 gpu_matmuls=32000 cpu_nodes=173440 weights_on_gpu=50
+   [xbox0] token=704 gpu_matmuls=35200 cpu_nodes=190784 weights_on_gpu=50
+   [xbox0] token=768 gpu_matmuls=38400 cpu_nodes=208128 weights_on_gpu=50
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 4.11 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.27.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.27.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.27.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.28.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.28.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.28.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.28.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.28.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.29.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.29.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.29.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.29.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.30.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.30.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=20 cpu_nodes=441 weights_on_gpu=20
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [alloc_buffer] device: 0, size: 3.94 GiB -> failed
+   [rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+   [rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=4 (1024 = App, 5120 = Game)
+   register_backend: registered backend RPC (0 devices)
+   register_backend: registered backend CPU (1 devices)
+   register_device: registered device CPU (CPU)
+   [rpcworker] device 0: CPU (CPU)
+   register_backend: registered backend D3D12 (1 devices)
+   register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+   [rpcworker] device=d3d12: GPU+CPU worker device ready
+     XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+   [xbox0] repack #1: weight 'blk.27.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #2: weight 'blk.27.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #3: weight 'blk.27.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #4: weight 'blk.27.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #5: weight 'blk.27.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #6: weight 'blk.27.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #7: weight 'blk.27.ffn_down.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #8: weight 'blk.28.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #9: weight 'blk.28.attn_v.weight' (4300800 bytes) host -> D3D12_Weights
+   [xbox0] repack #10: weight 'blk.28.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #11: weight 'blk.28.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #12: weight 'blk.28.ffn_gate.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #13: weight 'blk.28.ffn_up.weight' (50135040 bytes) host -> D3D12_Weights
+   [xbox0] repack #14: weight 'blk.29.attn_q.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #15: weight 'blk.29.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #16: weight 'blk.29.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #17: weight 'blk.29.attn_output.weight' (14745600 bytes) host -> D3D12_Weights
+   [xbox0] repack #18: weight 'blk.30.attn_v.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #19: weight 'blk.30.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] repack #20: weight 'blk.31.attn_k.weight' (2949120 bytes) host -> D3D12_Weights
+   [xbox0] token=1 gpu_matmuls=20 cpu_nodes=441 weights_on_gpu=20
+[trimmed: 24246 repeated 'failed to allocate D3D12_Weights buffer' lines removed]

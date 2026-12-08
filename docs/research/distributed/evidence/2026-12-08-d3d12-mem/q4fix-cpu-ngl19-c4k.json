@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "name": "q4fix-cpu-ngl19-c4k",
+    "model": "qwen3-14b-q4km.gguf",
+    "ngl": 19,
+    "ctx": 4096,
+    "mode": "cpu",
+    "load_s": 187.6,
+    "decode_tps_med": 2.753,
+    "decode_tps_all": [
+      2.75,
+      2.753,
+      2.765
+    ],
+    "ttft_ms_med": 4354.7,
+    "ttft_ms_all": [
+      4318.5,
+      4354.7,
+      4590.0
+    ],
+    "peak_rss_mib": 4964.0,
+    "peak_swap_mib": 3232,
+    "peak_ws_mib": 4366.0,
+    "predicted_n": 200,
+    "worker_repacks": 162,
+    "last_token_line": "[xbox0] token=768 gpu_matmuls=94464 cpu_nodes=393984 weights_on_gpu=123 gpu_mib=3256 decommitted_mib=3255 restores=0"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.7496635427402936,
+      "prompt_n": 38,
+      "ttft_ms": 4318.478,
+      "peak_rss_mib": 4964.0,
+      "peak_swap_mib": 3232,
+      "peak_ws_mib": 4364.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.7526578156130364,
+      "prompt_n": 38,
+      "ttft_ms": 4354.74,
+      "peak_rss_mib": 4910.0,
+      "peak_swap_mib": 3214,
+      "peak_ws_mib": 4365.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 2.765434728493301,
+      "prompt_n": 38,
+      "ttft_ms": 4590.003,
+      "peak_rss_mib": 4910.0,
+      "peak_swap_mib": 3209,
+      "peak_ws_mib": 4366.0
+    }
+  ]
+}

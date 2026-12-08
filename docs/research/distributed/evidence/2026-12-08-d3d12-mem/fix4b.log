@@ -1,0 +1,83 @@
+cpu server True
+  [cpu] arithmetic pass=True :: '391 We need answer number only. Compute 17*23 = 391. Need final only number.'
+  [cpu] coding pass=True :: ' We need answer only code. Need write Python one-liner reverses string s. Output only code'
+  [cpu] reasoning pass=True :: ' We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hou'
+
+=== fix-4b-d3d12-ngl10-c4k === model=spark-x26-4b-q4km.gguf ngl=10 ctx=4096 mode=d3d12
+{
+  "name": "fix-4b-d3d12-ngl10-c4k",
+  "model": "spark-x26-4b-q4km.gguf",
+  "ngl": 10,
+  "ctx": 4096,
+  "mode": "d3d12",
+  "load_s": 46.0,
+  "decode_tps_med": 6.927,
+  "decode_tps_all": [
+    6.927,
+    6.927,
+    6.909
+  ],
+  "ttft_ms_med": 2601.7,
+  "ttft_ms_all": [
+    2587.9,
+    2601.7,
+    2603.3
+  ],
+  "peak_rss_mib": 3973.0,
+  "peak_swap_mib": 1805,
+  "peak_ws_mib": 1222.0,
+  "predicted_n": 200,
+  "worker_repacks": 162,
+  "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0"
+}
+BENCH {"decode_tps_med": 6.927, "ttft_ms_med": 2601.7, "peak_rss_mib": 3973.0, "peak_swap_mib": 1805, "peak_ws_mib": 1222.0, "last_token_line": "[xbox0] token=768 gpu_matmuls=27624 cpu_nodes=218800 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0", "error": null}
+d3d12 server True
+  [d3d12] arithmetic pass=True :: '391 We need answer only number. 17*23 = 391. Need ensure no extra.'
+  [d3d12] coding pass=True :: ' We need answer only code. Need write Python one-liner reverses string s. Output only code'
+  [d3d12] reasoning pass=True :: ' We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hou'
+reloaded (worker kept running) True
+  [d3d12-reload] arithmetic pass=True :: '391 We need answer only number. 17*23 = 391. Need ensure no extra.'
+  [d3d12-reload] coding pass=True :: ' We need answer only code. Need write Python one-liner reverses string s. Output only code'
+  [d3d12-reload] reasoning pass=True :: ' We need answer. Need compute duration from 14:35 to 17:10. Difference: 17:10 - 14:35. Hou'
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| recv returned 0 (peer closed?)
+  W| Client connection closed
+  W| Accepted client connection
+  W| [xbox0] XBOX0_RAM buffer 964 MiB at 0000027511800000
+  W| [xbox0] XBOX0_RAM buffer 48 MiB at 000002754DC60000
+  W| [xbox0] XBOX0_RAM buffer 60 MiB at 0000027550C60000
+  W| [xbox0] XBOX0_RAM buffer 76 MiB at 0000027554860000
+  W| [xbox0] pack #64 'blk.33.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 405 MiB, source decommitted 405 MiB)
+  W| [xbox0] token=512 gpu_matmuls=18402 cpu_nodes=145820 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=576 gpu_matmuls=20706 cpu_nodes=164060 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=640 gpu_matmuls=23010 cpu_nodes=182300 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=704 gpu_matmuls=25314 cpu_nodes=200540 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=768 gpu_matmuls=27612 cpu_nodes=218760 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=832 gpu_matmuls=29916 cpu_nodes=237000 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+  W| [xbox0] token=896 gpu_matmuls=32220 cpu_nodes=255240 weights_on_gpu=36 gpu_mib=527 decommitted_mib=527 restores=0
+MATCH vs CPU: {'arithmetic': False, 'coding': True, 'reasoning': False} | MATCH after reload: {'arithmetic': True, 'coding': True, 'reasoning': True}
+=== FIX4B DONE ===
