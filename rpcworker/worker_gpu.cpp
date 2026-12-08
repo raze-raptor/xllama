@@ -83,19 +83,38 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         ggml_tensor * gw = place_weight(n);
         if (gw) n->src[0] = gw;
     }
-    // 2) per-node dispatch: D3D12 if supported, else CPU. Topological order means
-    //    every source is already computed; tensors live in GPU-readable host memory.
-    struct ggml_init_params ip = { ggml_graph_overhead() + ggml_tensor_overhead(), nullptr, true };
+    // 2) batched dispatch: group *consecutive* same-backend nodes into one
+    //    graph_compute call. Topological order means every source is already
+    //    computed and lives in GPU-readable host memory. This collapses the
+    //    per-node call overhead (321-671 calls/token) that dominated decode:
+    //    an all-CPU-fallback graph (e.g. Q3_K, unsupported on D3D12) becomes a
+    //    single CPU graph_compute, matching the plain-CPU backend.
+    const int N = ggml_graph_n_nodes(g);
+    struct ggml_init_params ip = { ggml_graph_overhead_custom(N, false) + ggml_tensor_overhead(), nullptr, true };
     ggml_context * gc = ggml_init(ip);
-    ggml_cgraph * one = ggml_new_graph(gc);
-    for (int i = 0; i < ggml_graph_n_nodes(g); i++) {
+    ggml_cgraph * run = ggml_new_graph_custom(gc, N, false);
+    int cur = -1; // -1 none, 0 cpu, 1 gpu
+    auto flush = [&](int which) -> enum ggml_status {
+        if (run->n_nodes == 0) return GGML_STATUS_SUCCESS;
+        enum ggml_status st = ggml_backend_graph_compute(which == 1 ? g_gpu : g_cpu, run);
+        run->n_nodes = 0; run->n_leafs = 0;
+        return st;
+    };
+    for (int i = 0; i < N; i++) {
         ggml_tensor * n = ggml_graph_node(g, i);
         if (ggml_is_empty(n) || n->op == GGML_OP_NONE) continue;
-        one->nodes[0] = n; one->n_nodes = 1; one->n_leafs = 0;
-        bool gpu = ggml_backend_dev_supports_op(g_gpu_dev, n);
-        enum ggml_status st = ggml_backend_graph_compute((gpu ? g_gpu : g_cpu), one);
+        int b = ggml_backend_dev_supports_op(g_gpu_dev, n) ? 1 : 0;
+        if (cur != -1 && b != cur) {
+            enum ggml_status st = flush(cur);
+            if (st != GGML_STATUS_SUCCESS) { ggml_free(gc); return st; }
+        }
+        cur = b;
+        run->nodes[run->n_nodes++] = n;
+        if (b == 1 && n->op == GGML_OP_MUL_MAT) g_gpu_matmuls++; else g_cpu_nodes++;
+    }
+    if (cur != -1) {
+        enum ggml_status st = flush(cur);
         if (st != GGML_STATUS_SUCCESS) { ggml_free(gc); return st; }
-        if (gpu && n->op == GGML_OP_MUL_MAT) g_gpu_matmuls++; else g_cpu_nodes++;
     }
     ggml_free(gc);
     if (g_tok == 1 || g_tok % 64 == 0)
