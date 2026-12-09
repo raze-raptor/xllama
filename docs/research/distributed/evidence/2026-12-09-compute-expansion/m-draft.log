@@ -1,0 +1,143 @@
+server True 191.7665717601776
+0 {'decode_tps': 3.1699332563384686, 'ttft_ms': 2428.443, 'predicted_n': 200, 'peak_ws_mib': 4448.0, 'error': None}
+1 {'decode_tps': 3.160759617258376, 'ttft_ms': 2307.964, 'predicted_n': 200, 'peak_ws_mib': 4449.0, 'error': None}
+2 {'decode_tps': 3.1574289972757574, 'ttft_ms': 2274.088, 'predicted_n': 200, 'peak_ws_mib': 4450.0, 'error': None}
+3 {'decode_tps': 3.161646250455162, 'ttft_ms': 2270.804, 'predicted_n': 200, 'peak_ws_mib': 4452.0, 'error': None}
+{
+ "tag": "native-draft06-ngl19",
+ "ngl": 19,
+ "mode": "d3d12",
+ "load_s": 191.8,
+ "decode_tps_all": [
+  3.160759617258376,
+  3.1574289972757574,
+  3.161646250455162
+ ],
+ "decode_tps_med": 3.160759617258376,
+ "ttft_ms_all": [
+  2307.964,
+  2274.088,
+  2270.804
+ ],
+ "ttft_ms_med": 2274.088,
+ "xbox_peak_ws_mib": 4451.73046875,
+ "phases": {
+  "idle": {
+   "secs": 24.4,
+   "min_avail_mib": 2072,
+   "max_swap_used_mib": 3349,
+   "swapin_mib_s": 0.02,
+   "swapout_mib_s": 0.0,
+   "majflt_sys_per_s": 6.2,
+   "majflt_srv_per_s": 0.0,
+   "peak_srv_rss_mib": 4981
+  },
+  "load": {
+   "secs": 192.7,
+   "min_avail_mib": 1778,
+   "max_swap_used_mib": 5415,
+   "swapin_mib_s": 19.67,
+   "swapout_mib_s": 20.37,
+   "majflt_sys_per_s": 3529.8,
+   "majflt_srv_per_s": null,
+   "peak_srv_rss_mib": 5679
+  },
+  "warmup_req": {
+   "secs": 65.9,
+   "min_avail_mib": 2078,
+   "max_swap_used_mib": 3310,
+   "swapin_mib_s": 0.51,
+   "swapout_mib_s": 0.0,
+   "majflt_sys_per_s": 171.6,
+   "majflt_srv_per_s": 32.6,
+   "peak_srv_rss_mib": 4802
+  },
+  "warm_prefill": [
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2067,
+    "max_swap_used_mib": 3269,
+    "swapin_mib_s": 0.15,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 185.0,
+    "majflt_srv_per_s": 136.5,
+    "peak_srv_rss_mib": 4839
+   },
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2056,
+    "max_swap_used_mib": 3264,
+    "swapin_mib_s": 0.09,
+    "swapout_mib_s": 0.05,
+    "majflt_sys_per_s": 78.7,
+    "majflt_srv_per_s": 39.5,
+    "peak_srv_rss_mib": 4839
+   },
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2073,
+    "max_swap_used_mib": 3298,
+    "swapin_mib_s": 14.6,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 3606.2,
+    "majflt_srv_per_s": 25.1,
+    "peak_srv_rss_mib": 4801
+   }
+  ],
+  "warm_decode": [
+   {
+    "secs": 60.8,
+    "min_avail_mib": 2041,
+    "max_swap_used_mib": 3269,
+    "swapin_mib_s": 0.08,
+    "swapout_mib_s": 0.01,
+    "majflt_sys_per_s": 29.7,
+    "majflt_srv_per_s": 4.8,
+    "peak_srv_rss_mib": 4839
+   },
+   {
+    "secs": 60.8,
+    "min_avail_mib": 2055,
+    "max_swap_used_mib": 3300,
+    "swapin_mib_s": 0.11,
+    "swapout_mib_s": 0.06,
+    "majflt_sys_per_s": 43.6,
+    "majflt_srv_per_s": 11.8,
+    "peak_srv_rss_mib": 4839
+   },
+   {
+    "secs": 60.8,
+    "min_avail_mib": 2046,
+    "max_swap_used_mib": 3298,
+    "swapin_mib_s": 0.06,
+    "swapout_mib_s": 0.04,
+    "majflt_sys_per_s": 17.4,
+    "majflt_srv_per_s": 10.8,
+    "peak_srv_rss_mib": 4801
+   }
+  ]
+ },
+ "worker_prof": [
+  "[xbox0] prof graphs=64 ms/graph: total=127.2 gpu=46.6 cpu=49.1 setup=31.2 other=0.3 idle_between=461.2 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=82.4 gpu=33.3 cpu=48.8 setup=0.1 other=0.2 idle_between=232.1 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=84.0 gpu=33.4 cpu=50.3 setup=0.1 other=0.2 idle_between=232.7 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=95.6 gpu=46.3 cpu=49.0 setup=0.1 other=0.2 idle_between=284.5 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=83.1 gpu=33.4 cpu=49.4 setup=0.1 other=0.2 idle_between=233.8 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=84.3 gpu=33.6 cpu=50.4 setup=0.1 other=0.2 idle_between=233.4 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=96.2 gpu=46.3 cpu=49.6 setup=0.1 other=0.2 idle_between=273.9 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=82.5 gpu=33.4 cpu=48.8 setup=0.1 other=0.2 idle_between=233.5 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=84.1 gpu=33.5 cpu=50.3 setup=0.1 other=0.2 idle_between=233.7 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=96.3 gpu=46.4 cpu=49.6 setup=0.1 other=0.2 idle_between=275.4 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=82.3 gpu=33.3 cpu=48.6 setup=0.1 other=0.2 idle_between=233.8 gpu_runs=108.0 cpu_runs=109.0",
+  "[xbox0] prof graphs=64 ms/graph: total=83.7 gpu=33.4 cpu=49.9 setup=0.1 other=0.2 idle_between=233.1 gpu_runs=108.0 cpu_runs=109.0"
+ ],
+ "srv_spec": [
+  "3.00.087.306 I common_speculative_init_result: loading draft model '/home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf'"
+ ],
+ "env": {
+  "RB2": "1",
+  "BUILD": "native",
+  "EXTRA": "-md /home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf --spec-draft-n-max 4 -ngld 0",
+  "XGPU_MB": "3600"
+ }
+}

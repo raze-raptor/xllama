@@ -1,0 +1,183 @@
+{
+  "tag": "native-draft06s-ngl19",
+  "ngl": 19,
+  "mode": "d3d12",
+  "load_s": 191.4,
+  "decode_tps_all": [
+    5.062807304771027,
+    5.02863911051612,
+    5.058250584971429
+  ],
+  "decode_tps_med": 5.058250584971429,
+  "ttft_ms_all": [
+    2360.397,
+    2385.152,
+    2367.554
+  ],
+  "ttft_ms_med": 2367.554,
+  "xbox_peak_ws_mib": 4473.8359375,
+  "phases": {
+    "idle": {
+      "secs": 23.3,
+      "min_avail_mib": 5875,
+      "max_swap_used_mib": 1745,
+      "swapin_mib_s": 0.41,
+      "swapout_mib_s": 0.0,
+      "majflt_sys_per_s": 117.7,
+      "majflt_srv_per_s": null,
+      "peak_srv_rss_mib": 0
+    },
+    "load": {
+      "secs": 193.7,
+      "min_avail_mib": 1701,
+      "max_swap_used_mib": 5429,
+      "swapin_mib_s": 20.02,
+      "swapout_mib_s": 20.86,
+      "majflt_sys_per_s": 3594.0,
+      "majflt_srv_per_s": null,
+      "peak_srv_rss_mib": 5937
+    },
+    "warmup_req": {
+      "secs": 43.3,
+      "min_avail_mib": 1687,
+      "max_swap_used_mib": 3645,
+      "swapin_mib_s": 3.27,
+      "swapout_mib_s": 3.46,
+      "majflt_sys_per_s": 1124.8,
+      "majflt_srv_per_s": 775.7,
+      "peak_srv_rss_mib": 5637
+    },
+    "warm_prefill": [
+      {
+        "secs": 3.1,
+        "min_avail_mib": 1912,
+        "max_swap_used_mib": 3612,
+        "swapin_mib_s": 0.04,
+        "swapout_mib_s": 0.02,
+        "majflt_sys_per_s": 32.1,
+        "majflt_srv_per_s": 5.5,
+        "peak_srv_rss_mib": 5489
+      },
+      {
+        "secs": 3.1,
+        "min_avail_mib": 1896,
+        "max_swap_used_mib": 3593,
+        "swapin_mib_s": 0.02,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 8.8,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 5407
+      },
+      {
+        "secs": 3.1,
+        "min_avail_mib": 1876,
+        "max_swap_used_mib": 3589,
+        "swapin_mib_s": 0.02,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 8.5,
+        "majflt_srv_per_s": 0.3,
+        "peak_srv_rss_mib": 5407
+      }
+    ],
+    "warm_decode": [
+      {
+        "secs": 38.2,
+        "min_avail_mib": 1903,
+        "max_swap_used_mib": 3612,
+        "swapin_mib_s": 0.52,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 157.5,
+        "majflt_srv_per_s": 0.1,
+        "peak_srv_rss_mib": 5409
+      },
+      {
+        "secs": 38.3,
+        "min_avail_mib": 1888,
+        "max_swap_used_mib": 3592,
+        "swapin_mib_s": 0.09,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 25.6,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 5407
+      },
+      {
+        "secs": 37.3,
+        "min_avail_mib": 1885,
+        "max_swap_used_mib": 3589,
+        "swapin_mib_s": 0.06,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 19.4,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 5407
+      }
+    ]
+  },
+  "worker_prof": [
+    "[xbox0] prof graphs=64 ms/graph: total=281.2 gpu=151.6 cpu=97.9 setup=31.5 other=0.3 idle_between=909.3 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=240.1 gpu=141.1 cpu=98.6 setup=0.1 other=0.3 idle_between=657.8 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=241.3 gpu=141.3 cpu=99.7 setup=0.1 other=0.3 idle_between=662.2 gpu_runs=108.0 cpu_runs=109.0"
+  ],
+  "srv_spec": [
+    "2.58.141.669 I common_speculative_init_result: loading draft model '/home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf'",
+    "4.04.727.042 I slot print_timing: id  0 | task 0 | draft acceptance = 0.82162 (  152 accepted /   185 generated), mean len =  4.23",
+    "4.49.135.734 I slot print_timing: id  0 | task 49 | draft acceptance = 0.82162 (  152 accepted /   185 generated), mean len =  4.23",
+    "5.33.373.229 I slot print_timing: id  0 | task 98 | draft acceptance = 0.82162 (  152 accepted /   185 generated), mean len =  4.23",
+    "6.17.445.024 I slot print_timing: id  0 | task 147 | draft acceptance = 0.82162 (  152 accepted /   185 generated), mean len =  4.23"
+  ],
+  "env": {
+    "RB2": "1",
+    "BUILD": "native",
+    "EXTRA": "--spec-type draft-simple -md /home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf --spec-draft-n-max 4 -ngld 0",
+    "XGPU_MB": "3600"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.067861208242288,
+      "prompt_n": 38,
+      "ttft_ms": 2980.64,
+      "peak_rss_mib": 5621.0,
+      "peak_swap_mib": 3637,
+      "peak_ws_mib": 4466.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.062807304771027,
+      "prompt_n": 38,
+      "ttft_ms": 2360.397,
+      "peak_rss_mib": 5489.0,
+      "peak_swap_mib": 3611,
+      "peak_ws_mib": 4470.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.02863911051612,
+      "prompt_n": 38,
+      "ttft_ms": 2385.152,
+      "peak_rss_mib": 5407.0,
+      "peak_swap_mib": 3592,
+      "peak_ws_mib": 4472.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.058250584971429,
+      "prompt_n": 38,
+      "ttft_ms": 2367.554,
+      "peak_rss_mib": 5407.0,
+      "peak_swap_mib": 3589,
+      "peak_ws_mib": 4474.0
+    }
+  ]
+}

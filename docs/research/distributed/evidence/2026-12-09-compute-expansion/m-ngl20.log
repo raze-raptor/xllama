@@ -1,0 +1,138 @@
+server True 198.4281668663025
+0 {'decode_tps': 4.787114492647532, 'ttft_ms': 2376.718, 'predicted_n': 200, 'peak_ws_mib': 4523.0, 'error': None}
+1 {'decode_tps': 4.766126302107502, 'ttft_ms': 2491.22, 'predicted_n': 200, 'peak_ws_mib': 4528.0, 'error': None}
+2 {'decode_tps': 4.722408297238155, 'ttft_ms': 2355.904, 'predicted_n': 200, 'peak_ws_mib': 4531.0, 'error': None}
+3 {'decode_tps': 4.748630980426452, 'ttft_ms': 2380.428, 'predicted_n': 200, 'peak_ws_mib': 4533.0, 'error': None}
+{
+ "tag": "q14-ngl20-kvq8-spec",
+ "ngl": 20,
+ "mode": "d3d12",
+ "load_s": 198.4,
+ "decode_tps_all": [
+  4.766126302107502,
+  4.722408297238155,
+  4.748630980426452
+ ],
+ "decode_tps_med": 4.748630980426452,
+ "ttft_ms_all": [
+  2491.22,
+  2355.904,
+  2380.428
+ ],
+ "ttft_ms_med": 2380.428,
+ "xbox_peak_ws_mib": 4533.171875,
+ "phases": {
+  "idle": {
+   "secs": 23.4,
+   "min_avail_mib": 5836,
+   "max_swap_used_mib": 1881,
+   "swapin_mib_s": 0.08,
+   "swapout_mib_s": 0.0,
+   "majflt_sys_per_s": 37.7,
+   "majflt_srv_per_s": 0.0,
+   "peak_srv_rss_mib": 83
+  },
+  "load": {
+   "secs": 200.8,
+   "min_avail_mib": 2066,
+   "max_swap_used_mib": 5136,
+   "swapin_mib_s": 17.74,
+   "swapout_mib_s": 18.12,
+   "majflt_sys_per_s": 3323.9,
+   "majflt_srv_per_s": 2824.9,
+   "peak_srv_rss_mib": 5646
+  },
+  "warmup_req": {
+   "secs": 45.4,
+   "min_avail_mib": 2046,
+   "max_swap_used_mib": 3124,
+   "swapin_mib_s": 0.34,
+   "swapout_mib_s": 0.44,
+   "majflt_sys_per_s": 177.7,
+   "majflt_srv_per_s": 85.9,
+   "peak_srv_rss_mib": 5668
+  },
+  "warm_prefill": [
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2097,
+    "max_swap_used_mib": 3143,
+    "swapin_mib_s": 3.97,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 735.7,
+    "majflt_srv_per_s": 225.6,
+    "peak_srv_rss_mib": 5613
+   },
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2193,
+    "max_swap_used_mib": 3245,
+    "swapin_mib_s": 0.15,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 47.3,
+    "majflt_srv_per_s": 35.4,
+    "peak_srv_rss_mib": 5489
+   },
+   {
+    "secs": 3.1,
+    "min_avail_mib": 2170,
+    "max_swap_used_mib": 3241,
+    "swapin_mib_s": 0.02,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 5.9,
+    "majflt_srv_per_s": 4.2,
+    "peak_srv_rss_mib": 5491
+   }
+  ],
+  "warm_decode": [
+   {
+    "secs": 40.3,
+    "min_avail_mib": 2092,
+    "max_swap_used_mib": 3225,
+    "swapin_mib_s": 0.56,
+    "swapout_mib_s": 0.45,
+    "majflt_sys_per_s": 185.9,
+    "majflt_srv_per_s": 39.3,
+    "peak_srv_rss_mib": 5613
+   },
+   {
+    "secs": 40.2,
+    "min_avail_mib": 2161,
+    "max_swap_used_mib": 3244,
+    "swapin_mib_s": 0.08,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 22.1,
+    "majflt_srv_per_s": 6.3,
+    "peak_srv_rss_mib": 5491
+   },
+   {
+    "secs": 40.3,
+    "min_avail_mib": 2172,
+    "max_swap_used_mib": 3239,
+    "swapin_mib_s": 0.03,
+    "swapout_mib_s": 0.0,
+    "majflt_sys_per_s": 10.2,
+    "majflt_srv_per_s": 0.0,
+    "peak_srv_rss_mib": 5491
+   }
+  ]
+ },
+ "worker_prof": [
+  "[xbox0] prof graphs=64 ms/graph: total=305.9 gpu=159.5 cpu=112.6 setup=33.6 other=0.4 idle_between=891.5 gpu_runs=114.0 cpu_runs=115.0",
+  "[xbox0] prof graphs=64 ms/graph: total=263.4 gpu=148.8 cpu=114.2 setup=0.2 other=0.3 idle_between=658.3 gpu_runs=114.0 cpu_runs=115.0",
+  "[xbox0] prof graphs=64 ms/graph: total=264.0 gpu=148.7 cpu=114.9 setup=0.2 other=0.3 idle_between=659.1 gpu_runs=114.0 cpu_runs=115.0"
+ ],
+ "srv_spec": [
+  "3.06.293.502 I common_speculative_init_result: loading draft model '/home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf'",
+  "4.13.545.992 I slot print_timing: id  0 | task 0 | draft acceptance = 0.76923 (  150 accepted /   195 generated), mean len =  4.06",
+  "5.01.210.757 I slot print_timing: id  0 | task 51 | draft acceptance = 0.76923 (  150 accepted /   195 generated), mean len =  4.06",
+  "5.48.533.623 I slot print_timing: id  0 | task 102 | draft acceptance = 0.76923 (  150 accepted /   195 generated), mean len =  4.06",
+  "6.35.169.607 I slot print_timing: id  0 | task 153 | draft acceptance = 0.76923 (  150 accepted /   195 generated), mean len =  4.06"
+ ],
+ "env": {
+  "RB2": "1",
+  "BUILD": "native",
+  "EXTRA": "-ctk q8_0 -ctv q8_0 -fa on -ub 256 --spec-type draft-simple -md /home/matt/xboxai-rpc/models/qwen3-0.6b-q8.gguf --spec-draft-n-max 4 -ngld 0",
+  "XGPU_MB": "3600"
+ }
+}

@@ -1,0 +1,3 @@
+server False 3.02.106.339 E srv    load_model: failed to create_context with model '/home/matt/xboxai-rpc/models/qwen3-14b-q4km.gguf'
+3.02.107.362 I srv    operator(): operator(): cleaning up before exit...
+3.02.108.916 E srv  server_run_i: exiting due to model loading error

@@ -1,0 +1,63 @@
+{
+  "tag": "q35-3node",
+  "decode_tps_all": [
+    5.979360150172682,
+    6.080907606323142,
+    6.143795313191853
+  ],
+  "decode_tps_med": 6.080907606323142,
+  "ttft_ms_med": 3290.844,
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "Here's a thinking process:\n\n1.  **Identify the User's Request:**\n   - List the first 12 prime numbers.\n   - Explain in 2-3 sentences what makes a number prime.\n   - Explain why 1 is not considered pri",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.803816986693219,
+      "prompt_n": 40,
+      "ttft_ms": 7692.402,
+      "peak_rss_mib": 2368.0,
+      "peak_swap_mib": 1843,
+      "peak_ws_mib": 3424.0
+    },
+    {
+      "content": "",
+      "reasoning": "Here's a thinking process:\n\n1.  **Identify the User's Request:**\n   - List the first 12 prime numbers.\n   - Explain in 2-3 sentences what makes a number prime.\n   - Explain why 1 is not considered pri",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 5.979360150172682,
+      "prompt_n": 40,
+      "ttft_ms": 3196.85,
+      "peak_rss_mib": 2499.0,
+      "peak_swap_mib": 1842,
+      "peak_ws_mib": 3426.0
+    },
+    {
+      "content": "",
+      "reasoning": "Here's a thinking process:\n\n1.  **Identify the User's Request:**\n   - List the first 12 prime numbers.\n   - Explain in 2-3 sentences what makes a number prime.\n   - Explain why 1 is not considered pri",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.080907606323142,
+      "prompt_n": 40,
+      "ttft_ms": 3306.363,
+      "peak_rss_mib": 2499.0,
+      "peak_swap_mib": 1836,
+      "peak_ws_mib": 3429.0
+    },
+    {
+      "content": "",
+      "reasoning": "Here's a thinking process:\n\n1.  **Identify the User's Request:**\n   - List the first 12 prime numbers.\n   - Explain in 2-3 sentences what makes a number prime.\n   - Explain why 1 is not considered pri",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 6.143795313191853,
+      "prompt_n": 40,
+      "ttft_ms": 3290.844,
+      "peak_rss_mib": 2499.0,
+      "peak_swap_mib": 1836,
+      "peak_ws_mib": 3432.0
+    }
+  ],
+  "srv_alloc": [
+    "0.00.092.628 I srv    load_model: loading model '/home/matt/xboxai-rpc/models/qwen36-35b-a3b-iq3xxs.gguf'"
+  ]
+}

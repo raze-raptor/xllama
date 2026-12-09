@@ -1,0 +1,8 @@
+#!/bin/bash
+# run-bench2.sh <model> <ngl> <ctx> <rpc_endpoint|-> [extra llama-server args...]; BUILD=rpc|native (default native)
+cd ~/xboxai-rpc/build/${BUILD:-native}/bin
+M="$1"; NGL="$2"; CTX="$3"; EP="$4"; shift 4
+ARGS=(-m "$M" -ngl "$NGL" -c "$CTX" --host 127.0.0.1 --port 8099 --no-warmup -t 4)
+if [ -n "$EP" ] && [ "$EP" != "-" ]; then export GGML_RPC=1; ARGS+=(--rpc "$EP"); fi
+exec ./llama-server "${ARGS[@]}" "$@"
+9.57.958.130 I slot print_timing: id  0 | task 0 | prompt eval time =   58332.37 ms /  3386 tokens (   17.23 ms per token,    58.05 tokens per second)

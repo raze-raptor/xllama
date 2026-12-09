@@ -1,0 +1,14 @@
+{
+  "arithmetic": {
+    "pass": true,
+    "ans": "391 "
+  },
+  "coding": {
+    "pass": true,
+    "ans": "s[::-1] "
+  },
+  "reasoning": {
+    "pass": true,
+    "ans": "To find the duration of the journey, we subtract the departure time from the arrival time.\n\n**Departure time:** 14:35  \n**Arrival time:** 17:10\n\n### Step 1: Subtract hours\n17:10 - 14:35 = 2 hours and 35 minutes\n\n### Step 2: Add minutes\n35 minutes is the same as 35 minutes.\n\n### Final Answer:\n**2 hours and 35 minutes** "
+  }
+}

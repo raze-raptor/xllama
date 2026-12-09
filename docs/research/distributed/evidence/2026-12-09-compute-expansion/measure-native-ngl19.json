@@ -1,0 +1,186 @@
+{
+  "tag": "native-ngl19",
+  "ngl": 19,
+  "mode": "d3d12",
+  "load_s": 200.1,
+  "decode_tps_all": [
+    3.160137724201251,
+    3.159190196997893,
+    3.145864372396738
+  ],
+  "decode_tps_med": 3.159190196997893,
+  "ttft_ms_all": [
+    2199.319,
+    2269.013,
+    2255.838
+  ],
+  "ttft_ms_med": 2255.838,
+  "xbox_peak_ws_mib": 4469.0078125,
+  "phases": {
+    "idle": {
+      "secs": 23.3,
+      "min_avail_mib": 5879,
+      "max_swap_used_mib": 1792,
+      "swapin_mib_s": 0.01,
+      "swapout_mib_s": 0.0,
+      "majflt_sys_per_s": 1.9,
+      "majflt_srv_per_s": null,
+      "peak_srv_rss_mib": 0
+    },
+    "load": {
+      "secs": 201.9,
+      "min_avail_mib": 2206,
+      "max_swap_used_mib": 5464,
+      "swapin_mib_s": 18.87,
+      "swapout_mib_s": 19.55,
+      "majflt_sys_per_s": 3248.9,
+      "majflt_srv_per_s": null,
+      "peak_srv_rss_mib": 5883
+    },
+    "warmup_req": {
+      "secs": 65.9,
+      "min_avail_mib": 2133,
+      "max_swap_used_mib": 3404,
+      "swapin_mib_s": 0.52,
+      "swapout_mib_s": 0.0,
+      "majflt_sys_per_s": 144.4,
+      "majflt_srv_per_s": 1.7,
+      "peak_srv_rss_mib": 4943
+    },
+    "warm_prefill": [
+      {
+        "secs": 3.1,
+        "min_avail_mib": 2108,
+        "max_swap_used_mib": 3370,
+        "swapin_mib_s": 0.14,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 39.6,
+        "majflt_srv_per_s": 2.3,
+        "peak_srv_rss_mib": 4981
+      },
+      {
+        "secs": 3.1,
+        "min_avail_mib": 2081,
+        "max_swap_used_mib": 3354,
+        "swapin_mib_s": 0.01,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 1.6,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 4981
+      },
+      {
+        "secs": 3.1,
+        "min_avail_mib": 2075,
+        "max_swap_used_mib": 3353,
+        "swapin_mib_s": 0.02,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 12.8,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 4981
+      }
+    ],
+    "warm_decode": [
+      {
+        "secs": 61.7,
+        "min_avail_mib": 2079,
+        "max_swap_used_mib": 3370,
+        "swapin_mib_s": 0.28,
+        "swapout_mib_s": 0.02,
+        "majflt_sys_per_s": 87.8,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 4981
+      },
+      {
+        "secs": 60.8,
+        "min_avail_mib": 2068,
+        "max_swap_used_mib": 3354,
+        "swapin_mib_s": 0.02,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 5.8,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 4981
+      },
+      {
+        "secs": 61.8,
+        "min_avail_mib": 2071,
+        "max_swap_used_mib": 3353,
+        "swapin_mib_s": 0.07,
+        "swapout_mib_s": 0.0,
+        "majflt_sys_per_s": 17.6,
+        "majflt_srv_per_s": 0.0,
+        "peak_srv_rss_mib": 4981
+      }
+    ]
+  },
+  "worker_prof": [
+    "[xbox0] prof graphs=64 ms/graph: total=127.7 gpu=46.8 cpu=49.4 setup=31.3 other=0.3 idle_between=476.9 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=83.2 gpu=33.5 cpu=49.4 setup=0.1 other=0.2 idle_between=232.2 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=84.9 gpu=33.6 cpu=50.9 setup=0.1 other=0.2 idle_between=235.6 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=96.1 gpu=46.4 cpu=49.4 setup=0.1 other=0.2 idle_between=291.6 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=83.3 gpu=33.4 cpu=49.5 setup=0.1 other=0.2 idle_between=233.1 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=84.3 gpu=33.4 cpu=50.6 setup=0.1 other=0.2 idle_between=233.6 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=96.1 gpu=46.3 cpu=49.5 setup=0.1 other=0.2 idle_between=280.3 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=82.9 gpu=33.4 cpu=49.2 setup=0.1 other=0.2 idle_between=232.6 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=84.0 gpu=33.4 cpu=50.2 setup=0.1 other=0.2 idle_between=234.4 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=96.8 gpu=46.5 cpu=49.9 setup=0.1 other=0.2 idle_between=289.1 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=82.1 gpu=33.3 cpu=48.4 setup=0.1 other=0.2 idle_between=235.8 gpu_runs=108.0 cpu_runs=109.0",
+    "[xbox0] prof graphs=64 ms/graph: total=84.0 gpu=33.4 cpu=50.3 setup=0.1 other=0.2 idle_between=236.1 gpu_runs=108.0 cpu_runs=109.0"
+  ],
+  "srv_spec": [],
+  "env": {
+    "RB2": "1",
+    "BUILD": "native",
+    "EXTRA": "",
+    "XGPU_MB": "3600"
+  },
+  "runs": [
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.1556148656100538,
+      "prompt_n": 38,
+      "ttft_ms": 2167.624,
+      "peak_rss_mib": 4943.0,
+      "peak_swap_mib": 3403,
+      "peak_ws_mib": 4465.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.160137724201251,
+      "prompt_n": 38,
+      "ttft_ms": 2199.319,
+      "peak_rss_mib": 4981.0,
+      "peak_swap_mib": 3370,
+      "peak_ws_mib": 4466.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.159190196997893,
+      "prompt_n": 38,
+      "ttft_ms": 2269.013,
+      "peak_rss_mib": 4981.0,
+      "peak_swap_mib": 3354,
+      "peak_ws_mib": 4468.0
+    },
+    {
+      "content": "",
+      "reasoning": "Okay, the user wants me to list the first 12 prime numbers and then explain what makes a number prime and why 1 isn't considered prime. Let me start by recalling the definition of a prime number. A pr",
+      "finish": "length",
+      "predicted_n": 200,
+      "decode_tps": 3.145864372396738,
+      "prompt_n": 38,
+      "ttft_ms": 2255.838,
+      "peak_rss_mib": 4981.0,
+      "peak_swap_mib": 3353,
+      "peak_ws_mib": 4469.0
+    }
+  ]
+}
