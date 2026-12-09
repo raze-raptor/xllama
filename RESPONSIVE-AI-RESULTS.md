@@ -106,6 +106,32 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
 - **32K:** not run. It would take E ~7–8 min of prefill; memory stayed flat, so it's feasible next.
 - **Default:** `cluster.sh big` now starts at 16K context.
 
+
+## Follow-up checks without the PC (M, `e2e2.py`)
+- **Router lost-worker fix, live retest: incomplete.**
+  - I stopped the Xbox worker under the 14B (q14). The server didn't log "worker was lost".
+  - It hung for 136 s, then streamed `"Compute error."` inside an HTTP **200** response. The router therefore still sent the next request to q14.
+  - `cluster.sh auto` caught the server exiting and had Bonsai serving 154 s after the stop. The router then routed to `fast` (first token 1.4 s).
+  - **Next fix:** also treat `Compute error` / a stalled stream as down, and shorten the RPC timeout. Not done.
+- **Reasoning budget** (Bonsai-8B, Bastion only, 3 reasoning prompts):
+
+  | Setting | Score | Total time |
+  |---|---|---|
+  | Thinking, unlimited | 2/3 | 15–18 s |
+  | `--reasoning-budget 256` | 2/3 | 17–20 s |
+  | Thinking off | 2/3 | 17–21 s |
+
+  No measurable effect. The similar times suggest Bonsai's template ignores the thinking switch. For the 35B, thinking on/off is the measured lever (§2).
+- **Streaming vs not** (Bonsai, short answers):
+
+  | Prompt | Streaming: first token | Streaming: total | Non-streaming: total |
+  |---|---|---|---|
+  | One-word answer | 1.27 s | 2.24 s | 1.09 s |
+  | Short list | 1.11 s | 4.46 s | 3.46 s |
+
+  Streaming shows text sooner on longer answers and adds about 1 s to the total on tiny ones.
+- **PC-local 9B through the router:** blocked. Claude Code stopped that run for low PC memory, and it was not restarted.
+
 ## Launch commands
 PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):
 ```powershell

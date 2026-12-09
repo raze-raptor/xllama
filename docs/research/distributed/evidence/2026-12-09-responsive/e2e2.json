@@ -1,0 +1,95 @@
+{
+ "q14_load_s": 197,
+ "before": {
+  "status": 200,
+  "routed": "q14",
+  "total_s": 6.85
+ },
+ "right_after_stop": {
+  "status": 200,
+  "routed": "q14",
+  "total_s": 135.76,
+  "body": ":\n\n:\n\n:\n\n:\n\ndata: {\"error\":{\"code\":500,\"message\":\"Compute error.\",\"type\":\"server_error\"}}\n\n",
+  "s_after_stop": 135.8
+ },
+ "after_detect": {
+  "status": 200,
+  "routed": "q14",
+  "total_s": 0.01,
+  "body": "data: {\"error\":{\"code\":500,\"message\":\"Compute error.\",\"type\":\"server_error\"}}\n\n",
+  "s_after_stop": 139.8
+ },
+ "fast_up_after_stop_s": 154,
+ "on_fast": {
+  "status": 200,
+  "routed": "fast",
+  "first_s": 1.41,
+  "total_s": 1.48
+ },
+ "router_log": "127.0.0.1 - - [09/Dec/2026 17:36:30] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 17:36:32] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 17:36:34] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 17:36:36] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [09/Dec/2026 17:36:36] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n17:36:38 auto hard=False -> fast\n[cluster] 17:30:41 profile=q14 nodes: xbox=1 pc=0\n[cluster] 17:36:24 worker lost or server exited -> relaunching\n[cluster] 17:36:33 profile=fast nodes: xbox=0 pc=0",
+ "think-unlimited": [
+  {
+   "ok": true,
+   "first_s": 3.32,
+   "total_s": 18.38
+  },
+  {
+   "ok": false,
+   "first_s": 3.38,
+   "total_s": 16.26
+  },
+  {
+   "ok": true,
+   "first_s": 2.99,
+   "total_s": 14.74
+  }
+ ],
+ "think-budget-256": [
+  {
+   "ok": true,
+   "first_s": 3.52,
+   "total_s": 19.68
+  },
+  {
+   "ok": false,
+   "first_s": 4.03,
+   "total_s": 19.6
+  },
+  {
+   "ok": true,
+   "first_s": 3.43,
+   "total_s": 17.48
+  }
+ ],
+ "think-off": [
+  {
+   "ok": true,
+   "first_s": 3.5,
+   "total_s": 21.32
+  },
+  {
+   "ok": false,
+   "first_s": 4.0,
+   "total_s": 19.56
+  },
+  {
+   "ok": true,
+   "first_s": 3.43,
+   "total_s": 17.51
+  }
+ ],
+ "streaming": [
+  {
+   "q": "What is the capital of Australia?",
+   "stream_first_s": 1.27,
+   "stream_total_s": 2.24,
+   "nonstream_total_s": 1.09
+  },
+  {
+   "q": "Name three primary colours.",
+   "stream_first_s": 1.11,
+   "stream_total_s": 4.46,
+   "nonstream_total_s": 3.46
+  }
+ ]
+}
