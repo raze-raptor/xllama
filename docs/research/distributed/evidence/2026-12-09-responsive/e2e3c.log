@@ -1,0 +1,7 @@
+channel 4: open failed: connect failed: Connection refused
+18:07:38 q14 up 193
+18:07:41 before {'status': 200, 'routed': 'q14', 'total_s': 2.84}
+18:07:41 Xbox worker stopped
+18:09:57 after stop {'status': 503, 'routed': None, 'total_s': 135.85, 'body': '{"error": {"message": "no healthy backend for model=auto; up=[\'q14\']. Start one with ~/cluster.sh <profile>."}}', 's_after_stop': 135.9}
+18:10:01 after detect {'status': 503, 'routed': None, 'total_s': 0.01, 'body': '{"error": {"message": "no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>."}}', 's_after_stop': 139.9}
+18:10:13 fast 150 {'status': 200, 'routed': 'fast', 'first_s': 1.41, 'total_s': 1.49}

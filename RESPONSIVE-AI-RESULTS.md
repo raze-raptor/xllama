@@ -103,16 +103,25 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
   | 8K | 5,343 | 62.8 | 86 s | yes | 7.8 s, yes |
   | 16K | 11,399 | 58.6 | 196 s | yes | 9.3 s, yes |
 
-- **32K:** not run. It would take E ~7–8 min of prefill; memory stayed flat, so it's feasible next.
+- **32K: started, not finished.**
+  - The 35B loaded warm at 32K context in 204 s, with Vega at 7.67 GB, the Xbox at 3.66 GB and the PC at 4.0–4.7 GB available.
+  - Claude Code stopped the job for low PC memory during the ~26K-token recall prompt, before any result. My guard (1 GB floor) hadn't tripped. Not restarted.
 - **Default:** `cluster.sh big` now starts at 16K context.
 
 
 ## Follow-up checks without the PC (M, `e2e2.py`)
-- **Router lost-worker fix, live retest: incomplete.**
-  - I stopped the Xbox worker under the 14B (q14). The server didn't log "worker was lost".
-  - It hung for 136 s, then streamed `"Compute error."` inside an HTTP **200** response. The router therefore still sent the next request to q14.
-  - `cluster.sh auto` caught the server exiting and had Bonsai serving 154 s after the stop. The router then routed to `fast` (first token 1.4 s).
-  - **Next fix:** also treat `Compute error` / a stalled stream as down, and shorten the RPC timeout. Not done.
+- **Router and `cluster.sh` failover, fixed and verified live** (third run, `e2e3c.log`). I stopped the Xbox worker under the 14B (q14):
+  - **What llama.cpp does:**
+    - The request in flight hangs ~135 s, then gets `"Compute error."` inside an HTTP **200** stream.
+    - The server logs `decode() failed`, but logs "an RPC worker was lost" only on the *next* decode.
+  - **Fixes:**
+    - The router holds back the stream until its first data line. It fails over on an in-band error and skips that backend for 300 s.
+    - `cluster.sh auto` now also relaunches on `decode() failed`, matched as a fixed string. My first `-E` pattern treated `()` as a group and never matched; that cost a retest.
+  - **Measured result:**
+    - The stalled request gets a clean 503 (no healthy backend) instead of an error stream.
+    - The next request gets an instant 503.
+    - Bonsai (`fast`) is serving **150 s after the stop**, and the router sends requests to it (first token 1.4 s).
+    - In-flight requests are still lost, and the ~135 s RPC stall before the error remains.
 - **Reasoning budget** (Bonsai-8B, Bastion only, 3 reasoning prompts):
 
   | Setting | Score | Total time |

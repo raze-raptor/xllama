@@ -29,6 +29,6 @@ if [ "$1" != auto ]; then args "$1" || { echo "[cluster] $1 unavailable (nodes d
 while true; do
   for p in big q14 fast; do args $p && break; done
   ( run ) > $LOG 2>&1 & S=$!
-  until grep -q "an RPC worker was lost" $LOG 2>/dev/null || ! kill -0 $S 2>/dev/null; do sleep 2; done
+  until grep -qF -e "an RPC worker was lost" -e "decode() failed" $LOG 2>/dev/null || ! kill -0 $S 2>/dev/null; do sleep 2; done
   echo "[cluster] $(date +%T) worker lost or server exited -> relaunching"; kill -9 $S 2>/dev/null; wait $S 2>/dev/null; sleep 3
 done

@@ -4,6 +4,7 @@ Backends: cluster = llama-server started by ~/cluster.sh (127.0.0.1:8099; profil
           pc = PC-local llama-server reached through the PC's reverse tunnel (127.0.0.1:50071).
 model: "auto" (default) | "quick" | "hard" | a profile name (big, q14, fast, pc) for an explicit override."""
 import http.server,http.client,json,sys,time,socketserver,os
+BAD={}  # backend name -> time it streamed an error; skipped for 300 s
 CLUSTER=("127.0.0.1",8099); PC=("127.0.0.1",50071)
 PROFILE_OF={"qwen36-35b":"big","qwen3-14b":"q14","bonsai":"fast"}
 def get(addr,path,t=2):
@@ -29,9 +30,9 @@ def is_hard(body):
     return bool(body.get("tools")) or len(text)>1500 or any(w in text.lower() for w in HARD_WORDS)
 def route(model,hard,up):
     """Ordered candidate list. Quick: fastest first. Hard: most capable first. Explicit name: only that."""
-    if model in ("big","q14","fast","pc","cluster"): return [model] if model in up else []
+    if model in ("big","q14","fast","pc","cluster"): return [model] if model in up and time.time()-BAD.get(model,0)>300 else []
     order=["big","pc","q14","fast","cluster"] if (model=="hard" or (model=="auto" and hard)) else ["pc","fast","q14","big","cluster"]
-    return [b for b in order if b in up]
+    return [b for b in order if b in up and time.time()-BAD.get(b,0)>300]
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version="HTTP/1.1"
     def reply(self,code,obj):
@@ -48,7 +49,14 @@ class H(http.server.BaseHTTPRequestHandler):
             try:
                 c=http.client.HTTPConnection(*up[name],timeout=1800); c.request("POST",self.path,json.dumps(body).encode(),{"Content-Type":"application/json"}); r=c.getresponse()
                 if r.status>=500: r.read(); continue   # e.g. lost RPC worker: try the next backend
+                head=b""   # llama.cpp reports a dead RPC node as HTTP 200 + in-band error: hold back until the first data line
+                while b"data:" not in head and b"{" not in head:
+                    chunk=r.read1(65536)
+                    if not chunk: break
+                    head+=chunk
+                if b'"error"' in head.split(b"choices")[0] and b'"choices"' not in head: BAD[name]=time.time(); continue
                 self.send_response(r.status); self.send_header("Content-Type",r.getheader("Content-Type","application/json")); self.send_header("X-Routed-To",name); self.send_header("Transfer-Encoding","chunked"); self.end_headers()
+                self.wfile.write(b"%x\r\n%s\r\n"%(len(head),head))
                 while (chunk:=r.read1(65536)): self.wfile.write(b"%x\r\n%s\r\n"%(len(chunk),chunk)); self.wfile.flush()
                 self.wfile.write(b"0\r\n\r\n"); sys.stderr.write(f"{time.strftime('%T')} {model} hard={hard} -> {name}\n"); return
             except (ConnectionError,OSError,http.client.HTTPException): continue
@@ -60,6 +68,7 @@ def selftest():
     assert route("q14",False,up)==[] and route("big",False,up)==["big"] and route("auto",True,{"q14":1})==["q14"]
     import tempfile; f=tempfile.NamedTemporaryFile("w",delete=False); f.write("x an RPC worker was lost; reload"); f.close()
     assert worker_lost(f.name) and not worker_lost(f.name+"-missing"); os.unlink(f.name)
+    BAD["pc"]=time.time(); assert route("auto",False,up)==["fast","big"]; BAD.clear()
     assert is_hard({"tools":[1],"messages":[]}) and not is_hard({"messages":[{"content":"hi"}]})
 if __name__=="__main__":
     selftest()

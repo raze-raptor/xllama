@@ -1,0 +1,30 @@
+{
+ "q14_load_s": 193,
+ "before": {
+  "status": 200,
+  "routed": "q14",
+  "total_s": 2.84
+ },
+ "right_after_stop": {
+  "status": 503,
+  "routed": null,
+  "total_s": 135.85,
+  "body": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=['q14']. Start one with ~/cluster.sh <profile>.\"}}",
+  "s_after_stop": 135.9
+ },
+ "after_detect": {
+  "status": 503,
+  "routed": null,
+  "total_s": 0.01,
+  "body": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+  "s_after_stop": 139.9
+ },
+ "fast_up_after_stop_s": 150,
+ "on_fast": {
+  "status": 200,
+  "routed": "fast",
+  "first_s": 1.41,
+  "total_s": 1.49
+ },
+ "router_log": "127.0.0.1 - - [09/Dec/2026 18:10:05] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 18:10:07] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 18:10:09] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 18:10:11] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [09/Dec/2026 18:10:13] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n18:10:13 auto hard=False -> fast\n[cluster] 18:04:28 profile=q14 nodes: xbox=1 pc=0\n[cluster] 18:09:59 worker lost or server exited -> relaunching\n[cluster] 18:10:08 profile=fast nodes: xbox=0 pc=0"
+}
