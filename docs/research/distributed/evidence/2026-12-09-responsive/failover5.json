@@ -1,0 +1,50 @@
+{
+ "q14_load_s": 197,
+ "warm": {
+  "status": 200,
+  "routed": "q14",
+  "text": "4",
+  "error": null,
+  "end": 1796841914.49334,
+  "s": 4.2
+ },
+ "worker_stop_call_s": 0.51,
+ "loss_to_router_detect_s": 0.53,
+ "inflight": {
+  "status": 200,
+  "routed": "q14",
+  "text": "The lighthouse keeper, Elias, had spent thirty years tending the beacon that sto",
+  "error": {
+   "code": 500,
+   "message": "Compute error.",
+   "type": "server_error"
+  },
+  "s": 10.49,
+  "loss_to_end_s": 0.49
+ },
+ "loss_to_first_good_fallback_s": 12.17,
+ "fallback_answer": {
+  "routed": "fast",
+  "text": "4",
+  "s": 1.53
+ },
+ "attempts": 11,
+ "first_attempts": [
+  {
+   "status": 503,
+   "s": 0.01,
+   "t": 0.54
+  },
+  {
+   "status": 503,
+   "s": 0.02,
+   "t": 1.56
+  },
+  {
+   "status": 503,
+   "s": 0.01,
+   "t": 2.58
+  }
+ ],
+ "cluster_log": "[cluster] 18:41:56 profile=q14 nodes: xbox=1 pc=0\n[cluster] 18:45:25 worker lost or server exited -> relaunching\n[cluster] 18:45:33 profile=fast nodes: xbox=0 pc=0\n127.0.0.1 - - [09/Dec/2026 18:45:33] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 18:45:34] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [09/Dec/2026 18:45:36] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n18:45:36 auto hard=False -> fast"
+}

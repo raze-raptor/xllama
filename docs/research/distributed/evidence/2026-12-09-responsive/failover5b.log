@@ -1,0 +1,14 @@
+channel 2: open failed: connect failed: Connection refused
+18:45:10 q14 up 197
+18:45:14 warm {'status': 200, 'routed': 'q14', 'text': '4', 'error': None, 'end': 1796841914.49334, 's': 4.2}
+18:45:25 Xbox worker stop issued
+18:45:25 router stops routing to q14 after 0.53
+18:45:25 in-flight {'status': 200, 'routed': 'q14', 'text': 'The lighthouse keeper, Elias, had spent thirty years tending the beacon that sto', 'error': {'code': 500, 'message': 'Compute error.', 'type': 'server_error'}, 's': 10.49, 'loss_to_end_s': 0.49}
+18:45:36 first good fallback 12.17 {'routed': 'fast', 'text': '4', 's': 1.53} attempts 11
+[cluster] 18:41:56 profile=q14 nodes: xbox=1 pc=0
+[cluster] 18:45:25 worker lost or server exited -> relaunching
+[cluster] 18:45:33 profile=fast nodes: xbox=0 pc=0
+127.0.0.1 - - [09/Dec/2026 18:45:33] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [09/Dec/2026 18:45:34] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [09/Dec/2026 18:45:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+18:45:36 auto hard=False -> fast

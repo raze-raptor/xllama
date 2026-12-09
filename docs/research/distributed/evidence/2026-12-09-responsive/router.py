@@ -15,11 +15,15 @@ def backends():
     """{name: addr} of healthy backends. cluster is named by the profile it is serving."""
     up={}
     s,_=get(CLUSTER,"/health")
-    if s==200 and not worker_lost():
+    if s==200 and not worker_lost() and cluster_state()!="down":
         _,p=get(CLUSTER,"/props"); m=json.loads(p or b"{}").get("model_path","")
         up[next((v for k,v in PROFILE_OF.items() if k in m),"cluster")]=CLUSTER
     if get(PC,"/health")[0]==200: up["pc"]=PC
     return up
+def cluster_state(f=os.path.expanduser("~/cluster-state")):
+    """cluster.sh auto writes "down" as soon as a profile's worker stops answering (checked every ~2 s)."""
+    try: return open(f).read().strip()
+    except OSError: return ""
 def worker_lost(log=os.path.expanduser("~/cluster-srv.log")):
     """llama.cpp keeps /health ok after an RPC worker is lost; cluster.sh rewrites this log per launch, so the marker means the live server is dead."""
     try: return "an RPC worker was lost" in open(log,errors="replace").read()[-200000:]
@@ -57,7 +61,11 @@ class H(http.server.BaseHTTPRequestHandler):
                 if b'"error"' in head.split(b"choices")[0] and b'"choices"' not in head: BAD[name]=time.time(); continue
                 self.send_response(r.status); self.send_header("Content-Type",r.getheader("Content-Type","application/json")); self.send_header("X-Routed-To",name); self.send_header("Transfer-Encoding","chunked"); self.end_headers()
                 self.wfile.write(b"%x\r\n%s\r\n"%(len(head),head))
-                while (chunk:=r.read1(65536)): self.wfile.write(b"%x\r\n%s\r\n"%(len(chunk),chunk)); self.wfile.flush()
+                try:
+                    while (chunk:=r.read1(65536)): self.wfile.write(b"%x\r\n%s\r\n"%(len(chunk),chunk)); self.wfile.flush()
+                except (ConnectionError,OSError,http.client.HTTPException):  # backend killed mid-answer (worker dropped)
+                    BAD[name]=time.time(); e=b'data: {"error":{"code":503,"message":"backend lost mid-answer; retry"}}\n\n'
+                    self.wfile.write(b"%x\r\n%s\r\n"%(len(e),e))
                 self.wfile.write(b"0\r\n\r\n"); sys.stderr.write(f"{time.strftime('%T')} {model} hard={hard} -> {name}\n"); return
             except (ConnectionError,OSError,http.client.HTTPException): continue
         self.reply(503,{"error":{"message":f"no healthy backend for model={model}; up={list(up)}. Start one with ~/cluster.sh <profile>."}})

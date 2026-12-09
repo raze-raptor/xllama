@@ -150,6 +150,31 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
 
   The explicit `model=pc` override also answered. **This is the sub-second quick-question route.**
 
+
+## Fast failover (M, `failover5.py`, `failover5b.log`)
+**Test:** with the 14B (q14) serving, I started a 400-token streamed request and stopped the Xbox worker 10 s into it.
+
+| Interval, from the worker stop | Time |
+|---|---|
+| Router stops routing to q14 | **0.53 s** |
+| The in-flight request ends with an error (`Compute error`, after the text already streamed) | **0.49 s** |
+| First successful fallback answer (Bonsai on Bastion, `fast`, "4", first token 1.5 s) | **12.2 s** |
+
+**How it works:**
+- `cluster.sh auto` watches llama-server's own TCP link to each worker the profile uses (`ss`, every 1 s).
+  - A stopped worker closes that link at once.
+  - Checks start only once every link has been seen, so a server that is still loading doesn't count as lost.
+- On loss, it writes `down` to `~/cluster-state`, kills the server and relaunches the best profile still available. Bonsai loads in about 8 s.
+- The router skips the cluster while the state file says `down`, fails over on an in-band error, and ends a stream cut mid-answer with an explicit error event.
+
+**What didn't work first:**
+- Probing the worker with a second TCP connection while llama-server was attached made the Xbox worker look down (it serves one client). The 14B was relaunched every ~20 s until I switched to watching the connection state.
+- Before these changes, the in-flight request stalled ~135 s, and the router kept routing to the dead server.
+
+**Limits:**
+- A worker that disappears without closing its socket (power or network loss) isn't caught this way. It still falls back to llama.cpp's ~135 s stall and the `decode() failed` trigger.
+- The answer in flight is lost; the client must retry.
+
 ## Launch commands
 PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):
 ```powershell
