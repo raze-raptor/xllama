@@ -1,0 +1,1784 @@
+{
+  "tag": "q35-2048",
+  "ctx": 2048,
+  "load_ok": true,
+  "load_s": 498.4,
+  "short_runs": [
+    {
+      "decode_tps": 6.152477133781612,
+      "ttft_ms": 5690.19,
+      "predicted_n": 64,
+      "error": null
+    },
+    {
+      "decode_tps": 6.752739441689934,
+      "ttft_ms": 3278.717,
+      "predicted_n": 64,
+      "error": null
+    },
+    {
+      "decode_tps": 6.685138872618181,
+      "ttft_ms": 3235.586,
+      "predicted_n": 64,
+      "error": null
+    }
+  ],
+  "tool": {
+    "call": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Leeds\",\"unit\":\"c\"}"
+    },
+    "ok": true
+  },
+  "guard_tripped": null,
+  "samples": [
+    {
+      "t": 1796794672.7,
+      "pc_free_mib": 6554,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 0,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794675.5,
+      "pc_free_mib": 6542,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 0,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794678.2,
+      "pc_free_mib": 6560,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 66,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794680.9,
+      "pc_free_mib": 6558,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 66,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794683.6,
+      "pc_free_mib": 6564,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794686.3,
+      "pc_free_mib": 6557,
+      "pc_rpc_ws_mib": 71,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4,
+      "bast_swap_mib": 1558
+    },
+    {
+      "t": 1796794689.1,
+      "pc_free_mib": 6568,
+      "pc_rpc_ws_mib": 72,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 2909,
+      "bast_swap_mib": 1557
+    },
+    {
+      "t": 1796794691.8,
+      "pc_free_mib": 6576,
+      "pc_rpc_ws_mib": 72,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4006,
+      "bast_swap_mib": 1647
+    },
+    {
+      "t": 1796794694.6,
+      "pc_free_mib": 6569,
+      "pc_rpc_ws_mib": 72,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4236,
+      "bast_swap_mib": 1932
+    },
+    {
+      "t": 1796794697.4,
+      "pc_free_mib": 6575,
+      "pc_rpc_ws_mib": 72,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4175,
+      "bast_swap_mib": 2109
+    },
+    {
+      "t": 1796794700.2,
+      "pc_free_mib": 6567,
+      "pc_rpc_ws_mib": 72,
+      "pc_rpc_private_mib": 58,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4213,
+      "bast_swap_mib": 2114
+    },
+    {
+      "t": 1796794703.0,
+      "pc_free_mib": 6504,
+      "pc_rpc_ws_mib": 74,
+      "pc_rpc_private_mib": 6425,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4712,
+      "bast_swap_mib": 2128
+    },
+    {
+      "t": 1796794706.3,
+      "pc_free_mib": 6121,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2090
+    },
+    {
+      "t": 1796794709.6,
+      "pc_free_mib": 6110,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2044
+    },
+    {
+      "t": 1796794712.9,
+      "pc_free_mib": 6122,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2042
+    },
+    {
+      "t": 1796794716.3,
+      "pc_free_mib": 6111,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2038
+    },
+    {
+      "t": 1796794719.6,
+      "pc_free_mib": 6114,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2024
+    },
+    {
+      "t": 1796794723.0,
+      "pc_free_mib": 6126,
+      "pc_rpc_ws_mib": 472,
+      "pc_rpc_private_mib": 6824,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4655,
+      "bast_swap_mib": 2020
+    },
+    {
+      "t": 1796794726.1,
+      "pc_free_mib": 5815,
+      "pc_rpc_ws_mib": 870,
+      "pc_rpc_private_mib": 7223,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4283,
+      "bast_swap_mib": 2003
+    },
+    {
+      "t": 1796794729.5,
+      "pc_free_mib": 6011,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4376,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796794732.8,
+      "pc_free_mib": 6028,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4385,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796794736.0,
+      "pc_free_mib": 6036,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4344,
+      "bast_swap_mib": 1986
+    },
+    {
+      "t": 1796794739.4,
+      "pc_free_mib": 6046,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4352,
+      "bast_swap_mib": 1984
+    },
+    {
+      "t": 1796794742.7,
+      "pc_free_mib": 6108,
+      "pc_rpc_ws_mib": 485,
+      "pc_rpc_private_mib": 6838,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4306,
+      "bast_swap_mib": 1981
+    },
+    {
+      "t": 1796794746.1,
+      "pc_free_mib": 6032,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4364,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794749.4,
+      "pc_free_mib": 6045,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4354,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794752.6,
+      "pc_free_mib": 6056,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4327,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794755.8,
+      "pc_free_mib": 6053,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4372,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794759.2,
+      "pc_free_mib": 6051,
+      "pc_rpc_ws_mib": 479,
+      "pc_rpc_private_mib": 6831,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4355,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794762.6,
+      "pc_free_mib": 5964,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4312,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794766.0,
+      "pc_free_mib": 5975,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4378,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794769.2,
+      "pc_free_mib": 5988,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4387,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794772.4,
+      "pc_free_mib": 5953,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4347,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794775.5,
+      "pc_free_mib": 6037,
+      "pc_rpc_ws_mib": 478,
+      "pc_rpc_private_mib": 6831,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4414,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794778.9,
+      "pc_free_mib": 5977,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4414,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794782.3,
+      "pc_free_mib": 5989,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4368,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794785.6,
+      "pc_free_mib": 5988,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4380,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794789.2,
+      "pc_free_mib": 6037,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4380,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794792.4,
+      "pc_free_mib": 6026,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4377,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794795.6,
+      "pc_free_mib": 6016,
+      "pc_rpc_ws_mib": 570,
+      "pc_rpc_private_mib": 6923,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4377,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794798.8,
+      "pc_free_mib": 6041,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4375,
+      "bast_swap_mib": 1975
+    },
+    {
+      "t": 1796794802.1,
+      "pc_free_mib": 6042,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4432,
+      "bast_swap_mib": 1989
+    },
+    {
+      "t": 1796794805.3,
+      "pc_free_mib": 6051,
+      "pc_rpc_ws_mib": 554,
+      "pc_rpc_private_mib": 6907,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4384,
+      "bast_swap_mib": 1982
+    },
+    {
+      "t": 1796794808.5,
+      "pc_free_mib": 6130,
+      "pc_rpc_ws_mib": 480,
+      "pc_rpc_private_mib": 6832,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4529,
+      "bast_swap_mib": 2016
+    },
+    {
+      "t": 1796794811.7,
+      "pc_free_mib": 6044,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4448,
+      "bast_swap_mib": 2015
+    },
+    {
+      "t": 1796794814.9,
+      "pc_free_mib": 6131,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4462,
+      "bast_swap_mib": 2017
+    },
+    {
+      "t": 1796794817.9,
+      "pc_free_mib": 6049,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4462,
+      "bast_swap_mib": 2008
+    },
+    {
+      "t": 1796794821.3,
+      "pc_free_mib": 6048,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4478,
+      "bast_swap_mib": 2027
+    },
+    {
+      "t": 1796794824.7,
+      "pc_free_mib": 6092,
+      "pc_rpc_ws_mib": 486,
+      "pc_rpc_private_mib": 6839,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4447,
+      "bast_swap_mib": 2021
+    },
+    {
+      "t": 1796794828.1,
+      "pc_free_mib": 6016,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4499,
+      "bast_swap_mib": 2012
+    },
+    {
+      "t": 1796794831.5,
+      "pc_free_mib": 6032,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4450,
+      "bast_swap_mib": 2012
+    },
+    {
+      "t": 1796794834.8,
+      "pc_free_mib": 6024,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4492,
+      "bast_swap_mib": 2011
+    },
+    {
+      "t": 1796794838.2,
+      "pc_free_mib": 6036,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4492,
+      "bast_swap_mib": 2008
+    },
+    {
+      "t": 1796794841.5,
+      "pc_free_mib": 6124,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4573,
+      "bast_swap_mib": 2002
+    },
+    {
+      "t": 1796794844.9,
+      "pc_free_mib": 6010,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4573,
+      "bast_swap_mib": 1996
+    },
+    {
+      "t": 1796794848.2,
+      "pc_free_mib": 6036,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4598,
+      "bast_swap_mib": 1996
+    },
+    {
+      "t": 1796794851.9,
+      "pc_free_mib": 6037,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4640,
+      "bast_swap_mib": 1993
+    },
+    {
+      "t": 1796794855.2,
+      "pc_free_mib": 6032,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4566,
+      "bast_swap_mib": 1993
+    },
+    {
+      "t": 1796794858.5,
+      "pc_free_mib": 6019,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4723,
+      "bast_swap_mib": 1993
+    },
+    {
+      "t": 1796794861.9,
+      "pc_free_mib": 6022,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4672,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796794865.2,
+      "pc_free_mib": 6028,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4648,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796794868.5,
+      "pc_free_mib": 6035,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4690,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796794871.8,
+      "pc_free_mib": 6036,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4616,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796794875.2,
+      "pc_free_mib": 6019,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4775,
+      "bast_swap_mib": 1991
+    },
+    {
+      "t": 1796794878.5,
+      "pc_free_mib": 6020,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4721,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794882.0,
+      "pc_free_mib": 6039,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4803,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794885.2,
+      "pc_free_mib": 5998,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4846,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794888.7,
+      "pc_free_mib": 6085,
+      "pc_rpc_ws_mib": 486,
+      "pc_rpc_private_mib": 6839,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4779,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794892.0,
+      "pc_free_mib": 5978,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4941,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794895.1,
+      "pc_free_mib": 5986,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4991,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794898.3,
+      "pc_free_mib": 5995,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4989,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794901.6,
+      "pc_free_mib": 6006,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5038,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796794904.9,
+      "pc_free_mib": 6063,
+      "pc_rpc_ws_mib": 486,
+      "pc_rpc_private_mib": 6839,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 4976,
+      "bast_swap_mib": 1980
+    },
+    {
+      "t": 1796794908.0,
+      "pc_free_mib": 5976,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5110,
+      "bast_swap_mib": 1979
+    },
+    {
+      "t": 1796794911.2,
+      "pc_free_mib": 5984,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5135,
+      "bast_swap_mib": 1979
+    },
+    {
+      "t": 1796794914.5,
+      "pc_free_mib": 5988,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5135,
+      "bast_swap_mib": 1979
+    },
+    {
+      "t": 1796794917.9,
+      "pc_free_mib": 6000,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5178,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794921.1,
+      "pc_free_mib": 6060,
+      "pc_rpc_ws_mib": 486,
+      "pc_rpc_private_mib": 6839,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5111,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794924.4,
+      "pc_free_mib": 5978,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5263,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794927.8,
+      "pc_free_mib": 5992,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5289,
+      "bast_swap_mib": 1976
+    },
+    {
+      "t": 1796794931.1,
+      "pc_free_mib": 5991,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5204,
+      "bast_swap_mib": 1957
+    },
+    {
+      "t": 1796794934.6,
+      "pc_free_mib": 5982,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5247,
+      "bast_swap_mib": 1957
+    },
+    {
+      "t": 1796794937.9,
+      "pc_free_mib": 6063,
+      "pc_rpc_ws_mib": 480,
+      "pc_rpc_private_mib": 6832,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5268,
+      "bast_swap_mib": 1957
+    },
+    {
+      "t": 1796794941.2,
+      "pc_free_mib": 5963,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5268,
+      "bast_swap_mib": 1956
+    },
+    {
+      "t": 1796794944.8,
+      "pc_free_mib": 5981,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5255,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794948.0,
+      "pc_free_mib": 5985,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5255,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794951.3,
+      "pc_free_mib": 5985,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5255,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794954.6,
+      "pc_free_mib": 6059,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5249,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794957.9,
+      "pc_free_mib": 5933,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5249,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794961.3,
+      "pc_free_mib": 5927,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5114,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796794964.6,
+      "pc_free_mib": 5984,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5196,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794968.0,
+      "pc_free_mib": 5985,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5196,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794971.3,
+      "pc_free_mib": 6047,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5115,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794975.0,
+      "pc_free_mib": 5968,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5213,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794978.3,
+      "pc_free_mib": 5986,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5197,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794981.5,
+      "pc_free_mib": 5979,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5115,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794984.8,
+      "pc_free_mib": 5973,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5197,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794988.0,
+      "pc_free_mib": 6069,
+      "pc_rpc_ws_mib": 480,
+      "pc_rpc_private_mib": 6832,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5219,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794991.3,
+      "pc_free_mib": 5978,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5219,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794994.6,
+      "pc_free_mib": 5991,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5208,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796794997.9,
+      "pc_free_mib": 5995,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5128,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796795001.1,
+      "pc_free_mib": 5983,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5210,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796795004.5,
+      "pc_free_mib": 6034,
+      "pc_rpc_ws_mib": 480,
+      "pc_rpc_private_mib": 6832,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5244,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795007.9,
+      "pc_free_mib": 5949,
+      "pc_rpc_ws_mib": 571,
+      "pc_rpc_private_mib": 6924,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5244,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795011.2,
+      "pc_free_mib": 5955,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5242,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795014.5,
+      "pc_free_mib": 5964,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5245,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795017.9,
+      "pc_free_mib": 5964,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5245,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795021.1,
+      "pc_free_mib": 6054,
+      "pc_rpc_ws_mib": 475,
+      "pc_rpc_private_mib": 6828,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5295,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795024.4,
+      "pc_free_mib": 5912,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5295,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795027.7,
+      "pc_free_mib": 5919,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5145,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795031.1,
+      "pc_free_mib": 5961,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5227,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795034.5,
+      "pc_free_mib": 5970,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5227,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795037.7,
+      "pc_free_mib": 6048,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5147,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795041.0,
+      "pc_free_mib": 5917,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5283,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795044.4,
+      "pc_free_mib": 5922,
+      "pc_rpc_ws_mib": 609,
+      "pc_rpc_private_mib": 6962,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5210,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795047.8,
+      "pc_free_mib": 5973,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5156,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795051.0,
+      "pc_free_mib": 5983,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5160,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795054.5,
+      "pc_free_mib": 5990,
+      "pc_rpc_ws_mib": 555,
+      "pc_rpc_private_mib": 6908,
+      "xbox_ws_mib": 64,
+      "bast_rss_mib": 5160,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795057.5,
+      "pc_free_mib": 6075,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 191,
+      "bast_rss_mib": 5233,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795060.4,
+      "pc_free_mib": 6069,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 191,
+      "bast_rss_mib": 5220,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795063.4,
+      "pc_free_mib": 6063,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 273,
+      "bast_rss_mib": 5204,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795066.4,
+      "pc_free_mib": 6044,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 355,
+      "bast_rss_mib": 5196,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795069.3,
+      "pc_free_mib": 6054,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6826,
+      "xbox_ws_mib": 484,
+      "bast_rss_mib": 5241,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795072.2,
+      "pc_free_mib": 6073,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 484,
+      "bast_rss_mib": 5032,
+      "bast_swap_mib": 1956
+    },
+    {
+      "t": 1796795075.3,
+      "pc_free_mib": 6080,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 566,
+      "bast_rss_mib": 4962,
+      "bast_swap_mib": 1979
+    },
+    {
+      "t": 1796795078.3,
+      "pc_free_mib": 6074,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 648,
+      "bast_rss_mib": 4960,
+      "bast_swap_mib": 1989
+    },
+    {
+      "t": 1796795081.4,
+      "pc_free_mib": 6077,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 772,
+      "bast_rss_mib": 4817,
+      "bast_swap_mib": 1990
+    },
+    {
+      "t": 1796795084.4,
+      "pc_free_mib": 6075,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 854,
+      "bast_rss_mib": 4613,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796795087.3,
+      "pc_free_mib": 6076,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 936,
+      "bast_rss_mib": 4501,
+      "bast_swap_mib": 1996
+    },
+    {
+      "t": 1796795090.4,
+      "pc_free_mib": 6071,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 936,
+      "bast_rss_mib": 4434,
+      "bast_swap_mib": 1994
+    },
+    {
+      "t": 1796795093.3,
+      "pc_free_mib": 6075,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1065,
+      "bast_rss_mib": 4513,
+      "bast_swap_mib": 1996
+    },
+    {
+      "t": 1796795096.2,
+      "pc_free_mib": 6077,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1147,
+      "bast_rss_mib": 4499,
+      "bast_swap_mib": 1992
+    },
+    {
+      "t": 1796795099.2,
+      "pc_free_mib": 6081,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1229,
+      "bast_rss_mib": 4472,
+      "bast_swap_mib": 2002
+    },
+    {
+      "t": 1796795102.2,
+      "pc_free_mib": 6079,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1303,
+      "bast_rss_mib": 4405,
+      "bast_swap_mib": 2001
+    },
+    {
+      "t": 1796795105.4,
+      "pc_free_mib": 6078,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1359,
+      "bast_rss_mib": 4449,
+      "bast_swap_mib": 2005
+    },
+    {
+      "t": 1796795108.3,
+      "pc_free_mib": 6086,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1441,
+      "bast_rss_mib": 4410,
+      "bast_swap_mib": 2002
+    },
+    {
+      "t": 1796795111.3,
+      "pc_free_mib": 6095,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1523,
+      "bast_rss_mib": 4360,
+      "bast_swap_mib": 1991
+    },
+    {
+      "t": 1796795114.4,
+      "pc_free_mib": 6087,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1545,
+      "bast_rss_mib": 4361,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796795117.3,
+      "pc_free_mib": 6095,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1652,
+      "bast_rss_mib": 4364,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796795120.4,
+      "pc_free_mib": 6089,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1734,
+      "bast_rss_mib": 4430,
+      "bast_swap_mib": 1986
+    },
+    {
+      "t": 1796795123.5,
+      "pc_free_mib": 6085,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1816,
+      "bast_rss_mib": 4334,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796795126.5,
+      "pc_free_mib": 6081,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1940,
+      "bast_rss_mib": 4340,
+      "bast_swap_mib": 1988
+    },
+    {
+      "t": 1796795129.4,
+      "pc_free_mib": 6073,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 1940,
+      "bast_rss_mib": 4308,
+      "bast_swap_mib": 1988
+    },
+    {
+      "t": 1796795132.4,
+      "pc_free_mib": 6064,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2022,
+      "bast_rss_mib": 4338,
+      "bast_swap_mib": 1988
+    },
+    {
+      "t": 1796795135.3,
+      "pc_free_mib": 6068,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2104,
+      "bast_rss_mib": 4347,
+      "bast_swap_mib": 1988
+    },
+    {
+      "t": 1796795138.3,
+      "pc_free_mib": 6068,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2233,
+      "bast_rss_mib": 4345,
+      "bast_swap_mib": 1988
+    },
+    {
+      "t": 1796795141.2,
+      "pc_free_mib": 6073,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2233,
+      "bast_rss_mib": 4372,
+      "bast_swap_mib": 1989
+    },
+    {
+      "t": 1796795144.2,
+      "pc_free_mib": 6072,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2315,
+      "bast_rss_mib": 4342,
+      "bast_swap_mib": 1987
+    },
+    {
+      "t": 1796795147.1,
+      "pc_free_mib": 6095,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2397,
+      "bast_rss_mib": 4356,
+      "bast_swap_mib": 1983
+    },
+    {
+      "t": 1796795150.2,
+      "pc_free_mib": 6082,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2527,
+      "bast_rss_mib": 4353,
+      "bast_swap_mib": 1980
+    },
+    {
+      "t": 1796795153.0,
+      "pc_free_mib": 6086,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2597,
+      "bast_rss_mib": 4378,
+      "bast_swap_mib": 1980
+    },
+    {
+      "t": 1796795156.0,
+      "pc_free_mib": 6084,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2609,
+      "bast_rss_mib": 4352,
+      "bast_swap_mib": 1980
+    },
+    {
+      "t": 1796795159.3,
+      "pc_free_mib": 6090,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2691,
+      "bast_rss_mib": 4283,
+      "bast_swap_mib": 1980
+    },
+    {
+      "t": 1796795162.3,
+      "pc_free_mib": 6047,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2820,
+      "bast_rss_mib": 4351,
+      "bast_swap_mib": 1981
+    },
+    {
+      "t": 1796795165.4,
+      "pc_free_mib": 6059,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2902,
+      "bast_rss_mib": 4311,
+      "bast_swap_mib": 1981
+    },
+    {
+      "t": 1796795168.4,
+      "pc_free_mib": 6052,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2984,
+      "bast_rss_mib": 4353,
+      "bast_swap_mib": 1981
+    },
+    {
+      "t": 1796795171.4,
+      "pc_free_mib": 6072,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 2984,
+      "bast_rss_mib": 4273,
+      "bast_swap_mib": 1981
+    },
+    {
+      "t": 1796795174.3,
+      "pc_free_mib": 6064,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 3108,
+      "bast_rss_mib": 4343,
+      "bast_swap_mib": 1983
+    },
+    {
+      "t": 1796795177.4,
+      "pc_free_mib": 6074,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 3190,
+      "bast_rss_mib": 4299,
+      "bast_swap_mib": 1984
+    },
+    {
+      "t": 1796795180.4,
+      "pc_free_mib": 6069,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 3272,
+      "bast_rss_mib": 4250,
+      "bast_swap_mib": 1985
+    },
+    {
+      "t": 1796795183.3,
+      "pc_free_mib": 6091,
+      "pc_rpc_ws_mib": 473,
+      "pc_rpc_private_mib": 6825,
+      "xbox_ws_mib": 3274,
+      "bast_rss_mib": 124,
+      "bast_swap_mib": 1961
+    },
+    {
+      "t": 1796795186.1,
+      "pc_free_mib": 5939,
+      "pc_rpc_ws_mib": 607,
+      "pc_rpc_private_mib": 7862,
+      "xbox_ws_mib": 3404,
+      "bast_rss_mib": 757,
+      "bast_swap_mib": 1956
+    },
+    {
+      "t": 1796795188.9,
+      "pc_free_mib": 5932,
+      "pc_rpc_ws_mib": 883,
+      "pc_rpc_private_mib": 8679,
+      "xbox_ws_mib": 3411,
+      "bast_rss_mib": 1590,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795191.8,
+      "pc_free_mib": 5272,
+      "pc_rpc_ws_mib": 1265,
+      "pc_rpc_private_mib": 8001,
+      "xbox_ws_mib": 3412,
+      "bast_rss_mib": 1664,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795194.7,
+      "pc_free_mib": 5264,
+      "pc_rpc_ws_mib": 1267,
+      "pc_rpc_private_mib": 7883,
+      "xbox_ws_mib": 3412,
+      "bast_rss_mib": 1828,
+      "bast_swap_mib": 1954
+    },
+    {
+      "t": 1796795197.5,
+      "pc_free_mib": 5264,
+      "pc_rpc_ws_mib": 1267,
+      "pc_rpc_private_mib": 7883,
+      "xbox_ws_mib": 3412,
+      "bast_rss_mib": 1928,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796795200.4,
+      "pc_free_mib": 5268,
+      "pc_rpc_ws_mib": 1267,
+      "pc_rpc_private_mib": 7883,
+      "xbox_ws_mib": 3412,
+      "bast_rss_mib": 1999,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796795203.1,
+      "pc_free_mib": 5273,
+      "pc_rpc_ws_mib": 1267,
+      "pc_rpc_private_mib": 7883,
+      "xbox_ws_mib": 3412,
+      "bast_rss_mib": 2026,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796795206.2,
+      "pc_free_mib": 5268,
+      "pc_rpc_ws_mib": 1267,
+      "pc_rpc_private_mib": 7886,
+      "xbox_ws_mib": 3414,
+      "bast_rss_mib": 2153,
+      "bast_swap_mib": 1955
+    },
+    {
+      "t": 1796795209.4,
+      "pc_free_mib": 5260,
+      "pc_rpc_ws_mib": 1272,
+      "pc_rpc_private_mib": 7890,
+      "xbox_ws_mib": 3414,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1953
+    },
+    {
+      "t": 1796795212.2,
+      "pc_free_mib": 5267,
+      "pc_rpc_ws_mib": 1275,
+      "pc_rpc_private_mib": 7893,
+      "xbox_ws_mib": 3415,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795215.1,
+      "pc_free_mib": 5266,
+      "pc_rpc_ws_mib": 1275,
+      "pc_rpc_private_mib": 7893,
+      "xbox_ws_mib": 3415,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795218.0,
+      "pc_free_mib": 5266,
+      "pc_rpc_ws_mib": 1275,
+      "pc_rpc_private_mib": 7893,
+      "xbox_ws_mib": 3415,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1952
+    },
+    {
+      "t": 1796795221.1,
+      "pc_free_mib": 5259,
+      "pc_rpc_ws_mib": 1275,
+      "pc_rpc_private_mib": 7893,
+      "xbox_ws_mib": 3414,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1951
+    },
+    {
+      "t": 1796795224.2,
+      "pc_free_mib": 5264,
+      "pc_rpc_ws_mib": 1277,
+      "pc_rpc_private_mib": 7895,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2154,
+      "bast_swap_mib": 1950
+    },
+    {
+      "t": 1796795227.0,
+      "pc_free_mib": 5262,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2152,
+      "bast_swap_mib": 1950
+    },
+    {
+      "t": 1796795229.9,
+      "pc_free_mib": 5227,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2153,
+      "bast_swap_mib": 1950
+    },
+    {
+      "t": 1796795232.7,
+      "pc_free_mib": 5255,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2153,
+      "bast_swap_mib": 1950
+    },
+    {
+      "t": 1796795235.5,
+      "pc_free_mib": 5251,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2153,
+      "bast_swap_mib": 1950
+    },
+    {
+      "t": 1796795238.4,
+      "pc_free_mib": 5285,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3417,
+      "bast_rss_mib": 2854,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795241.2,
+      "pc_free_mib": 5278,
+      "pc_rpc_ws_mib": 1280,
+      "pc_rpc_private_mib": 7898,
+      "xbox_ws_mib": 3451,
+      "bast_rss_mib": 2901,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795244.2,
+      "pc_free_mib": 5255,
+      "pc_rpc_ws_mib": 1294,
+      "pc_rpc_private_mib": 7917,
+      "xbox_ws_mib": 3450,
+      "bast_rss_mib": 2919,
+      "bast_swap_mib": 1944
+    },
+    {
+      "t": 1796795247.1,
+      "pc_free_mib": 5256,
+      "pc_rpc_ws_mib": 1296,
+      "pc_rpc_private_mib": 7920,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 2987,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795250.1,
+      "pc_free_mib": 5238,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 2992,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795252.9,
+      "pc_free_mib": 5240,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3002,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795255.7,
+      "pc_free_mib": 5170,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3006,
+      "bast_swap_mib": 1944
+    },
+    {
+      "t": 1796795258.5,
+      "pc_free_mib": 5178,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3010,
+      "bast_swap_mib": 1944
+    },
+    {
+      "t": 1796795261.3,
+      "pc_free_mib": 5189,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3015,
+      "bast_swap_mib": 1945
+    },
+    {
+      "t": 1796795264.0,
+      "pc_free_mib": 5188,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3023,
+      "bast_swap_mib": 1944
+    },
+    {
+      "t": 1796795266.8,
+      "pc_free_mib": 5190,
+      "pc_rpc_ws_mib": 1300,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3024,
+      "bast_swap_mib": 1939
+    },
+    {
+      "t": 1796795269.6,
+      "pc_free_mib": 5166,
+      "pc_rpc_ws_mib": 1286,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3028,
+      "bast_swap_mib": 1939
+    },
+    {
+      "t": 1796795272.4,
+      "pc_free_mib": 5196,
+      "pc_rpc_ws_mib": 1272,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3029,
+      "bast_swap_mib": 1939
+    },
+    {
+      "t": 1796795275.2,
+      "pc_free_mib": 5240,
+      "pc_rpc_ws_mib": 1234,
+      "pc_rpc_private_mib": 7924,
+      "xbox_ws_mib": 3453,
+      "bast_rss_mib": 3032,
+      "bast_swap_mib": 1939
+    }
+  ],
+  "peaks": {
+    "pc_rpc_ws_mib": 1300,
+    "pc_rpc_private_mib": 8679,
+    "pc_free_min_mib": 5166,
+    "xbox_ws_mib": 3453,
+    "bast_rss_mib": 5295,
+    "bast_swap_mib": 2128
+  },
+  "srv_alloc": [
+    "0.00.607.518 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 32, abort"
+  ]
+}

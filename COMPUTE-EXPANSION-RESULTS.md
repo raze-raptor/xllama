@@ -71,6 +71,18 @@ Correctness: existing coding and reasoning prompts (`correctness.py`), plus arit
 Speculative and Xbox+PC answers are correct and byte-identical after restart. Their coding wording
 differs from the pure Xbox+Bastion text (different device rounding), with the same answer.
 
+
+## 35B rerun with a PC memory guard (2026-12-09, M, `q35run.py`)
+Approved rerun after the earlier low-memory stop, with the PC's other apps left running. Before: PC free RAM 6.44 GB, Vega 7350 MiB free.
+The guard sampled every 2 s and would stop at < 1 GB free; it never tripped.
+| ctx | load | warm decode tok/s (64 tokens) | TTFT | tool call | PC free min | PC rpc-server WS / private | Vega | Xbox WS | Bastion RSS / swap |
+|---|---|---|---|---|---|---|---|---|---|
+| 2048 | 498 s | 6.75, 6.69 | 3.24 s | correct | 5166 MiB | 1300 / 8679 MiB | 21 layers | 3453 MiB | 5295 / 2128 MiB |
+| 4096 | 504 s | 6.01, 6.09 | 3.47 s | correct | 5061 MiB | 1369 / 8021 MiB | 21 layers | 3465 MiB | 5340 / 2132 MiB |
+The PC rpc-server's private commit (~8 GB) is mostly Vulkan staging and mapped buffers; its resident set stayed about 1.3 GB.
+The earlier stop happened at 3.7 GB free with other workloads, so the 35B needs about 5 GB of PC RAM headroom
+to be safe. Warm first-run TTFT is higher (5.7-6.5 s) because of cold caches.
+
 ## What the measurements say
 - **Bastion is a bandwidth device.** Measured read bandwidth 20.5 GB/s (one thread saturates it). One
   DDR4-3200 SO-DIMM on channel A only (dmidecode). Decode speed follows bytes per token, so AVX-512
@@ -117,7 +129,7 @@ test, dmidecode, `measure.py`) and the HF API for model availability. The cloud 
 | MiniCPM5-15B-A2.5B | **Blocked**: arch `minicpm5_moe` is not in the pinned llama.cpp. Needs a pin bump on all nodes (RPC proto must match). |
 Tool calling (M, `pclocal.py`): the original tool-calling benchmark files were not found, so a minimal OpenAI-tools test was used
 (3 cases: city + enum arg, integer args, implicit weather request; scored on function name and arguments). Qwen3.5-9B, Qwen3-14B Q3_K_S and
-MiMo 9B all scored 3/3. Qwen3.6-35B-A3B was not tool-tested (its run needs the PC RAM that ended the earlier 35B session).
+MiMo 9B all scored 3/3. Qwen3.6-35B-A3B: tool call correct at 2K and 4K (`get_weather {"city":"Leeds","unit":"c"}`), see below.
 
 ## Context and routing
 - **Routing**: `cluster.sh` profiles are the workload router: `fast` (Bonsai, chat and short answers), `q14`

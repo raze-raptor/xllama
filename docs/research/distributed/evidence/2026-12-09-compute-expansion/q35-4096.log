@@ -1,0 +1,4 @@
+server True 504.0708854198456
+short [{'decode_tps': 5.418136515367641, 'ttft_ms': 6516.629, 'predicted_n': 64, 'error': None}, {'decode_tps': 6.005875462166417, 'ttft_ms': 3591.717, 'predicted_n': 64, 'error': None}, {'decode_tps': 6.086668948684454, 'ttft_ms': 3472.7, 'predicted_n': 64, 'error': None}]
+tool {'call': {'name': 'get_weather', 'arguments': '{"city":"Leeds","unit":"c"}'}, 'ok': True}
+peaks {'pc_rpc_ws_mib': 1369, 'pc_rpc_private_mib': 8021, 'pc_free_min_mib': 5061, 'xbox_ws_mib': 3465, 'bast_rss_mib': 5340, 'bast_swap_mib': 2132}
