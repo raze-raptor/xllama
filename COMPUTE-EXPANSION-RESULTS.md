@@ -7,16 +7,21 @@ Branch `xboxai/rpc-worker` (from 306ede4). Committed locally, not pushed. Raw ev
 ## Headline (all M, warm 200-token decode, temp 0, ctx 4096, same prompt as earlier studies)
 | Goal | Configuration | Decode tok/s (median of 3) | TTFT | Checks |
 |---|---|---|---|---|
-| **Fastest overall** | Bonsai-8B Q1_0 (1.16 GB), Bastion alone, native AVX-512 | **11.1** | — | 3/3 |
-| **Fastest 14B, PC available** | Qwen3-14B Q3_K_S, **PC Vega alone** (Bastion only coordinates) | **9.69** | 1.04 s | — (fallback file, not re-checked) |
+| **Fastest overall** | **Qwen3.5-9B Q4_K_M, llama-server on the PC itself (Vega, Vulkan)** | **23.8** | 0.59 s | 3/3, tools 3/3 |
+| **Fastest 14B** | **Qwen3-14B Q3_K_S on the PC itself** | **18.5** | 0.76 s | 3/3, tools 3/3 |
+| Fastest without the PC | Bonsai-8B Q1_0 (1.16 GB), Bastion alone, native AVX-512 | **11.1** | — | 3/3 |
+| 14B, Vega driven from Bastion over the tunnel | Qwen3-14B Q3_K_S, all layers on the PC Vega | 9.69 | 1.04 s | — |
 | Fastest 14B Q4_K_M, PC available | **Xbox (19 layers) + PC Vega (rest)** | **7.25** | 1.74 s | 2/2, restart-identical |
 | **Fastest 14B without the PC** | Xbox + Bastion, native build + Qwen3-0.6B draft (speculative) | **5.06** | 2.37 s | 2/2, restart-identical |
 | **Largest model verified** | **Qwen3.6-35B-A3B IQ3_XXS (35B MoE, 13.2 GB)** on PC + Xbox + Bastion | **6.08** | 3.29 s | 3/3 |
 | Baseline (before) | Qwen3-14B Q4_K_M, Xbox + Bastion, worker 0.1.0.10 | 3.137 | 2.77 s | — |
 | Old fallback | Qwen3-14B Q3_K_S, Xbox + Bastion CPU | 3.29 | 4.77 s | — |
 
-All three 14B targets now beat 3.29 tok/s. 27B+ capacity is reached (35B), and 10+ tok/s is
-reached for Bonsai-8B; 10 tok/s on a 14B+ model was not reached (best 9.69).
+All 14B configs now beat 3.29 tok/s. 27B+ capacity is reached (35B, 6.1 tok/s) and 10+ tok/s is reached
+for 8-14B models (Bonsai 11.1 without the PC; 14B 18.5 and 9B 23.8 on the PC). **Routing rule (M):** a model that fits
+the Vega runs about 2x faster as a local llama-server on the PC than through RPC from Bastion (18.5 vs 9.69,
+same 14B file): per-token RPC round trips over Wi-Fi + SSH cost half the throughput. Use the RPC cluster only for
+models bigger than any single node (the 35B), or when the PC is off.
 
 **Configs to use** (all from `~/cluster.sh` on Bastion, see Reproduce):
 - PC on: `cluster.sh big` for the most capable model (35B, 6.1 tok/s), or the Xbox+PC 14B (7.25 tok/s).
@@ -106,10 +111,13 @@ test, dmidecode, `measure.py`) and the HF API for model availability. The cloud 
 |---|---|
 | Bonsai-8B (1-bit) | **M**: 11.1 tok/s on Bastion alone, 3/3 checks. No patch needed: the pin already has Q1_0. |
 | Qwen3.6-35B-A3B | **M**: 6.08 tok/s on 3 nodes, 3/3 checks. Needs the PC (13.2 GB > Xbox + Bastion ~9.5 GB). |
-| Qwen3.5-9B, MiMo-V2.6 9B | Files on the PC; arch supported. Not benchmarked this session (lower priority than 27B+). |
+| Qwen3.5-9B Q4_K_M | **M** on the PC: 23.8 tok/s, 3/3 checks, tools 3/3. |
+| MiMo-V2.6 9B Q8_0 | **M** on the PC (28 of its layers on the Vega, the rest on CPU, 9.5 GB): 10.4 tok/s, 2/3 checks (coding missed), tools 3/3. |
 | gpt-oss-20b, GLM-4.7-Flash | Available, arch supported (`gpt-oss`, `deepseek2`); skipped on request. |
 | MiniCPM5-15B-A2.5B | **Blocked**: arch `minicpm5_moe` is not in the pinned llama.cpp. Needs a pin bump on all nodes (RPC proto must match). |
-Tool-calling benchmarks: not run this session.
+Tool calling (M, `pclocal.py`): the original tool-calling benchmark files were not found, so a minimal OpenAI-tools test was used
+(3 cases: city + enum arg, integer args, implicit weather request; scored on function name and arguments). Qwen3.5-9B, Qwen3-14B Q3_K_S and
+MiMo 9B all scored 3/3. Qwen3.6-35B-A3B was not tool-tested (its run needs the PC RAM that ended the earlier 35B session).
 
 ## Context and routing
 - **Routing**: `cluster.sh` profiles are the workload router: `fast` (Bonsai, chat and short answers), `q14`
@@ -128,7 +136,7 @@ Tool-calling benchmarks: not run this session.
 - **Wi-Fi loading**: the 35B takes ~9 min to load (11 GB of weights to two nodes). An RPC tensor cache
   would cut repeat loads, but Bastion has 12 GB free; use it on the PC side only.
 - **Xbox ngl20**: fits with q8 KV + `-ub 256` but is slower (4.75 vs 5.06), so recovering the layer is
-  not worth it. **Q3_K D3D12 kernel**: not written. The backend's pattern (one HLSL kernel + CPU
+  not worth it. **Q3_K D3D12 kernel**: not written; blocked on a download (the build needs `dxc` at the exact version pinned in `.github/tool-versions.conf`, not installed). The backend's pattern (one HLSL kernel + CPU
   emulation + selftest + PSO entry) makes it about one day of work, but it only speeds up the Xbox's 27% share.
 - **`/health` lies after a worker loss**: handled by `cluster.sh auto`, not by llama.cpp.
 - **Disk added on Bastion** (12 GB left, 90%): `models/qwen36-35b-a3b-iq3xxs.gguf` 13 GB,
@@ -136,6 +144,7 @@ Tool-calling benchmarks: not run this session.
   `build/vulkan` 374 MB, apt `glslc libvulkan-dev vulkan-tools spirv-headers`. Nothing was deleted.
 
 ## Roadmap (ranked)
+1. Front door: send requests to the PC's local llama-server when the PC is up and the model fits the Vega; fall back to `cluster.sh` otherwise.
 1. Make `cluster.sh auto` a user systemd service on Bastion, with a PC-side start script for the node and tunnel.
 2. RPC tensor cache on the PC (`-c`), to cut the 9-min 35B reload after a failover.
 3. Bump the pinned llama.cpp (all three nodes) for MiniCPM5 and newer MoE models; re-validate the worker.
