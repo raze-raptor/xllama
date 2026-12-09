@@ -1,0 +1,14 @@
+{
+ "tag": "outcpu4k",
+ "decode_tps": 7.029296163639755,
+ "ms_per_token": 141.6,
+ "prefill_tps": 7.654739185721652,
+ "prompt_n": 42,
+ "bastion_cpu_ms_per_token": 238.1,
+ "bastion_cpu_threads_busy": 1.41,
+ "net_rx_kb_per_token": 277.9,
+ "net_tx_kb_per_token": 69.6,
+ "pc_rpcserver_cpu_ms_per_token": 8.4,
+ "pc_gpu_util_pct_mean": 13.6,
+ "xbox_prof": []
+}

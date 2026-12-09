@@ -1,0 +1,115 @@
+C:\Users\matt\AppData\Local\Temp\claude\s\130890407278\scratchpad\e2e.py:39: SyntaxWarning: invalid escape sequence '\M'
+  if int(float(ps("(Get-Counter '\Memory\Available MBytes').CounterSamples.CookedValue")))<1024: log("GUARD TRIPPED"); rpc.kill(); ps("Stop-Process -Name llama-server -Force -EA SilentlyContinue")
+channel 2: open failed: connect failed: Connection refused
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+17:23:56 big ready 190.2
+connect_to 127.0.0.1 port 8098: failed.
+17:24:01 quick {'status': 200, 'routed': 'big', 'ttft_s': 5.43, 'total_s': 5.68, 'ok_body': True}
+connect_to 127.0.0.1 port 8098: failed.
+17:24:19 hard {'status': 200, 'routed': 'big', 'ttft_s': 13.72, 'total_s': 17.19, 'ok_body': True}
+connect_to 127.0.0.1 port 8098: failed.
+17:24:20 override q14 {'status': 503, 'total_s': 1.04, 'body': '{"error": {"message": "no healthy backend for model=q14; up=[\'big\']. Start one with ~/cluster.sh <profile>."}}'}
+connect_to 127.0.0.1 port 8098: failed.
+17:24:28 PC node killed mid-request
+17:24:28 inflight {'status': 200, 'routed': 'big', 'ttft_s': 6.09, 'total_s': 8.2, 'ok_body': False, 'seconds_after_kill': 0.2}
+connect_to 127.0.0.1 port 8098: failed.
+17:24:29 during relaunch {'status': 200, 'routed': 'big', 'ttft_s': 1.04, 'total_s': 1.04, 'ok_body': False}
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 50052: failed.
+connect_to 127.0.0.1 port 50052: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+connect_to 127.0.0.1 port 8098: failed.
+17:27:47 q14 ready after 198.5
+connect_to 127.0.0.1 port 8098: failed.
+17:27:51 quick q14 {'status': 200, 'routed': 'q14', 'ttft_s': 3.12, 'total_s': 3.99, 'ok_body': True}

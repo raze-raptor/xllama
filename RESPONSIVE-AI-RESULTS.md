@@ -1,0 +1,134 @@
+# Responsive AI: results (2026-12-09)
+
+Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence: `docs/research/distributed/evidence/2026-12-09-responsive/`.
+**M** = measured this session, **E** = estimate.
+
+## Lead
+- **Fastest route for quick questions:**
+  - **PC free:** Qwen3.5-9B on the PC's own llama-server (M on Dec 9: 23.8 tok/s, first token 0.59 s, 3/3 checks, tools 3/3).
+  - **35B loaded:** the 35B with thinking off: first token ~5.4 s, short answers in ~6 s, 13/13 on the eval set.
+  - **PC off:** Xbox+Bastion 14B: first token 3.1 s through the router.
+- **Best verified 35B setup:**
+  - Qwen3.6-35B-A3B IQ3_XXS on PC + Xbox + Bastion, `-ngl 32 -ts 11,21 -ot "^output.weight=CPU"`, thinking off.
+  - **7.03 tok/s** decode, 13/13 eval, 16K context with recall verified, **warm load 190 s**.
+- **What improved (M, same model/quant/prompt/200-token budget):**
+  - Decode 6.06 → **7.03 tok/s (+16%)**.
+  - Load 467–559 s → **190–192 s** warm (−60%).
+  - Typical answer 52 s → **12 s** with thinking off at the same score.
+  - Follow-ups reuse the cached conversation.
+  - Context 4K → **16K** verified.
+- **Unmet:** 10 tok/s on the 35B (best 7.03); sub-second first token on the 35B (~5 s); load < 60 s (190 s).
+
+## 1. Where a 35B token goes (M, `prof.py`, 4K, 200 tokens)
+| | Before | After `-ot output.weight=CPU` |
+|---|---|---|
+| ms per token | 164 | **142** |
+| Network into Bastion per token | **1.27 MB** | 0.28 MB |
+| PC rpc-server CPU per token | 11 ms | 8 ms |
+| PC GPU (Vega) utilisation | 16% | 14% |
+
+**Cause:** `-ngl` counts the output head as the last layer. With `-ngl 32` the head ran on the PC, and the whole logits row (~248K vocab × 4 bytes ≈ 1 MB) crossed Wi-Fi and SSH on every token. Forcing `output.weight` onto Bastion keeps logits local; only the hidden state crosses. This was found from per-socket byte counters: 232 MB came through the PC tunnel during the profile run.
+
+**Still in the way (M + E):**
+- The Vega is idle 86% of the time, so the token time is waiting on the network and the other nodes, not compute.
+- The Xbox's own split couldn't be measured live: its log is locked while the worker runs.
+- **Short-prompt prefill is slow:** ~7.6 tok/s for 20–40-token prompts versus ~60 tok/s for long prompts. Each prompt token costs about a decode step, so the first token takes ~5 s. E: this is the Xbox D3D12 path handling batch columns one at a time (seen in the Dec 9 speculative test), plus per-hop round trips.
+
+**Not tried:**
+- **Draft-model speculation:** the 0.6B draft's vocabulary doesn't match Qwen3.6.
+- **N-gram speculation:** needs a larger Xbox compute buffer than the 4500 MiB budget allows (Dec 9).
+- **`--backend-sampling`:** exists but is experimental. It's unneeded now that the head is on Bastion.
+
+## 2. Time to an answer (M, `evalset.py`, 13 prompts + a follow-up)
+| 35B config | Score | Median first streamed token | Median first answer token | Median total |
+|---|---|---|---|---|
+| Before, thinking **on** | 13/13 | 7.7 s | 46.9 s | 52.5 s |
+| Before, thinking off | 13/13 | 5.5 s | 5.5 s | 13.9 s |
+| **After fix, thinking off** | **13/13** | 5.4 s | 5.4 s | **12.3 s** |
+
+- **Thinking:** same score, about 4× the wait. Hard reasoning answers with thinking on took 3–5 minutes each. **The router turns thinking off by default**; a client can send `chat_template_kwargs.enable_thinking: true`.
+- **Prefix reuse** (`cache_prompt`, on by default):
+  - A follow-up processed only 22 new tokens (74 cached) and answered in 10.5 s.
+  - After a 5.3K-token document, the follow-up took 7.8 s (5,347 tokens cached).
+  - After an 11.4K-token document, 9.3 s.
+  - With thinking on, little was reused (17 tokens), because the reasoning is dropped from the history.
+- **Streaming:** the first token arrives at the same time the full answer starts. Streaming shows text ~6 s in, instead of after the whole completion.
+
+## 3. Startup (M)
+| Load | Time |
+|---|---|
+| Cold, before (Dec 9 runs) | 467–504 s |
+| Cold, writing the PC tensor cache (`ggml-rpc-server -c`) | 559 s |
+| **Warm, from the PC cache** | **192 s** (holder), **190 s** (via `cluster.sh auto`) |
+| 14B Xbox+Bastion relaunch after the PC dropped | 198 s |
+
+- **What the cache does:** the PC's ~5.5 GB share is no longer sent over Wi-Fi; the rpc-server loads it from its own disk.
+- **What's left:** the Xbox's ~3.4 GB still goes over Wi-Fi each load (the worker has no cache), plus Bastion's disk reads.
+- **Load monitor:** my per-phase monitor failed twice, so the split above comes from the cache on/off difference, not phase timings.
+- **Cost:** the cache uses **5.5 GB of the PC's C: drive** (`C:\Users\matt\Projects\tools\rpc-cache`). That leaves ~7 GB free; delete the folder to remove it.
+- **Keeping the model loaded** avoids reloads entirely, but it holds ~7.5 GB of Vega VRAM and ~1 GB of PC RAM while idle. It's your call.
+
+**Memory (M, peak while the 35B was loaded):**
+- **Vega:** 7.37–7.57 GB of 8 GB dedicated.
+- **PC:** at least 4.1 GB available throughout; the rpc-server working set was ≤ 1 GB; the guard never tripped.
+- **Xbox:** 3.6 GB.
+- **Bastion:** 5.3 GB available, swap flat.
+
+## 4. Router (`~/router.py` on Bastion, `127.0.0.1:8090`, OpenAI-compatible)
+- **Model names:**
+  - `auto` (default): quick questions go to the fastest healthy backend (pc → fast → q14 → big). Requests with tools, long prompts or "hard" keywords go to the most capable one (big → pc → q14 → fast).
+  - `quick` and `hard` force those two orders.
+  - `big`, `q14`, `fast` and `pc` are explicit overrides.
+- **Never loads models.** An override for a profile that isn't loaded gets a clear 503 (M: 1.0 s), so there's no reload per request.
+- **Failover:** a backend that answers 5xx or refuses the connection is skipped, and the next one is tried. A stream already in progress can't be moved.
+- **After a PC disconnect (M):**
+  - The 35B stream in progress was cut off.
+  - `cluster.sh auto` relaunched the 14B in 198 s, and the router then routed quick requests to it (first token 3.1 s).
+  - **Bug found and fixed:** a request sent 1 s after the drop went to the dead 35B, because llama.cpp's `/health` stays ok and it returned an empty reply. The router now treats the cluster as down once `~/cluster-srv.log` shows a lost worker. This passes the router's self-test but was **not re-tested live**.
+- **Not verified live:** the PC-local 9B route through the router (tunnel `-R 50071`). Claude Code stopped the end-to-end run for low PC memory while the 9B was starting, and it was not restarted. Measured capacity: the Vega can't hold the 9B and the 35B share at once (7.5 of 8 GB used), so the PC is either a 35B node or a local fast server.
+
+## 5. Quality and context (M)
+- **Eval set:** 13 prompts in 5 categories, plus a follow-up:
+  - factual (2)
+  - coding (1), executed against asserts
+  - reasoning (3)
+  - instruction following (2), exact format and JSON
+  - mock tools (5): weather, add, calendar, implicit request, and one case where no tool should be used
+
+  No tool has side effects. 13/13 in every 35B configuration, before and after the fix.
+- **Long-context recall test (one hidden fact):**
+
+  | ctx | Prompt tokens | Prefill tok/s | Turn 1 | Recall | Follow-up |
+  |---|---|---|---|---|---|
+  | 8K | 5,343 | 62.8 | 86 s | yes | 7.8 s, yes |
+  | 16K | 11,399 | 58.6 | 196 s | yes | 9.3 s, yes |
+
+- **32K:** not run. It would take E ~7–8 min of prefill; memory stayed flat, so it's feasible next.
+- **Default:** `cluster.sh big` now starts at 16K context.
+
+## Launch commands
+PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):
+```powershell
+$env:LLAMA_CACHE='C:\Users\matt\Projects\tools\rpc-cache'
+.\ggml-rpc-server.exe -H 127.0.0.1 -p 50052 -d Vulkan0,CPU -t 6 -c
+ssh -i $HOME\.ssh\id_ed25519_bastion -N -o ExitOnForwardFailure=yes -R 50070:127.0.0.1:50052 -R 50071:127.0.0.1:8098 -L 8090:127.0.0.1:8090 matt@192.168.0.43
+# PC as a fast local server instead (not at the same time as the 35B):
+.\llama-server.exe -m C:\Users\matt\.lmstudio\models\lmstudio-community\Qwen3.5-9B-GGUF\Qwen3.5-9B-Q4_K_M.gguf -ngl 99 -c 16384 --host 127.0.0.1 --port 8098 --jinja
+```
+Bastion:
+```bash
+tmux new -d -s cluster '~/cluster.sh auto > ~/cluster-auto.log 2>&1'   # big if PC+Xbox up, else q14, else fast
+tmux new -d -s router 'python3 ~/router.py 2> ~/router.log'          # OpenAI API on 127.0.0.1:8090
+# the 35B line cluster.sh runs:
+llama-server -m qwen36-35b-a3b-iq3xxs.gguf -ngl 32 -ts 11,21 -ot "^output.weight=CPU" -c 16384 -t 4 --rpc 192.168.0.141:50052,127.0.0.1:50070
+```
+Client: `http://127.0.0.1:8090/v1/chat/completions` (through the `-L` tunnel), `model` = auto | quick | hard | big | q14 | fast | pc.
+Benchmarks: `q35hold.py <tag> <ctx> 32 "-ts 11,21 -ot ^output\.weight=CPU"`, then `prof.py`, `evalset.py <url> <tag> nothink|think`, `ctxtest.py <url> <tag> <tokens>`.
+
+## Blockers and next steps
+- **Memory:** Claude Code stopped the end-to-end run for low PC memory (with ≥ 4 GB available earlier and the guard not tripped; the stop came as the 9B started). Not restarted. The PC-local route and the live re-test of the router fix are still to do.
+- **35B speed:** the next lever is short-prompt prefill on the Xbox (batched D3D12 matmul) and fewer network hops. Moving Bastion's 9 layers is blocked by memory (Vega full; PC RAM too tight for more layers).
+- **Load:** the remaining ~190 s is mostly the Xbox's weight transfer. A worker-side weight cache would need worker code changes (not done).
+- **Changes to clean up if unwanted:** PC `rpc-cache` 5.5 GB; Bastion `~/router.py`, `~/loadmon.sh`, and `~/cluster.sh` (backup `~/cluster.sh.bak-20261209`).
+
+Cleanup done: stock xllama restored, `/health` 200 (1.12.0.2849); no llama-server, rpc-server, router or tunnel left running on the PC or Bastion; Citadel untouched.

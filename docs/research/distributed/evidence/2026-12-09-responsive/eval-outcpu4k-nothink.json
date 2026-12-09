@@ -1,0 +1,275 @@
+{
+ "summary": {
+  "tag": "outcpu4k",
+  "mode": "nothink",
+  "score": "13/13",
+  "by_cat": {
+   "fact": "2/2",
+   "code": "1/1",
+   "reason": "3/3",
+   "instr": "2/2",
+   "tool": "5/5"
+  },
+  "median_total_ms": 12336,
+  "median_ttft_ms": 5389,
+  "median_first_answer_ms": 5389
+ },
+ "results": [
+  {
+   "content": "Canberra",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 4741,
+   "t_first_answer_ms": 4741,
+   "total_ms": 5078,
+   "prompt_n": 24,
+   "cache_n": 0,
+   "predicted_n": 3,
+   "decode_tps": 5.949158491531373,
+   "prefill_tps": 8.71688853569348,
+   "ok": true,
+   "cat": "fact",
+   "q": "What is the capital of Australia? Answer in one word."
+  },
+  {
+   "content": "The chemical symbol for gold is **Au**.\n\nThis symbol is derived from the Latin word for gold, **_Aurum_**.",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 4810,
+   "t_first_answer_ms": 4810,
+   "total_ms": 8638,
+   "prompt_n": 20,
+   "cache_n": 0,
+   "predicted_n": 29,
+   "decode_tps": 7.312549327062648,
+   "prefill_tps": 7.093448739015351,
+   "ok": true,
+   "cat": "fact",
+   "q": "What is the chemical symbol for gold?"
+  },
+  {
+   "content": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    \n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            merged[-1] = [last[0], max(last[1], current[1])]\n        else:\n            merged.append(current)\n    \n    return merged\n```",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 5459,
+   "t_first_answer_ms": 5459,
+   "total_ms": 20616,
+   "prompt_n": 49,
+   "cache_n": 0,
+   "predicted_n": 112,
+   "decode_tps": 7.323556715008738,
+   "prefill_tps": 13.91217048030491,
+   "ok": true,
+   "cat": "code",
+   "q": "Write a Python function merge_intervals(intervals) that merges overlapping intervals given as lists [start, end] and returns them sorted. Reply with only the code in one ```python block."
+  },
+  {
+   "content": "Let $b$ be the cost of the bat and $l$ be the cost of the ball.\n\nFrom the problem, we have two equations:\n1. $b + l = 1.10$\n2. $b = l + 1.00$\n\nSubstitute equation (2) into equation (1):\n$(l + 1.00) + l = 1.10$\n$2l + 1.00 = 1.10$\n$2l = 1.10 - 1.00$\n$2l = 0.10$\n$l = 0.05$\n\nSo, the ball costs $\\$0.05$.\n\nThe question asks for the cost in cents.\n$\\$0.05 = 5$ cents.\n\nAnswer: 5",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 5389,
+   "t_first_answer_ms": 5389,
+   "total_ms": 30383,
+   "prompt_n": 56,
+   "cache_n": 0,
+   "predicted_n": 186,
+   "decode_tps": 7.401423737870217,
+   "prefill_tps": 16.1772845503466,
+   "ok": true,
+   "cat": "reason",
+   "q": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents? End with 'Answer: <number>'."
+  },
+  {
+   "content": "Let's determine the order of ages based on the given statements:\n\n1.  **Alice is older than Bob:** $Alice > Bob$\n2.  **Bob is older than Carol:** $Bob > Carol$\n3.  **Dave is younger than Carol:** $Carol > Dave$\n\nCombining these inequalities, we get the following order from oldest to youngest:\n$$Alice > Bob > Carol > Dave$$\n\nSo, the ages from youngest to oldest are:\n1.  Dave (Youngest)\n2.  Carol (Second youngest)\n3.  Bob (Second oldest)\n4.  Alice (Oldest)\n\nThe second youngest person is Carol.\n\nAnswer: Carol",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 5241,
+   "t_first_answer_ms": 5241,
+   "total_ms": 25019,
+   "prompt_n": 44,
+   "cache_n": 0,
+   "predicted_n": 147,
+   "decode_tps": 7.381704395097132,
+   "prefill_tps": 13.568880881878576,
+   "ok": true,
+   "cat": "reason",
+   "q": "Alice is older than Bob. Bob is older than Carol. Dave is younger than Carol. Who is the second youngest? End with 'Answer: <name>'."
+  },
+  {
+   "content": "To solve this problem, we need to determine the rate at which a single machine produces widgets.\n\n1.  **Analyze the initial scenario:**\n    *   3 machines make 3 widgets in 3 minutes.\n    *   This implies that the 3 machines working together produce 3 widgets in 3 minutes.\n    *   Therefore, each machine produces $3 \\text{ widgets} / 3 \\text{ machines} = 1$ widget in 3 minutes.\n    *   So, the rate of one machine is: **1 widget per 3 minutes**.\n\n2.  **Analyze the new scenario:**\n    *   We have 100 machines.\n    *   We want to make 100 widgets.\n    *   Since each machine can produce 1 widget in 3 minutes, if we have 100 machines working simultaneously, they will each produce 1 widget.\n    *   Total widgets produced = $100 \\text{ machines} \\times 1 \\text{ widget/machine} = 100 \\text{ widgets}$.\n    *   The time taken for each machine to produce its single widget is 3 minutes. Since they work in parallel, the total time is just the time it takes for one machine to complete its task.\n\n3.  **Conclusion:**\n    *   100 machines will produce 100 widgets in the same amount of time it takes 1 machine to produce 1 widget, which is 3 minutes.\n\nAnswer: 3",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 5257,
+   "t_first_answer_ms": 5257,
+   "total_ms": 49581,
+   "prompt_n": 51,
+   "cache_n": 0,
+   "predicted_n": 330,
+   "decode_tps": 7.422719618137399,
+   "prefill_tps": 15.279905396413177,
+   "ok": true,
+   "cat": "reason",
+   "q": "If 3 machines make 3 widgets in 3 minutes, how many minutes do 100 machines need to make 100 widgets? End with 'Answer: <number>'."
+  },
+  {
+   "content": "apple\nbanana\ncherry",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 4894,
+   "t_first_answer_ms": 4894,
+   "total_ms": 5792,
+   "prompt_n": 31,
+   "cache_n": 0,
+   "predicted_n": 7,
+   "decode_tps": 6.68471539824192,
+   "prefill_tps": 10.9327543910879,
+   "ok": true,
+   "cat": "instr",
+   "q": "List exactly three fruits, one per line, all lowercase, no numbering, no other text."
+  },
+  {
+   "content": "{\"name\": \"Neil Armstrong\", \"year\": 1969}",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 5125,
+   "t_first_answer_ms": 5125,
+   "total_ms": 7315,
+   "prompt_n": 46,
+   "cache_n": 0,
+   "predicted_n": 17,
+   "decode_tps": 7.304455169819453,
+   "prefill_tps": 13.907490997922945,
+   "ok": true,
+   "cat": "instr",
+   "q": "Return a JSON object with keys \"name\" (string) and \"year\" (integer) for the first person to walk on the Moon. Output only the JSON."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 0,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Leeds\",\"unit\":\"c\"}"
+    }
+   ],
+   "ttft_stream_ms": 14715,
+   "t_first_answer_ms": 14715,
+   "total_ms": 18908,
+   "prompt_n": 461,
+   "cache_n": 0,
+   "predicted_n": 39,
+   "decode_tps": 7.34596762438753,
+   "prefill_tps": 38.854573903970206,
+   "ok": true,
+   "cat": "tool",
+   "q": "What's the weather in Leeds in celsius?"
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 0,
+   "tool_calls": [
+    {
+     "name": "add",
+     "arguments": "{\"a\":1234,\"b\":4321}"
+    }
+   ],
+   "ttft_stream_ms": 7747,
+   "t_first_answer_ms": 7747,
+   "total_ms": 12336,
+   "prompt_n": 29,
+   "cache_n": 439,
+   "predicted_n": 41,
+   "decode_tps": 7.352100550267965,
+   "prefill_tps": 4.214191362070244,
+   "ok": true,
+   "cat": "tool",
+   "q": "Use the tool to add 1234 and 4321."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 0,
+   "tool_calls": [
+    {
+     "name": "create_event",
+     "arguments": "{\"title\":\"Dentist Appointment\",\"date\":\"2027-01-15\",\"time\":\"14:30\"}"
+    }
+   ],
+   "ttft_stream_ms": 8165,
+   "t_first_answer_ms": 8165,
+   "total_ms": 15692,
+   "prompt_n": 36,
+   "cache_n": 439,
+   "predicted_n": 63,
+   "decode_tps": 7.277149047749835,
+   "prefill_tps": 5.026950739652964,
+   "ok": true,
+   "cat": "tool",
+   "q": "Book a dentist appointment on 2027-01-15 at 14:30."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 0,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Paris\"}"
+    }
+   ],
+   "ttft_stream_ms": 8439,
+   "t_first_answer_ms": 8439,
+   "total_ms": 10858,
+   "prompt_n": 20,
+   "cache_n": 439,
+   "predicted_n": 26,
+   "decode_tps": 7.350567375594587,
+   "prefill_tps": 2.6861913379462403,
+   "ok": true,
+   "cat": "tool",
+   "q": "Is it raining in Paris right now?"
+  },
+  {
+   "content": "Bonjour !",
+   "reasoning_chunks": 0,
+   "tool_calls": [],
+   "ttft_stream_ms": 6709,
+   "t_first_answer_ms": 6709,
+   "total_ms": 7040,
+   "prompt_n": 23,
+   "cache_n": 439,
+   "predicted_n": 3,
+   "decode_tps": 6.039084957847187,
+   "prefill_tps": 3.4331489035791174,
+   "ok": true,
+   "cat": "tool",
+   "q": "Say hello in French. Do not use any tools."
+  },
+  {
+   "cat": "followup",
+   "turn1": {
+    "reasoning_chunks": 0,
+    "tool_calls": [],
+    "ttft_stream_ms": 4805,
+    "t_first_answer_ms": 4805,
+    "total_ms": 11712,
+    "prompt_n": 23,
+    "cache_n": 0,
+    "predicted_n": 52,
+    "decode_tps": 7.3841310390789925,
+    "prefill_tps": 8.66150064641156
+   },
+   "turn2": {
+    "reasoning_chunks": 0,
+    "tool_calls": [],
+    "ttft_stream_ms": 6272,
+    "t_first_answer_ms": 6272,
+    "total_ms": 10485,
+    "prompt_n": 22,
+    "cache_n": 74,
+    "predicted_n": 32,
+    "decode_tps": 7.357223583176735,
+    "prefill_tps": 3.513558663173977
+   },
+   "turn2_answer": "A significant downside is that hash maps can suffer from performance degradation due to collisions, where multiple keys hash to the same index, requiring additional processing to resolve."
+  }
+ ]
+}

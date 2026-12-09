@@ -1,0 +1,4 @@
+C:\Users\matt\AppData\Local\Temp\claude\s\130890407278\scratchpad\q35hold.py:18: SyntaxWarning: invalid escape sequence '\M'
+  o=ps("$a=(Get-Counter '\Memory\Available MBytes').CounterSamples.CookedValue; $p=Get-Process ggml-rpc-server -EA SilentlyContinue; $v=(Get-Counter '\GPU Adapter Memory(*)\Dedicated Usage' -EA SilentlyContinue).CounterSamples | Measure-Object CookedValue -Maximum; '{0} {1} {2}' -f [int]$a,[int]($p.WorkingSet64/1MB),[int]($v.Maximum/1MB)")
+server True 466.95275139808655
+stopped None

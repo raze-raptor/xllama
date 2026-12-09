@@ -1,0 +1,15 @@
+fact True 4971 4971 5336 0
+fact True 4588 4588 9068 0
+code True 5442 5442 23172 0
+reason True 5852 5852 35490 0
+reason True 5401 5401 28424 0
+reason True 5454 5454 57682 0
+instr True 4895 4895 5903 0
+instr True 5232 5232 7794 0
+tool True 14996 14996 19877 0
+tool True 8453 8453 13891 0
+tool True 8396 8396 17143 0
+tool True 8433 8433 11445 0
+tool True 6970 6970 7335 0
+followup t1 4900 13049 t2 6492 11612 cache_n 74 prompt_n 22
+SUMMARY {"tag": "base4k", "mode": "nothink", "score": "13/13", "by_cat": {"fact": "2/2", "code": "1/1", "reason": "3/3", "instr": "2/2", "tool": "5/5"}, "median_total_ms": 13891, "median_ttft_ms": 5454, "median_first_answer_ms": 5454}

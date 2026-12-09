@@ -1,0 +1,275 @@
+{
+ "summary": {
+  "tag": "base4k",
+  "mode": "think",
+  "score": "13/13",
+  "by_cat": {
+   "fact": "2/2",
+   "code": "1/1",
+   "reason": "3/3",
+   "instr": "2/2",
+   "tool": "5/5"
+  },
+  "median_total_ms": 52486,
+  "median_ttft_ms": 7664,
+  "median_first_answer_ms": 46912
+ },
+ "results": [
+  {
+   "content": "Canberra",
+   "reasoning_chunks": 106,
+   "tool_calls": [],
+   "ttft_stream_ms": 8802,
+   "t_first_answer_ms": 28050,
+   "total_ms": 28366,
+   "prompt_n": 2,
+   "cache_n": 20,
+   "predicted_n": 116,
+   "decode_tps": 5.878560292533518,
+   "prefill_tps": 0.42501348886560286,
+   "ok": true,
+   "cat": "fact",
+   "q": "What is the capital of Australia? Answer in one word."
+  },
+  {
+   "content": "The chemical symbol for gold is **Au**.",
+   "reasoning_chunks": 122,
+   "tool_calls": [],
+   "ttft_stream_ms": 9085,
+   "t_first_answer_ms": 30207,
+   "total_ms": 31630,
+   "prompt_n": 2,
+   "cache_n": 16,
+   "predicted_n": 141,
+   "decode_tps": 6.209805095952355,
+   "prefill_tps": 0.4189353762856603,
+   "ok": true,
+   "cat": "fact",
+   "q": "What is the chemical symbol for gold?"
+  },
+  {
+   "content": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```",
+   "reasoning_chunks": 1600,
+   "tool_calls": [],
+   "ttft_stream_ms": 8937,
+   "t_first_answer_ms": 283565,
+   "total_ms": 300295,
+   "prompt_n": 2,
+   "cache_n": 45,
+   "predicted_n": 1805,
+   "decode_tps": 6.191711548395285,
+   "prefill_tps": 0.4445633898491952,
+   "ok": true,
+   "cat": "code",
+   "q": "Write a Python function merge_intervals(intervals) that merges overlapping intervals given as lists [start, end] and returns them sorted. Reply with only the code in one ```python block."
+  },
+  {
+   "content": "Let the cost of the ball be $x$ cents. Since the bat costs $1.00 (100 cents) more than the ball, the bat costs $x + 100$ cents.\n\nTotal cost equation:\n$x + (x + 100) = 110$\n$2x + 100 = 110$\n$2x = 10$\n$x = 5$\n\nThe ball costs 5 cents.\n\nAnswer: 5",
+   "reasoning_chunks": 950,
+   "tool_calls": [],
+   "ttft_stream_ms": 6398,
+   "t_first_answer_ms": 166408,
+   "total_ms": 184037,
+   "prompt_n": 54,
+   "cache_n": 0,
+   "predicted_n": 1106,
+   "decode_tps": 6.2205710693658185,
+   "prefill_tps": 14.879308145236376,
+   "ok": true,
+   "cat": "reason",
+   "q": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents? End with 'Answer: <number>'."
+  },
+  {
+   "content": "Alice > Bob > Carol > Dave. \nThe youngest is Dave, making Carol the second youngest.\n\nAnswer: Carol",
+   "reasoning_chunks": 1015,
+   "tool_calls": [],
+   "ttft_stream_ms": 5801,
+   "t_first_answer_ms": 178542,
+   "total_ms": 182467,
+   "prompt_n": 42,
+   "cache_n": 0,
+   "predicted_n": 1103,
+   "decode_tps": 6.237782903124616,
+   "prefill_tps": 12.422305136179519,
+   "ok": true,
+   "cat": "reason",
+   "q": "Alice is older than Bob. Bob is older than Carol. Dave is younger than Carol. Who is the second youngest? End with 'Answer: <name>'."
+  },
+  {
+   "content": "If 3 machines make 3 widgets in 3 minutes, it means each individual machine takes 3 minutes to produce 1 widget. Since all machines work simultaneously, 100 machines will each produce 1 widget in that same 3-minute period, yielding 100 widgets total.\n\nAnswer: 3",
+   "reasoning_chunks": 1012,
+   "tool_calls": [],
+   "ttft_stream_ms": 5727,
+   "t_first_answer_ms": 175875,
+   "total_ms": 186461,
+   "prompt_n": 49,
+   "cache_n": 0,
+   "predicted_n": 1122,
+   "decode_tps": 6.202507178447615,
+   "prefill_tps": 14.56349923437604,
+   "ok": true,
+   "cat": "reason",
+   "q": "If 3 machines make 3 widgets in 3 minutes, how many minutes do 100 machines need to make 100 widgets? End with 'Answer: <number>'."
+  },
+  {
+   "content": "apple\nbanana\ncherry",
+   "reasoning_chunks": 241,
+   "tool_calls": [],
+   "ttft_stream_ms": 9566,
+   "t_first_answer_ms": 52805,
+   "total_ms": 53775,
+   "prompt_n": 2,
+   "cache_n": 27,
+   "predicted_n": 276,
+   "decode_tps": 6.220314819859344,
+   "prefill_tps": 0.4132111881061291,
+   "ok": true,
+   "cat": "instr",
+   "q": "List exactly three fruits, one per line, all lowercase, no numbering, no other text."
+  },
+  {
+   "content": "{\"name\": \"Neil Armstrong\", \"year\": 1969}",
+   "reasoning_chunks": 213,
+   "tool_calls": [],
+   "ttft_stream_ms": 8947,
+   "t_first_answer_ms": 45101,
+   "total_ms": 47684,
+   "prompt_n": 2,
+   "cache_n": 42,
+   "predicted_n": 242,
+   "decode_tps": 6.221455362593775,
+   "prefill_tps": 0.43869134861178316,
+   "ok": true,
+   "cat": "instr",
+   "q": "Return a JSON object with keys \"name\" (string) and \"year\" (integer) for the first person to walk on the Moon. Output only the JSON."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 126,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Leeds\",\"unit\":\"c\"}"
+    }
+   ],
+   "ttft_stream_ms": 14149,
+   "t_first_answer_ms": 38218,
+   "total_ms": 43348,
+   "prompt_n": 20,
+   "cache_n": 439,
+   "predicted_n": 175,
+   "decode_tps": 5.959263910351847,
+   "prefill_tps": 2.134908725179818,
+   "ok": true,
+   "cat": "tool",
+   "q": "What's the weather in Leeds in celsius?"
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 224,
+   "tool_calls": [
+    {
+     "name": "add",
+     "arguments": "{\"a\":1234,\"b\":4321}"
+    }
+   ],
+   "ttft_stream_ms": 7279,
+   "t_first_answer_ms": 46912,
+   "total_ms": 52486,
+   "prompt_n": 27,
+   "cache_n": 439,
+   "predicted_n": 277,
+   "decode_tps": 6.105392479514694,
+   "prefill_tps": 3.7147516502784206,
+   "ok": true,
+   "cat": "tool",
+   "q": "Use the tool to add 1234 and 4321."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 274,
+   "tool_calls": [
+    {
+     "name": "create_event",
+     "arguments": "{\"title\":\"Dentist appointment\",\"date\":\"2027-01-15\",\"time\":\"14:30\"}"
+    }
+   ],
+   "ttft_stream_ms": 7664,
+   "t_first_answer_ms": 55606,
+   "total_ms": 64651,
+   "prompt_n": 34,
+   "cache_n": 439,
+   "predicted_n": 351,
+   "decode_tps": 6.141808640861442,
+   "prefill_tps": 4.441596597214466,
+   "ok": true,
+   "cat": "tool",
+   "q": "Book a dentist appointment on 2027-01-15 at 14:30."
+  },
+  {
+   "content": "",
+   "reasoning_chunks": 167,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Paris\"}"
+    }
+   ],
+   "ttft_stream_ms": 7002,
+   "t_first_answer_ms": 37102,
+   "total_ms": 39972,
+   "prompt_n": 18,
+   "cache_n": 439,
+   "predicted_n": 206,
+   "decode_tps": 6.217923099638912,
+   "prefill_tps": 2.576048161796433,
+   "ok": true,
+   "cat": "tool",
+   "q": "Is it raining in Paris right now?"
+  },
+  {
+   "content": "Bonjour !",
+   "reasoning_chunks": 140,
+   "tool_calls": [],
+   "ttft_stream_ms": 6942,
+   "t_first_answer_ms": 31405,
+   "total_ms": 31734,
+   "prompt_n": 21,
+   "cache_n": 439,
+   "predicted_n": 154,
+   "decode_tps": 6.173948704655121,
+   "prefill_tps": 3.0292613665459625,
+   "ok": true,
+   "cat": "tool",
+   "q": "Say hello in French. Do not use any tools."
+  },
+  {
+   "cat": "followup",
+   "turn1": {
+    "reasoning_chunks": 990,
+    "tool_calls": [],
+    "ttft_stream_ms": 4982,
+    "t_first_answer_ms": null,
+    "total_ms": 170003,
+    "prompt_n": 21,
+    "cache_n": 0,
+    "predicted_n": 1024,
+    "decode_tps": 6.200144068802181,
+    "prefill_tps": 7.870394835222041
+   },
+   "turn2": {
+    "reasoning_chunks": 784,
+    "tool_calls": [],
+    "ttft_stream_ms": 11292,
+    "t_first_answer_ms": 141751,
+    "total_ms": 146032,
+    "prompt_n": 26,
+    "cache_n": 17,
+    "predicted_n": 838,
+    "decode_tps": 6.211953731587402,
+    "prefill_tps": 2.898209853802033
+   },
+   "turn2_answer": "Hash maps can suffer from O(n) worst-case performance when many keys collide in the same bucket due to a poor hash function."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "tag": "35b-16k",
+ "prompt_tokens": 11399,
+ "prefill_tps": 58.6,
+ "turn1_s": 195.5,
+ "recall_ok": true,
+ "answer1": "7294",
+ "followup_s": 9.3,
+ "followup_cached": 11403,
+ "followup_new": 28,
+ "followup_ok": true,
+ "answer2": "Blue storage room"
+}

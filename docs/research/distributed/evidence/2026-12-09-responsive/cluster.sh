@@ -1,0 +1,34 @@
+#!/bin/bash
+# cluster.sh <fast|q14|big|auto> [port]  - Bastion coordinator launcher with node detection.
+# Nodes: Xbox worker 192.168.0.141:50052 (d3d12, gpu_weights_mb=3600, Bastion-only allowlist);
+# optional PC Vega: ggml-rpc-server bound to the PC loopback, reverse-SSH-tunnelled to 127.0.0.1:50070.
+# A profile whose nodes are down is refused. "auto" picks the best available profile and, if a worker
+# is lost mid-run (llama.cpp then refuses to decode until reload), kills the server and relaunches
+# with the best profile still available. In-flight requests fail (HTTP 500); no seamless resume.
+XBOX=192.168.0.141:50052; PC=127.0.0.1:50070; M=~/xboxai-rpc/models; PORT=${2:-8099}
+LOG=~/cluster-srv.log; BIN=~/xboxai-rpc/build/native/bin
+# up: TCP connect, then expect silence. A live RPC server waits for a command; a reverse tunnel
+# whose target is gone accepts and immediately closes (EOF), which a bare connect test misses.
+up(){ python3 -c "
+import socket,sys
+h,p=sys.argv[1].rsplit(':',1); s=socket.create_connection((h,int(p)),2); s.settimeout(1.5)
+try: sys.exit(1 if s.recv(1)==b'' else 0)
+except socket.timeout: sys.exit(0)" "$1" 2>/dev/null; }
+args(){ # $1 profile -> fills A; returns 1 if its nodes are down
+  local X=0 P=0; up $XBOX && X=1; up $PC && P=1
+  SPEC=(--spec-type draft-simple -md $M/qwen3-0.6b-q8.gguf --spec-draft-n-max 4 -ngld 0)
+  case "$1" in
+    fast) A=(-m $M/bonsai-8b-q1_0.gguf -c 4096) ;;
+    q14)  [ $X = 1 ] || return 1; A=(-m $M/qwen3-14b-q4km.gguf -ngl 19 -c 4096 --rpc $XBOX "${SPEC[@]}") ;;
+    big)  [ $X = 1 ] && [ $P = 1 ] || return 1
+          A=(-m $M/qwen36-35b-a3b-iq3xxs.gguf -ngl 32 -ts 11,21 -ot "^output.weight=CPU" -c 16384 --rpc $XBOX,$PC) ;;  # output head on Bastion: logits stay local (+16%)
+    *) return 2 ;;
+  esac; echo "[cluster] $(date +%T) profile=$1 nodes: xbox=$X pc=$P"; }
+run(){ cd $BIN && GGML_RPC=1 exec ./llama-server "${A[@]}" -t 4 --host 127.0.0.1 --port $PORT --no-warmup; }
+if [ "$1" != auto ]; then args "$1" || { echo "[cluster] $1 unavailable (nodes down or bad profile)"; exit 2; }; run; fi
+while true; do
+  for p in big q14 fast; do args $p && break; done
+  ( run ) > $LOG 2>&1 & S=$!
+  until grep -q "an RPC worker was lost" $LOG 2>/dev/null || ! kill -0 $S 2>/dev/null; do sleep 2; done
+  echo "[cluster] $(date +%T) worker lost or server exited -> relaunching"; kill -9 $S 2>/dev/null; wait $S 2>/dev/null; sleep 3
+done
