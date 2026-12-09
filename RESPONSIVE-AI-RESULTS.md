@@ -85,7 +85,7 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
   - The 35B stream in progress was cut off.
   - `cluster.sh auto` relaunched the 14B in 198 s, and the router then routed quick requests to it (first token 3.1 s).
   - **Bug found and fixed:** a request sent 1 s after the drop went to the dead 35B, because llama.cpp's `/health` stays ok and it returned an empty reply. The router now treats the cluster as down once `~/cluster-srv.log` shows a lost worker. This passes the router's self-test but was **not re-tested live**.
-- **Not verified live:** the PC-local 9B route through the router (tunnel `-R 50071`). Claude Code stopped the end-to-end run for low PC memory while the 9B was starting, and it was not restarted. Measured capacity: the Vega can't hold the 9B and the 35B share at once (7.5 of 8 GB used), so the PC is either a 35B node or a local fast server.
+- **PC-local 9B route:** verified live; see the follow-up checks below. Measured capacity: the Vega can't hold the 9B and the 35B share at once (7.5 of 8 GB used), so the PC is either a 35B node or a local fast server.
 
 ## 5. Quality and context (M)
 - **Eval set:** 13 prompts in 5 categories, plus a follow-up:
@@ -139,7 +139,16 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
   | Short list | 1.11 s | 4.46 s | 3.46 s |
 
   Streaming shows text sooner on longer answers and adds about 1 s to the total on tiny ones.
-- **PC-local 9B through the router:** blocked. Claude Code stopped that run for low PC memory, and it was not restarted.
+- **PC-local 9B through the router: verified** (`pcroute.py`; lighter setup with only the 9B at 4K context, the tunnel and the router; 5.1 GB of PC RAM available at the start):
+
+  | Request | Routed to | First token | Total | Answer |
+  |---|---|---|---|---|
+  | Capital of Australia | `pc` | 0.75 s | 1.28 s | Canberra ✓ |
+  | 12 × 12 | `pc` | 4.21 s | 4.34 s | 144 ✓ |
+  | A primary colour | `pc` | 0.43 s | 0.48 s | Red ✓ |
+  | Weather tool (hard, 35B not loaded) | `pc` | 2.21 s | 3.04 s | `get_weather` call ✓ |
+
+  The explicit `model=pc` override also answered. **This is the sub-second quick-question route.**
 
 ## Launch commands
 PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):

@@ -1,0 +1,42 @@
+{
+ "pc_avail_before": 5117,
+ "pc_up_s": 75.2,
+ "quick": [
+  {
+   "routed": "pc",
+   "ttft_s": 0.75,
+   "total_s": 1.28,
+   "answer": "Canberra",
+   "tool": false
+  },
+  {
+   "routed": "pc",
+   "ttft_s": 4.21,
+   "total_s": 4.34,
+   "answer": "144",
+   "tool": false
+  },
+  {
+   "routed": "pc",
+   "ttft_s": 0.43,
+   "total_s": 0.48,
+   "answer": "Red",
+   "tool": false
+  }
+ ],
+ "hard_tools": {
+  "routed": "pc",
+  "ttft_s": 2.21,
+  "total_s": 3.04,
+  "answer": "",
+  "tool": true
+ },
+ "override_pc": {
+  "routed": "pc",
+  "ttft_s": 0.28,
+  "total_s": 0.7,
+  "answer": "Hi there! \ud83d\udc4b How's it going?",
+  "tool": false
+ },
+ "pc_avail_during": 358
+}
