@@ -9,6 +9,6 @@ def start(gguf,mode):
     except Exception: pass
     time.sleep(3); assert bench.worker_set_mode(mode)
     bench.sh("pkill -9 -x llama-server; tmux kill-session -t bench 2>/dev/null"); time.sleep(2)
-    bench.sh(f"tmux new-session -d -s bench 'cd ~/xboxai-rpc/build/native/bin && GGML_RPC=1 GGML_RPC_GRAPH_CACHE_MAX={os.environ.get('GCM','')} ./llama-server -m ~/xboxai-rpc/models/{gguf} -ngl 99 -c 4096 -t 4 --jinja --rpc {bench.XBOX}:50052 --host 127.0.0.1 --port 8099 --no-warmup > ~/bench-srv.log 2>&1'")
+    bench.sh(f"tmux new-session -d -s bench 'cd ~/xboxai-rpc/build/native/bin && GGML_RPC=1 GGML_RPC_GRAPH_CACHE_MAX={os.environ.get('GCM','')} ./llama-server -m ~/xboxai-rpc/models/{gguf} -ngl {os.environ.get('NGL','99')} -c 4096 -t 4 --jinja --rpc {bench.XBOX}:50052 --host 127.0.0.1 --port 8099 --no-warmup > ~/bench-srv.log 2>&1'")
     ok,info=bench.bast_wait(900); assert ok,info
 def stop(): bench.sh("pkill -9 -x llama-server; tmux kill-session -t bench 2>/dev/null")

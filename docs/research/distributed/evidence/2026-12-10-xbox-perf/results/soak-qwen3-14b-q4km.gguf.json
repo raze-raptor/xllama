@@ -1,0 +1,71 @@
+{
+ "gguf": "qwen3-14b-q4km.gguf",
+ "runs": [
+  {
+   "i": 0,
+   "decode_tps": 3.17,
+   "ws_mib": 4376
+  },
+  {
+   "i": 1,
+   "decode_tps": 3.21,
+   "ws_mib": 4378
+  },
+  {
+   "i": 2,
+   "decode_tps": 3.19,
+   "ws_mib": 4380
+  },
+  {
+   "i": 3,
+   "decode_tps": 3.21,
+   "ws_mib": 4382
+  },
+  {
+   "i": 4,
+   "decode_tps": 3.18,
+   "ws_mib": 4385
+  },
+  {
+   "i": 5,
+   "decode_tps": 3.19,
+   "ws_mib": 4387
+  },
+  {
+   "i": 6,
+   "decode_tps": 3.18,
+   "ws_mib": 4389
+  },
+  {
+   "i": 7,
+   "decode_tps": 3.2,
+   "ws_mib": 4373
+  },
+  {
+   "i": 8,
+   "decode_tps": 3.2,
+   "ws_mib": 4376
+  },
+  {
+   "i": 9,
+   "decode_tps": 3.2,
+   "ws_mib": 4378
+  },
+  {
+   "i": 10,
+   "decode_tps": 3.18,
+   "ws_mib": 4380
+  },
+  {
+   "i": 11,
+   "decode_tps": 3.12,
+   "ws_mib": 4383
+  }
+ ],
+ "prof": [
+  "[xbox0] prof graphs=64 ms/graph: total=313.0 gpu=263.5 cpu=49.2 setup=0.1 other=0.2 idle_between=623.8 gpu_runs=102.2 cpu_runs=103.0",
+  "[xbox0] token=1472 gpu_matmuls=175132 cpu_nodes=709384 weights_on_gpu=119 gpu_mib=3221 decommitted_mib=3220 restores=0",
+  "[xbox0] prof graphs=64 ms/graph: total=65.2 gpu=30.8 cpu=34.2 setup=0.2 other=0.2 idle_between=257.4 gpu_runs=102.0 cpu_runs=103.0",
+  "[xbox0] token=1536 gpu_matmuls=182748 cpu_nodes=740232 weights_on_gpu=119 gpu_mib=3221 decommitted_mib=3220 restores=0"
+ ]
+}

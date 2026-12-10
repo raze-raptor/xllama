@@ -17,7 +17,7 @@ Cold load is reported separately. "Native" means stock xllama 1.12.0.2849 on the
 | qwen3-14B Q4_K_M distributed, 19 layers on the Xbox | – | – | – | 2.99 | 3.29 (+10%, WS 4582 MiB, over budget) | 8 ❌ |
 
 - Native GPU TTFT: 0.77 s (350M), 2.54 s (1.2B), 12.3 s (qwen3-4B), 11.6 s (spark-4B, 4K ctx). Cold first request: 0.7-9 s.
-- Peak working set: native 4B about 3.8-4.2 GB; worker 4B 3.4 GB (flat over a 30-request soak with the graph-cache cap); worker 14B 4.38 GB at 18 layers and 4.58 GB at 19 layers. Use 18 layers to stay inside the 4500 MiB budget.
+- Peak working set: native 4B about 3.8-4.2 GB; worker 4B 3.4 GB (flat over a 30-request soak with the graph-cache cap); worker 14B 4.38 GB at 18 layers and 4.58 GB at 19 layers. Use 18 layers to stay inside the 4500 MiB budget. 14B soak at 18 layers: 12 requests, working set 4373-4389 MiB (bounded, the cache clears at 32), decode 3.12-3.21 tok/s.
 - The 35B distributed retest was skipped: there was no local headroom to justify it, and the 14B is still far from target.
 
 ## Bottlenecks found
