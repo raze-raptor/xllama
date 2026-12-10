@@ -174,7 +174,7 @@ Bastion (coordinator):
 PC (optional node, from `Projects/tools/llama-vulkan-build/bin`):
 ```powershell
 .\ggml-rpc-server.exe -H 127.0.0.1 -p 50052 -d Vulkan0,CPU -t 6
-ssh -i $HOME\.ssh\id_ed25519_bastion -N -o ExitOnForwardFailure=yes -R 50070:127.0.0.1:50052 matt@192.168.0.43
+ssh -i $HOME\.ssh\id_ed25519_bastion -N -o ServerAliveInterval=1 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 50070:127.0.0.1:50052 matt@192.168.0.43
 ```
 Xbox worker cfg: `device=d3d12`, `gpu_weights_mb=3600`, `budget_mb=4500`, `allow=192.168.0.43`.
 Explicit commands (what `cluster.sh` runs, from `~/xboxai-rpc/build/native/bin`, `GGML_RPC=1`):

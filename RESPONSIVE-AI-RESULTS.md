@@ -259,7 +259,7 @@ PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):
 ```powershell
 $env:LLAMA_CACHE='C:\Users\matt\Projects\tools\rpc-cache'
 .\ggml-rpc-server.exe -H 127.0.0.1 -p 50052 -d Vulkan0,CPU -t 6 -c
-ssh -i $HOME\.ssh\id_ed25519_bastion -N -o ExitOnForwardFailure=yes -R 50070:127.0.0.1:50052 -R 50071:127.0.0.1:8098 -L 8090:127.0.0.1:8090 matt@192.168.0.43
+ssh -i $HOME\.ssh\id_ed25519_bastion -N -o ServerAliveInterval=1 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 50070:127.0.0.1:50052 -R 50071:127.0.0.1:8098 -L 8090:127.0.0.1:8090 matt@192.168.0.43
 # PC as a fast local server instead (not at the same time as the 35B):
 .\llama-server.exe -m C:\Users\matt\.lmstudio\models\lmstudio-community\Qwen3.5-9B-GGUF\Qwen3.5-9B-Q4_K_M.gguf -ngl 99 -c 16384 --host 127.0.0.1 --port 8098 --jinja
 ```
