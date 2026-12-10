@@ -1,0 +1,75 @@
+{
+ "model": "lfm25-1.2b-instruct",
+ "gpu_layers": "99",
+ "tag": "base-g99",
+ "cold_first_request_s": 2.52,
+ "runs": [
+  {
+   "warmup": true,
+   "ttft_s": 2.498,
+   "total_s": 4.301,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 70.45,
+   "prefill_tps_est": 254.6,
+   "timings": null,
+   "text_head": "Certainly! Here is a detailed weather report based on the information provided from all 27 stations:\n\n---\n\n**Weather Rep"
+  },
+  {
+   "warmup": false,
+   "ttft_s": 2.546,
+   "total_s": 4.336,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 70.92,
+   "prefill_tps_est": 249.8,
+   "timings": null,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather Report: Detailed Ana"
+  },
+  {
+   "warmup": false,
+   "ttft_s": 2.544,
+   "total_s": 4.32,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 71.48,
+   "prefill_tps_est": 250.0,
+   "timings": null,
+   "text_head": "Certainly! Here is a detailed weather report based on the information provided from all 27 stations:\n\n---\n\n**Weather Rep"
+  },
+  {
+   "warmup": false,
+   "ttft_s": 2.541,
+   "total_s": 4.322,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 71.34,
+   "prefill_tps_est": 250.3,
+   "timings": null,
+   "text_head": "Certainly! Here is a detailed weather report based on the information provided for each station:\n\n---\n\n**Weather Report:"
+  }
+ ],
+ "peak_ws_mib": 889,
+ "peak_priv_mib": 818,
+ "gpu_util_samples": [
+  32.385254,
+  100.0,
+  100.0,
+  100.0,
+  100.0,
+  100.0,
+  100.0,
+  98.831986,
+  99.643176,
+  100.0,
+  99.465717,
+  100.0,
+  99.455535,
+  100.0,
+  99.20071,
+  100.0,
+  99.455535,
+  100.0
+ ],
+ "decode_median": 71.34
+}

@@ -1,0 +1,66 @@
+{
+ "model": "lfm25-350m",
+ "gpu_layers": "99",
+ "tag": "base-g99",
+ "cold_first_request_s": 1.74,
+ "runs": [
+  {
+   "warmup": true,
+   "ttft_s": 0.757,
+   "total_s": 1.935,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 107.8,
+   "prefill_tps_est": 839.9,
+   "timings": null,
+   "text_head": "**Weather Report: A Day of Unpredictable Conditions**\n\nToday, we find ourselves in a weather scenario that is far from t"
+  },
+  {
+   "warmup": false,
+   "ttft_s": 0.77,
+   "total_s": 1.934,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 109.12,
+   "prefill_tps_est": 825.9,
+   "timings": null,
+   "text_head": "**Weather Report: A Day of Unpredictable Conditions**\n\nToday, we find ourselves in a mix of warm and cool temperatures, "
+  },
+  {
+   "warmup": false,
+   "ttft_s": 0.775,
+   "total_s": 1.945,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 108.51,
+   "prefill_tps_est": 820.7,
+   "timings": null,
+   "text_head": "**Weather Report: A Day of Unpredictable Conditions**\n\nToday, we find ourselves in a mix of warm and cool temperatures, "
+  },
+  {
+   "warmup": false,
+   "ttft_s": 0.769,
+   "total_s": 1.935,
+   "prompt_tokens": 636,
+   "completion_tokens": 128,
+   "decode_tps": 108.93,
+   "prefill_tps_est": 826.8,
+   "timings": null,
+   "text_head": "**Weather Report: A Day of Unpredictable Conditions**\n\nToday, we find ourselves in a weather scenario that is quite the "
+  }
+ ],
+ "peak_ws_mib": 410,
+ "peak_priv_mib": 339,
+ "gpu_util_samples": [
+  32.116687,
+  53.231598,
+  100.0,
+  99.459459,
+  100.0,
+  99.092559,
+  99.459946,
+  100.0,
+  99.554367
+ ],
+ "decode_median": 108.93
+}

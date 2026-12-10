@@ -1,0 +1,32 @@
+{
+ "reason": {
+  "same_twice": true,
+  "out": {
+   "c": "55",
+   "t": null
+  }
+ },
+ "code": {
+  "same_twice": true,
+  "out": {
+   "c": "def is_prime(n):\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n   ",
+   "t": null
+  }
+ },
+ "tool": {
+  "same_twice": false,
+  "out": {
+   "c": "",
+   "t": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"Leeds\"}",
+      "name": "get_weather"
+     },
+     "id": "woW1hueoz6gPY0uSwYctCWGw2YqEqsUQ",
+     "type": "function"
+    }
+   ]
+  }
+ }
+}

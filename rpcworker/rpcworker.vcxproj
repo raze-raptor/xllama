@@ -35,7 +35,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated;$(ProjectDir)..\include;$(ProjectDir)..\src;$(ProjectDir)..\src\bridge;$(ProjectDir)..\shaders\generated;$(ProjectDir)..\llama.cpp\vendor;$(ProjectDir)..\llama.cpp\ggml\include;$(ProjectDir)..\llama.cpp\ggml\src;$(ProjectDir)..\llama.cpp\ggml\src\ggml-cpu;$(ProjectDir)..\llama.cpp\ggml\src\ggml-rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated;$(ProjectDir)..\include;$(ProjectDir)..\src;$(ProjectDir)..\src\bridge;$(ProjectDir)..\shaders\generated;$(ProjectDir)..\llama.cpp\vendor;$(ProjectDir)..\llama.cpp\include;$(ProjectDir)..\llama.cpp\src;$(ProjectDir)..\llama.cpp\ggml\include;$(ProjectDir)..\llama.cpp\ggml\src;$(ProjectDir)..\llama.cpp\ggml\src\ggml-cpu;$(ProjectDir)..\llama.cpp\ggml\src\ggml-rpc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>XLLAMA_UWP=1;XLLAMA_USE_LLAMA=1;_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GGML_USE_CPU;GGML_USE_CPU_REPACK;GGML_USE_RPC;GGML_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <LanguageStandard_C>stdc11</LanguageStandard_C>
@@ -89,6 +89,9 @@
     <!-- stage 2: D3D12 GPU backend (dynamic d3d12.dll; shaders prebaked to DXIL headers) -->
     <ClCompile Include="worker_gpu.cpp" />
     <ClCompile Include="worker_shim.cpp" />
+    <ClCompile Include="nativebench.cpp" />
+    <ClCompile Include="..\llama.cpp\src\*.cpp" />
+    <ClCompile Include="..\llama.cpp\src\models\*.cpp" />
     <ClCompile Include="..\src\bridge\d3d12_capabilities.cpp" />
     <ClCompile Include="..\src\bridge\d3d12_compute.cpp" />
     <ClCompile Include="..\src\bridge\d3d12_q8_quant.cpp" />

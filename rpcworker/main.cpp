@@ -25,6 +25,7 @@
 #include "ggml-cpu.h"
 #include "ggml-rpc.h"
 #include "worker_gpu.h"
+void run_native_bench(const std::wstring & dir, const std::string & gguf, int ngl, int n_ctx, int n_predict, int reps, int threads);
 
 using namespace winrt;
 using namespace Windows::ApplicationModel::Core;
@@ -32,7 +33,8 @@ using namespace Windows::UI::Core;
 
 static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
     std::map<std::string, std::string> kv = {
-        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}, {"device", "cpu"}, {"d3d12_probe", "0"}, {"gpu_weights_mb", "3300"}};
+        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}, {"device", "cpu"}, {"d3d12_probe", "0"}, {"gpu_weights_mb", "3300"}, {"cpu_threadpool", "1"},
+        {"native_bench", ""}, {"native_ngl", "99"}, {"native_ctx", "4096"}, {"native_npredict", "128"}, {"native_reps", "3"}};
     std::ifstream f(path);
     for (std::string line; std::getline(f, line);) {
         auto eq = line.find('=');
@@ -155,6 +157,7 @@ struct View : implements<View, IFrameworkView> {
         auto cfg = read_cfg(dir + L"\\rpcworker.cfg");
         _putenv_s("GGML_RPC_MEM_BUDGET_MB", cfg["budget_mb"].c_str());
         _putenv_s("GGML_RPC_ALLOW", cfg["allow"].c_str());
+        _putenv_s("XBOX0_CPU_THREADPOOL", cfg["cpu_threadpool"].c_str());
         fprintf(stderr, "[rpcworker] start endpoint=%s budget_mb=%s allow=%s threads=%s rpc_proto=%d.%d.%d ggml=%s\n",
                 cfg["endpoint"].c_str(), cfg["budget_mb"].c_str(), cfg["allow"].c_str(), cfg["threads"].c_str(),
                 RPC_PROTO_MAJOR_VERSION, RPC_PROTO_MINOR_VERSION, RPC_PROTO_PATCH_VERSION, ggml_version());
@@ -171,6 +174,11 @@ struct View : implements<View, IFrameworkView> {
         if (probe_mb > 0) {
             // Opt-in probe mode: measure usable RAM, keep the worker idle (no RPC server started).
             run_probe(probe_mb);
+        } else if (!cfg["native_bench"].empty()) {
+            // Native bench mode: llama.cpp on the console with the D3D12 backend; no RPC server.
+            std::string g = cfg["native_bench"]; int ngl = std::stoi(cfg["native_ngl"]), nctx = std::stoi(cfg["native_ctx"]),
+                np = std::stoi(cfg["native_npredict"]), reps = std::stoi(cfg["native_reps"]), th = std::stoi(cfg["threads"]);
+            std::thread([dir, g, ngl, nctx, np, reps, th] { run_native_bench(dir, g, ngl, nctx, np, reps, th); }).detach();
         } else if (cfg["allow"].empty()) {
             // Fail closed: never listen without an explicit client allowlist (no cfg file = no server).
             fprintf(stderr, "[rpcworker] no allow= in rpcworker.cfg -> not listening\n");

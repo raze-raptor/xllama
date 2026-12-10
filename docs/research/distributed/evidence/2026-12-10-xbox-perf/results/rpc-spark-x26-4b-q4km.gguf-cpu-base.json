@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "cpu_threadpool=1",
+ "xgpu_mb": "3300",
+ "gguf": "spark-x26-4b-q4km.gguf",
+ "mode": "cpu",
+ "tag": "base",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 760,
+   "prefill_tps": 24.4,
+   "ttft_s": 31.165,
+   "predicted_n": 128,
+   "decode_tps": 8.1,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 24.7,
+   "ttft_s": 30.77,
+   "predicted_n": 128,
+   "decode_tps": 8.13,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 24.5,
+   "ttft_s": 31.029,
+   "predicted_n": 128,
+   "decode_tps": 8.1,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 24.7,
+   "ttft_s": 30.828,
+   "predicted_n": 128,
+   "decode_tps": 8.09,
+   "text_head": ""
+  }
+ ],
+ "load_s": 116.5,
+ "peak_ws_mib": 3296.28515625,
+ "decode_median": 8.1,
+ "worker_log_tail": ""
+}

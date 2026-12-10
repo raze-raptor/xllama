@@ -1,0 +1,12 @@
+spark-x26-4b 99 cold 9.64
+0 {'ttft_s': 11.678, 'decode_tps': 13.65, 'prefill_tps_est': 63.1, 'completion_tokens': 128, 'prompt_tokens': 737}
+1 {'ttft_s': 11.603, 'decode_tps': 13.65, 'prefill_tps_est': 63.5, 'completion_tokens': 128, 'prompt_tokens': 737}
+2 {'ttft_s': 11.633, 'decode_tps': 13.65, 'prefill_tps_est': 63.4, 'completion_tokens': 128, 'prompt_tokens': 737}
+3 {'ttft_s': 11.608, 'decode_tps': 13.65, 'prefill_tps_est': 63.5, 'completion_tokens': 128, 'prompt_tokens': 737}
+median decode 13.65 peak WS MiB 4206
+spark-x26-4b 0 cold 9.05
+0 {'ttft_s': 22.47, 'decode_tps': 8.8, 'prefill_tps_est': 32.8, 'completion_tokens': 128, 'prompt_tokens': 737}
+1 {'ttft_s': 22.278, 'decode_tps': 8.81, 'prefill_tps_est': 33.1, 'completion_tokens': 128, 'prompt_tokens': 737}
+2 {'ttft_s': 22.259, 'decode_tps': 8.8, 'prefill_tps_est': 33.1, 'completion_tokens': 128, 'prompt_tokens': 737}
+3 {'ttft_s': 22.249, 'decode_tps': 8.8, 'prefill_tps_est': 33.1, 'completion_tokens': 128, 'prompt_tokens': 737}
+median decode 8.8 peak WS MiB 4168

@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "cpu_threadpool=0",
+ "xgpu_mb": "3300",
+ "gguf": "LFM2.5-350M-QAD-Q4_0.gguf",
+ "mode": "d3d12",
+ "tag": "tp0",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 624,
+   "prefill_tps": 466.5,
+   "ttft_s": 1.338,
+   "predicted_n": 128,
+   "decode_tps": 22.79,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 487.0,
+   "ttft_s": 1.281,
+   "predicted_n": 128,
+   "decode_tps": 23.0,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 479.6,
+   "ttft_s": 1.301,
+   "predicted_n": 128,
+   "decode_tps": 22.82,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 441.5,
+   "ttft_s": 1.413,
+   "predicted_n": 128,
+   "decode_tps": 22.86,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  }
+ ],
+ "load_s": 11.7,
+ "peak_ws_mib": 418.09765625,
+ "decode_median": 22.86,
+ "worker_log_tail": ""
+}

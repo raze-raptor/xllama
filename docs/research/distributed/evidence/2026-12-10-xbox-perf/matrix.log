@@ -1,0 +1,49 @@
+lfm25-350m 0 cold 0.67
+0 {'ttft_s': 1.7, 'decode_tps': 93.95, 'prefill_tps_est': 374.2, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 1.726, 'decode_tps': 93.97, 'prefill_tps_est': 368.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 1.729, 'decode_tps': 94.21, 'prefill_tps_est': 367.9, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 1.73, 'decode_tps': 94.13, 'prefill_tps_est': 367.7, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 94.13 peak WS MiB 378
+lfm25-350m 99 cold 1.74
+0 {'ttft_s': 0.757, 'decode_tps': 107.8, 'prefill_tps_est': 839.9, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 0.77, 'decode_tps': 109.12, 'prefill_tps_est': 825.9, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 0.775, 'decode_tps': 108.51, 'prefill_tps_est': 820.7, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 0.769, 'decode_tps': 108.93, 'prefill_tps_est': 826.8, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 108.93 peak WS MiB 410
+lfm25-1.2b-instruct 0 cold 2.29
+0 {'ttft_s': 5.808, 'decode_tps': 38.29, 'prefill_tps_est': 109.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 5.853, 'decode_tps': 38.14, 'prefill_tps_est': 108.7, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 5.86, 'decode_tps': 38.25, 'prefill_tps_est': 108.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 5.853, 'decode_tps': 38.25, 'prefill_tps_est': 108.7, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 38.25 peak WS MiB 859
+lfm25-1.2b-instruct 99 cold 2.52
+0 {'ttft_s': 2.498, 'decode_tps': 70.45, 'prefill_tps_est': 254.6, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 2.546, 'decode_tps': 70.92, 'prefill_tps_est': 249.8, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 2.544, 'decode_tps': 71.48, 'prefill_tps_est': 250.0, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 2.541, 'decode_tps': 71.34, 'prefill_tps_est': 250.3, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 71.34 peak WS MiB 889
+qwen3-4b-instruct-2507 0 cold 7.01
+0 {'ttft_s': 18.976, 'decode_tps': 9.94, 'prefill_tps_est': 37.7, 'completion_tokens': 128, 'prompt_tokens': 715}
+1 {'ttft_s': 18.829, 'decode_tps': 9.94, 'prefill_tps_est': 38.0, 'completion_tokens': 128, 'prompt_tokens': 715}
+2 {'ttft_s': 18.837, 'decode_tps': 9.94, 'prefill_tps_est': 38.0, 'completion_tokens': 128, 'prompt_tokens': 715}
+3 {'ttft_s': 18.845, 'decode_tps': 9.94, 'prefill_tps_est': 37.9, 'completion_tokens': 128, 'prompt_tokens': 715}
+median decode 9.94 peak WS MiB 3750
+qwen3-4b-instruct-2507 99 cold 6.57
+0 {'ttft_s': 12.387, 'decode_tps': 18.19, 'prefill_tps_est': 57.7, 'completion_tokens': 128, 'prompt_tokens': 715}
+1 {'ttft_s': 12.341, 'decode_tps': 18.33, 'prefill_tps_est': 57.9, 'completion_tokens': 128, 'prompt_tokens': 715}
+2 {'ttft_s': 12.294, 'decode_tps': 18.29, 'prefill_tps_est': 58.2, 'completion_tokens': 128, 'prompt_tokens': 715}
+3 {'ttft_s': 12.298, 'decode_tps': 18.19, 'prefill_tps_est': 58.1, 'completion_tokens': 128, 'prompt_tokens': 715}
+median decode 18.29 peak WS MiB 3787
+lfm25-8b-a1b 0 cold 7.08
+0 {'ttft_s': 10.264, 'decode_tps': 14.41, 'prefill_tps_est': 62.0, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 10.177, 'decode_tps': 14.42, 'prefill_tps_est': 62.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 10.187, 'decode_tps': 14.42, 'prefill_tps_est': 62.4, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 10.323, 'decode_tps': 14.41, 'prefill_tps_est': 61.6, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 14.42 peak WS MiB 3714
+lfm25-8b-a1b 99 cold 8.45
+0 {'ttft_s': 9.664, 'decode_tps': 15.51, 'prefill_tps_est': 65.8, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 9.865, 'decode_tps': 15.56, 'prefill_tps_est': 64.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 9.818, 'decode_tps': 15.54, 'prefill_tps_est': 64.8, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 9.825, 'decode_tps': 15.54, 'prefill_tps_est': 64.7, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 15.54 peak WS MiB 3744
+MATRIX_DONE

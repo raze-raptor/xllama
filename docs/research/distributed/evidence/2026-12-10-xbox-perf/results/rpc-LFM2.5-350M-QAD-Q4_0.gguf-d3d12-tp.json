@@ -1,0 +1,48 @@
+{
+ "gguf": "LFM2.5-350M-QAD-Q4_0.gguf",
+ "mode": "d3d12",
+ "tag": "tp",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 624,
+   "prefill_tps": 503.8,
+   "ttft_s": 1.238,
+   "predicted_n": 128,
+   "decode_tps": 48.34,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 511.0,
+   "ttft_s": 1.221,
+   "predicted_n": 128,
+   "decode_tps": 47.97,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 518.1,
+   "ttft_s": 1.204,
+   "predicted_n": 128,
+   "decode_tps": 46.86,
+   "text_head": "**Weather Report: A Day of Variable Conditions Across the Region**  \n\nAs the sun rises over the nort"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 526.6,
+   "ttft_s": 1.185,
+   "predicted_n": 128,
+   "decode_tps": 48.12,
+   "text_head": "**Weather Report: North American Front Range**  \n\nThe North American Front Range, a vast and dynamic"
+  }
+ ],
+ "load_s": 11.6,
+ "peak_ws_mib": 407.5703125,
+ "decode_median": 47.97,
+ "worker_log_tail": ""
+}

@@ -1,0 +1,13 @@
+qwen3-14b-q4km.gguf d3d12 load 188.8 True
+0 {'prefill_tps': 19.6, 'ttft_s': 35.705, 'decode_tps': 2.97, 'predicted_n': 128, 'prompt_n': 699}
+1 {'prefill_tps': 22.3, 'ttft_s': 31.284, 'decode_tps': 2.99, 'predicted_n': 128, 'prompt_n': 699}
+2 {'prefill_tps': 21.6, 'ttft_s': 32.319, 'decode_tps': 2.97, 'predicted_n': 128, 'prompt_n': 699}
+3 {'prefill_tps': 22.1, 'ttft_s': 31.564, 'decode_tps': 2.99, 'predicted_n': 128, 'prompt_n': 699}
+median decode 2.99 worker WS 4580.609375
+qwen3-14b-q4km.gguf d3d12 load 193.2 True
+0 {'prefill_tps': 19.3, 'ttft_s': 36.144, 'decode_tps': 3.28, 'predicted_n': 128, 'prompt_n': 699}
+1 {'prefill_tps': 22.0, 'ttft_s': 31.723, 'decode_tps': 3.28, 'predicted_n': 128, 'prompt_n': 699}
+2 {'prefill_tps': 20.6, 'ttft_s': 33.955, 'decode_tps': 2.92, 'predicted_n': 128, 'prompt_n': 699}
+3 {'prefill_tps': 20.8, 'ttft_s': 33.564, 'decode_tps': 3.3, 'predicted_n': 128, 'prompt_n': 699}
+median decode 3.28 worker WS 4596.140625
+RUN14_DONE

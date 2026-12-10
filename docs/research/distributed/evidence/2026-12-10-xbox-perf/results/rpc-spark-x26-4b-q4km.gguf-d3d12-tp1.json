@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "cpu_threadpool=1",
+ "xgpu_mb": "3300",
+ "gguf": "spark-x26-4b-q4km.gguf",
+ "mode": "d3d12",
+ "tag": "tp1",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 758,
+   "prefill_tps": 37.0,
+   "ttft_s": 20.476,
+   "predicted_n": 128,
+   "decode_tps": 11.38,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 37.5,
+   "ttft_s": 20.251,
+   "predicted_n": 128,
+   "decode_tps": 11.5,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 37.2,
+   "ttft_s": 20.42,
+   "predicted_n": 128,
+   "decode_tps": 11.25,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 37.1,
+   "ttft_s": 20.497,
+   "predicted_n": 128,
+   "decode_tps": 11.32,
+   "text_head": ""
+  }
+ ],
+ "load_s": 99.6,
+ "peak_ws_mib": 3405.9296875,
+ "decode_median": 11.32,
+ "worker_log_tail": ""
+}

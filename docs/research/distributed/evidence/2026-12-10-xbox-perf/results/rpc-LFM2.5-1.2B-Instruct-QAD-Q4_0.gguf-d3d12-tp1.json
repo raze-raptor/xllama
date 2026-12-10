@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "cpu_threadpool=1",
+ "xgpu_mb": "3300",
+ "gguf": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+ "mode": "d3d12",
+ "tag": "tp1",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 624,
+   "prefill_tps": 189.9,
+   "ttft_s": 3.287,
+   "predicted_n": 128,
+   "decode_tps": 38.32,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 192.6,
+   "ttft_s": 3.24,
+   "predicted_n": 128,
+   "decode_tps": 38.96,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 188.2,
+   "ttft_s": 3.315,
+   "predicted_n": 128,
+   "decode_tps": 38.88,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 193.4,
+   "ttft_s": 3.227,
+   "predicted_n": 128,
+   "decode_tps": 38.81,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  }
+ ],
+ "load_s": 34.5,
+ "peak_ws_mib": 894.0390625,
+ "decode_median": 38.88,
+ "worker_log_tail": ""
+}

@@ -363,6 +363,20 @@ ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, size_t gpu_weights_mb
     g_cpu = ggml_backend_dev_init(g_cpu_dev, nullptr);
     if (!g_gpu || !g_cpu) { err = "backend init failed"; return nullptr; }
     ggml_backend_cpu_set_n_threads(g_cpu, cpu_threads);
+    // CPU runs between GPU runs are many small graphs (~77 per token on LFM2-350M). Without an attached
+    // threadpool ggml-cpu creates and joins cpu_threads-1 threads on every graph_compute call; one persistent
+    // pool removes that cost. rpcworker.cfg cpu_threadpool=0 restores the old per-call behaviour.
+    {
+        const char * tp_env = getenv("XBOX0_CPU_THREADPOOL");
+        if (!tp_env || strcmp(tp_env, "0") != 0) {
+            struct ggml_threadpool_params tpp = ggml_threadpool_params_default(cpu_threads);
+            static ggml_threadpool_t tp = ggml_threadpool_new(&tpp);
+            if (tp) ggml_backend_cpu_set_threadpool(g_cpu, tp);
+            fprintf(stderr, "[xbox0] cpu threadpool: %s (%d threads)\n", tp ? "persistent" : "FAILED, per-call", cpu_threads);
+        } else {
+            fprintf(stderr, "[xbox0] cpu threadpool: per-call (cpu_threadpool=0)\n");
+        }
+    }
     g_host_buft = ggml_backend_dev_buffer_type(g_gpu_dev);   // D3D12_Host (output staging)
     g_wbuft     = ggml_d3d12_weights_buft();
     if (!g_host_buft || !g_wbuft) { err = "d3d12 buffer types unavailable"; return nullptr; }

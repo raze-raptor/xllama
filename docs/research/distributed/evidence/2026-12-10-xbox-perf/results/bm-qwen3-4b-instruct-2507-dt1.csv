@@ -1,0 +1,2 @@
+model,quant,backend,n_ctx,n_threads,prompt_tok_s,decode_tok_s,peak_ws_mb,load_ms,gpu_mem_mb,gpu_budget_mb,n_prompt_tok,n_gen_tok,max_length,host,date,run_index,prefill_ms,ttft_ms,itl_p50_ms,itl_p95_ms,itl_p99_ms
+qwen3-4b-instruct-2507,Q4_K_M,d3d12,4096,6,86.00,17.54,3177,4021,2393,3801,727,128,0,xbox-series-s-declared-t6-g99-noeog,2026-12-10T19:48:39Z,1,8453.9,8455.6,58.10,59.32,60.00

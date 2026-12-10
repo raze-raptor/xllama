@@ -1,0 +1,65 @@
+spark-x26-4b-q4km.gguf d3d12 load 104.3 True
+0 {'prefill_tps': 37.5, 'ttft_s': 20.282, 'decode_tps': 7.81, 'predicted_n': 128, 'prompt_n': 760}
+1 {'prefill_tps': 37.8, 'ttft_s': 20.102, 'decode_tps': 7.89, 'predicted_n': 128, 'prompt_n': 760}
+2 {'prefill_tps': 37.6, 'ttft_s': 20.206, 'decode_tps': 8.0, 'predicted_n': 128, 'prompt_n': 760}
+3 {'prefill_tps': 37.6, 'ttft_s': 20.222, 'decode_tps': 8.0, 'predicted_n': 128, 'prompt_n': 760}
+median decode 8.0 worker WS 3406.47265625
+spark-x26-4b-q4km.gguf d3d12 load 99.6 True
+0 {'prefill_tps': 37.0, 'ttft_s': 20.476, 'decode_tps': 11.38, 'predicted_n': 128, 'prompt_n': 758}
+1 {'prefill_tps': 37.5, 'ttft_s': 20.251, 'decode_tps': 11.5, 'predicted_n': 128, 'prompt_n': 760}
+2 {'prefill_tps': 37.2, 'ttft_s': 20.42, 'decode_tps': 11.25, 'predicted_n': 128, 'prompt_n': 760}
+3 {'prefill_tps': 37.1, 'ttft_s': 20.497, 'decode_tps': 11.32, 'predicted_n': 128, 'prompt_n': 760}
+median decode 11.32 worker WS 3405.9296875
+Traceback (most recent call last):
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\perfx.py", line 62, in <module>
+    t0=time.perf_counter(); c=chat(model,"hi",4); cold=time.perf_counter()-t0
+                              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\perfx.py", line 14, in chat
+    r=urllib.request.urlopen(urllib.request.Request(API+"/v1/chat/completions",json.dumps(b).encode(),{"Content-Type":"application/json"}),timeout=timeout)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+FAIL native g99
+Traceback (most recent call last):
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\perfx.py", line 62, in <module>
+    t0=time.perf_counter(); c=chat(model,"hi",4); cold=time.perf_counter()-t0
+                              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\perfx.py", line 14, in chat
+    r=urllib.request.urlopen(urllib.request.Request(API+"/v1/chat/completions",json.dumps(b).encode(),{"Content-Type":"application/json"}),timeout=timeout)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+FAIL native g0
+RUN4B_DONE
