@@ -1,0 +1,4 @@
+threads=4 median decode 14.24 peak WS MiB 3784
+threads=6 median decode 18.08 peak WS MiB 3786
+
+[exited with code 0]

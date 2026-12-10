@@ -46,6 +46,7 @@ Cold load is reported separately. "Native" means stock xllama 1.12.0.2849 on the
 | Native bench mode (libllama + D3D12 inside the worker) | `rpcworker/nativebench.cpp`, cfg `native_bench=<gguf>` | off unless set | built and deployed in 0.1.0.12, **not yet measured**: the console's app storage is full (even a 219 MB upload fails with "not enough space on the disk") |
 | Q8_0 x q8_0 MUL_MAT kernel | `shaders/ggml_d3d12_mmv_q8_0.hlsl`, optional PSO slot 6 (`ggml_d3d12_gpu.h`, `_init.cpp`, `_rules.cpp`, `_emulation.cpp`, `ggml_d3d12.h`) | reinstall 0.1.0.12, or drop `GGML_TYPE_Q8_0` from `d3d12_weight_type_supported` | 4B RPC 11.32 → 14.05 tok/s (+24%), prefill 37 → 40 tok/s |
 | RPC graph-cache cap | `llama.cpp/ggml/src/ggml-rpc/ggml-rpc.cpp` (submodule, uncommitted, patch in evidence as `graph-cache-max.patch`; also on Bastion, with the old file and binaries kept as `*.pre-cachemax`); worker cfg `graph_cache_max` | unset both (default 1024) | memory flat over the soak; speed unchanged |
+| Stock `gguf_n_threads` sweep (qwen3-4B, GPU), no gain | stock knob | file deleted afterwards | 4 threads: 14.24 tok/s, 6 threads: 18.08 (same as the 18.3 default); the 7-thread run produced no result (not retried) |
 | Backend sampling (`llama-server -bs`), rejected | Bastion flag | not used | 4B 14.05 → 10.14, slower |
 | `d3d12-prefill-columns=4` | stock knob file | delete the file | +50% prefill; tested, then removed when stock was restored |
 
