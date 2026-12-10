@@ -215,6 +215,45 @@ During recovery, the router answered 503 and never routed to q14 (`routed_to_q14
 - The answer in flight is lost and is not replayed; the client must retry.
 - The PC node goes through an SSH tunnel on loopback, so keepalive can't see past the tunnel there. That case still depends on SSH's own `ServerAliveInterval`.
 
+## PC tunnel: silent drop with the PC-local 9B (2026-12-10, `failover7.py`)
+**Setup:**
+- On the PC: llama-server with Qwen3.5-9B Q4_K_M (`-ngl 99 -c 16384`, Vega) on `127.0.0.1:8098`, plus the reverse tunnel `ssh -N -o ServerAliveInterval=1 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 50071:127.0.0.1:8098`, run in a reconnect loop.
+- On Bastion: `cluster.sh fast` (Bonsai) and the router. The test client reaches the router over a separate `-L` connection.
+
+**Fault:** while the 9B streams an 800-token answer through the tunnel (`auto` routes to `pc` first), Bastion drops only that tunnel's TCP connection, matched by its PC source port: `INPUT -s 192.168.0.71 --sport <port> --dport 22 -j DROP` and `OUTPUT -d 192.168.0.71 --dport <port> --sport 22 -j DROP`. The rules remove themselves after 90 s. Other SSH sessions and the Xbox are untouched.
+
+| From fault injection | Before (router as of 280158b) | After |
+|---|---|---|
+| Router stops listing `pc` | 2.24 s | **2.24 s** |
+| Interrupted stream ends with an error | 113.3 s | **2.24 s** |
+| First correct Bastion fallback answer (Bonsai, "4") | 114.8 s (*) | **3.70 s** |
+| `pc` listed again after the PC reconnects | 114.8 s, only once the drop rule expired | **5.25 s** |
+| `pc` answers correctly again | not within 200 s (held out by the 300 s bad-backend timer) | **7.41 s** |
+| Tunnel reconnects / stale sessions closed | many failed binds (port held) / 0 | **1 / 1** |
+
+(*) The test asks for the fallback only after the interrupted stream ends, so the "before" value includes the 113 s hang.
+
+**Control cases (same router):**
+- **Clean tunnel stop** (ssh client killed): stream error 0.01 s, fallback 1.50 s, `pc` answering again 1.77 s, 1 reconnect.
+- **Healthy long prefill** (~12.5K-token prompt to `pc`, 134 s to first token): correct answer ("700"), no watchdog cut, no reconnect.
+
+No request was routed to `pc` while it was down, in any run.
+
+**Why keepalive alone can't work here:** the router talks to `127.0.0.1:50071`, a loopback socket into Bastion's sshd, so no transport signal reaches it. The sshd session itself would hold the dead connection, and with it port 50071, for hours, so the PC's reconnect fails with "remote port forwarding failed".
+
+**Fix (router.py only):**
+- **Stall watchdog:** if a stream has delivered no bytes for 1.5 s, the router sends that backend a separate `/health` request (2 s timeout). It cuts the stream only if that probe fails. During long prefill llama-server still answers `/health`, so slow is not mistaken for dead. This is not a time-to-first-token deadline.
+- **Stale session cleanup:** a `/health` to the PC that times out (accepted but never answered) means the tunnel's far end is gone. The router closes that stale sshd session (`sudo -n ss -Htlnp sport = :50071` to find the owner, then SIGTERM). The port is then refused at once, and the PC's reconnect loop can bind it again.
+- **No 300 s block after a transport loss:** a backend lost mid-answer is no longer marked bad for 300 s. `/health` alone keeps it out until it is back. In-band errors still mark it bad.
+
+An interrupted answer is never replayed; it ends with `backend lost mid-answer; retry`.
+
+**First fixed attempt** (`failover7-silent-v1.json`): detection and fallback worked, but the router used plain `ss -p`. sshd-session hides its file descriptors from the user, so the stale session was never found and `pc` stayed out until the drop rule expired at 90 s. Using `sudo -n ss` fixed it.
+
+**35B over the tunnel:** not tried. The PC had ~4.9 GB of RAM free, and two earlier 35B-era runs were stopped for low memory. The `big` profile's PC link is `127.0.0.1:50070` through the same kind of tunnel, so the keepalive shim can't see past it. A silent drop there is still bounded only by the PC-side `ServerAliveInterval` and llama.cpp. This remains untested.
+
+**Reproduce:** `python failover7.py silent|stop|prefill [router file] [tag]` from the scratch tools directory (it needs `bench.py`). Logs and JSON are in `evidence/2026-12-09-responsive/failover7-*`.
+
 ## Launch commands
 PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):
 ```powershell

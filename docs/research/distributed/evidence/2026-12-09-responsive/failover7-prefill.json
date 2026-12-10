@@ -1,0 +1,26 @@
+{
+ "case": "prefill",
+ "router": "router.py",
+ "pc_load_s": 9,
+ "warm": {
+  "status": 200,
+  "routed": "pc",
+  "text": "4",
+  "chars": 1,
+  "error": null,
+  "ttft": 0.68,
+  "s": 0.73
+ },
+ "prefill": {
+  "status": 200,
+  "routed": "pc",
+  "text": "700",
+  "chars": 3,
+  "error": null,
+  "ttft": 134.33,
+  "s": 134.43
+ },
+ "tunnel_starts_after_first": [],
+ "router_log": "127.0.0.1 - - [10/Dec/2026 10:57:06] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:57:06 pc hard=False -> pc\n127.0.0.1 - - [10/Dec/2026 10:59:21] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:59:21 pc hard=True -> pc",
+ "stale_session_kills": 0
+}

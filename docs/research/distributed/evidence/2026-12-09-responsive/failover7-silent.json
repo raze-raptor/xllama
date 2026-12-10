@@ -1,0 +1,54 @@
+{
+ "case": "silent",
+ "router": "router.py",
+ "pc_load_s": 9,
+ "warm": {
+  "status": 200,
+  "routed": "pc",
+  "text": "4",
+  "chars": 1,
+  "error": null,
+  "ttft": 1.03,
+  "s": 1.09
+ },
+ "tunnel_srcport": 57993,
+ "inject_call_s": 0.21,
+ "fault_to_router_detect_s": 2.24,
+ "inflight": {
+  "status": 200,
+  "routed": "pc",
+  "text": "The salt air in Blackwood Cove did not merely smell of the sea; it tasted of it,",
+  "chars": 825,
+  "error": {
+   "code": 503,
+   "message": "backend lost mid-answer; retry"
+  },
+  "ttft": 1.76,
+  "s": 8.59,
+  "fault_to_end_s": 2.24
+ },
+ "fault_to_first_good_fallback_s": 3.7,
+ "fallback_answer": {
+  "routed": "fast",
+  "text": "4",
+  "s": 1.46,
+  "ttft": 1.39
+ },
+ "attempts": [
+  {
+   "status": 200,
+   "routed": "fast",
+   "s": 1.46,
+   "error": null,
+   "t": 3.7
+  }
+ ],
+ "fault_to_pc_listed_again_s": 5.25,
+ "fault_to_pc_answer_again_s": 7.41,
+ "routed_to_pc_while_down": 0,
+ "tunnel_starts_after_first": [
+  16.29
+ ],
+ "router_log": "127.0.0.1 - - [10/Dec/2026 10:55:55] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:55:55 pc hard=False -> pc\n127.0.0.1 - - [10/Dec/2026 10:55:57] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:56:04 pc tunnel dead -> closed stale session 105299\n10:56:04 auto hard=True -> pc\n127.0.0.1 - - [10/Dec/2026 10:56:05] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:56:05 auto hard=False -> fast\n127.0.0.1 - - [10/Dec/2026 10:56:09] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n10:56:09 auto hard=False -> pc",
+ "stale_session_kills": 1
+}

@@ -1,0 +1,8 @@
+10:57:01 pc 9B up 9
+10:57:05 router up {'status': 'ok', 'backends': ['fast', 'pc']}
+10:57:06 warm {'status': 200, 'routed': 'pc', 'text': '4', 'chars': 1, 'error': None, 'ttft': 0.68, 's': 0.73}
+10:59:21 prefill {'status': 200, 'routed': 'pc', 'text': '700', 'chars': 3, 'error': None, 'ttft': 134.33, 's': 134.43}
+127.0.0.1 - - [10/Dec/2026 10:57:06] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:57:06 pc hard=False -> pc
+127.0.0.1 - - [10/Dec/2026 10:59:21] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:59:21 pc hard=True -> pc

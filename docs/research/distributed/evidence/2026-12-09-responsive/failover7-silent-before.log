@@ -1,0 +1,23 @@
+10:40:56 pc 9B up 29
+10:41:01 router up {'status': 'ok', 'backends': ['fast', 'pc']}
+10:41:02 warm {'status': 200, 'routed': 'pc', 'text': '4', 'chars': 1, 'error': None, 'ttft': 0.36, 's': 0.4}
+10:41:08 silent fault injected
+10:41:10 router stops routing to pc after 2.24
+10:43:01 in-flight {'status': 200, 'routed': 'pc', 'text': 'The salt air in Blackwood Cove did not merely smell of the sea; it tasted of it,', 'chars': 823, 'error': {'code': 503, 'message': 'backend lost mid-answer; retry'}, 'ttft': 0.4, 's': 119.83, 'fault_to_end_s': 113.31}
+10:43:03 first good fallback 114.76 {'routed': 'fast', 'text': '4', 's': 1.45, 'ttft': 1.38} attempts 1
+10:44:29 pc back in router 114.78 answering None
+10:44:24 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:24] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:24 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:25] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:25 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:26 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:26] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:26 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:27] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:27 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:28 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:44:28] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:44:28 auto hard=False -> fast

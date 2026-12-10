@@ -1,0 +1,17 @@
+10:55:49 pc 9B up 9
+10:55:54 router up {'status': 'ok', 'backends': ['fast', 'pc']}
+10:55:55 warm {'status': 200, 'routed': 'pc', 'text': '4', 'chars': 1, 'error': None, 'ttft': 1.03, 's': 1.09}
+10:56:01 silent fault injected
+10:56:03 router stops routing to pc after 2.24
+10:56:03 in-flight {'status': 200, 'routed': 'pc', 'text': 'The salt air in Blackwood Cove did not merely smell of the sea; it tasted of it,', 'chars': 825, 'error': {'code': 503, 'message': 'backend lost mid-answer; retry'}, 'ttft': 1.76, 's': 8.59, 'fault_to_end_s': 2.24}
+10:56:05 first good fallback 3.7 {'routed': 'fast', 'text': '4', 's': 1.46, 'ttft': 1.39} attempts 1
+10:56:09 pc back in router 5.25 answering 7.41
+127.0.0.1 - - [10/Dec/2026 10:55:55] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:55:55 pc hard=False -> pc
+127.0.0.1 - - [10/Dec/2026 10:55:57] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:56:04 pc tunnel dead -> closed stale session 105299
+10:56:04 auto hard=True -> pc
+127.0.0.1 - - [10/Dec/2026 10:56:05] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:56:05 auto hard=False -> fast
+127.0.0.1 - - [10/Dec/2026 10:56:09] "POST /v1/chat/completions HTTP/1.1" 200 -
+10:56:09 auto hard=False -> pc
