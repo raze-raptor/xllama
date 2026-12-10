@@ -9,7 +9,7 @@ sys.path.insert(0, r"C:\Users\matt\Projects\XboxAI-Bench\scripts")
 import wdp
 XBOX="192.168.0.141"; BAST="192.168.0.43"
 KEY=r"C:\Users\matt\.ssh\id_ed25519_bastion"
-WK=os.environ.get("WK","XboxAI.RpcWorker_0.1.0.12_x64__w29h7rqz05h8e")
+WK=os.environ.get("WK","XboxAI.RpcWorker_0.1.0.15_x64__w29h7rqz05h8e")
 AUMID="XboxAI.RpcWorker_w29h7rqz05h8e!App"
 WK_K=base64.b64encode(WK.encode()).decode(); WK_A=base64.b64encode(AUMID.encode()).decode()
 RESDIR=os.path.join(SP,"results"); os.makedirs(RESDIR,exist_ok=True)

@@ -1,0 +1,141 @@
+?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+[xbox0] XBOX0_RAM buffer 661 MiB at 000001A408800000
+[xbox0] XBOX0_RAM buffer 48 MiB at 000001A433000000
+[xbox0] XBOX0_RAM buffer 0 MiB at 000001A403E80000
+[xbox0] XBOX0_RAM buffer 68 MiB at 000001A436000000
+[xbox0] pack #1 'blk.0.shortconv.in_proj.weight' 7077888 B -> D3D12_Weights (gpu 6 MiB, source decommitted 6 MiB)
+[xbox0] pack #2 'blk.0.shortconv.out_proj.weight' 2359296 B -> D3D12_Weights (gpu 9 MiB, source decommitted 9 MiB)
+[xbox0] pack #3 'blk.0.ffn_gate.weight' 9437184 B -> D3D12_Weights (gpu 18 MiB, source decommitted 18 MiB)
+[xbox0] pack #4 'blk.0.ffn_up.weight' 9437184 B -> D3D12_Weights (gpu 27 MiB, source decommitted 27 MiB)
+[xbox0] pack #32 'blk.5.ffn_gate.weight' 9437184 B -> D3D12_Weights (gpu 191 MiB, source decommitted 191 MiB)
+[xbox0] pack #64 'blk.11.shortconv.in_proj.weight' 7077888 B -> D3D12_Weights (gpu 389 MiB, source decommitted 389 MiB)
+[xbox0] token=1 gpu_matmuls=93 cpu_nodes=434 weights_on_gpu=93 gpu_mib=660 decommitted_mib=660 restores=0
+[xbox0] get_tensor 'result_output' 000001A436C09100 +0 n=262144
+[xbox0] get_tensor 'cache_r_l0' 000001A403E80000 +0 n=16384
+[xbox0] get_tensor 'cache_r_l1' 000001A403E90000 +0 n=16384
+[xbox0] get_tensor 'cache_r_l3' 000001A403EA0000 +0 n=16384
+[xbox0] get_tensor 'cache_r_l4' 000001A403EB0000 +0 n=16384
+[xbox0] get_tensor 'cache_r_l6' 000001A403EC0000 +0 n=16384
+[xbox0] prof graphs=64 ms/graph: total=22.5 gpu=15.3 cpu=1.8 setup=5.3 other=0.2 idle_between=62.5 gpu_runs=76.9 cpu_runs=76.9
+[xbox0] token=64 gpu_matmuls=5940 cpu_nodes=26549 weights_on_gpu=93 gpu_mib=660 decommitted_mib=660 restores=0
+[xbox0] prof graphs=64 ms/graph: total=13.0 gpu=11.2 cpu=1.6 setup=0.1 other=0.1 idle_between=17.3 gpu_runs=77.0 cpu_runs=77.0
+[xbox0] token=128 gpu_matmuls=11888 cpu_nodes=53056 weights_on_gpu=93 gpu_mib=660 decommitted_mib=660 restores=0
+[xbox0] prof graphs=64 ms/graph: total=11.9 gpu=10.1 cpu=1.5 setup=0.1 other=0.1 idle_between=11.3 gpu_runs=77.0 cpu_runs=77.0
+[xbox0] token=192 gpu_matmuls=17840 cpu_nodes=79552 weights_on_gpu=93 gpu_mib=660 decommitted_mib=660 restores=0
+recv returned 0 (peer closed?)
+Client connection closed
+[rpcworker] start endpoint=192.168.0.141:50052 budget_mb=4500 allow=192.168.0.43 threads=6 rpc_proto=8.0.1 ggml=0.28.0
+[rpcworker] resources app_memory_limit_mb=5120 app_memory_usage_mb=5 (1024 = App, 5120 = Game)
+register_backend: registered backend RPC (0 devices)
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (CPU)
+[rpcworker] device 0: CPU (CPU)
+register_backend: registered backend D3D12 (1 devices)
+register_device: registered device D3D12 (xllama D3D12 compute (Q4_0/Q4_K/Q6_K/Q5_K/IQ4_XS/IQ3_XXS matmul, Q6_K get_rows, F32 bias add and ROPE))
+[xbox0] cpu threadpool: persistent (6 threads)
+[xbox0] RPC buffers in XBOX0_RAM; packed weights capped at 3300 MiB of D3D12
+[rpcworker] device=d3d12: GPU+CPU worker device ready
+Starting RPC server v8.0.1
+  endpoint       : 192.168.0.141:50052
+  local cache    : n/a
+Devices:
+  XBOX0: D3D12+CPU RPC worker device (3801 MiB, 3783 MiB free)
+  transport      : TCP
+[accept] rejected connection from 192.168.0.71 (not in GGML_RPC_ALLOW)
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+recv returned 0 (peer closed?)
+Client connection closed
+Accepted client connection
+[xbox0] XBOX0_RAM buffer 2734 MiB at 000001FF31800000
+[xbox0] XBOX0_RAM buffer 144 MiB at 000001FFDC630000
+[xbox0] XBOX0_RAM buffer 270 MiB at 000001FFE5630000
+[xbox0] XBOX0_RAM buffer 91 MiB at 000001FFF6430000
+[xbox0] pack #1 'blk.0.attn_qkv.weight' 12902400 B -> D3D12_Weights (gpu 12 MiB, source decommitted 12 MiB)
+[xbox0] pack #2 'blk.0.ffn_gate.weight' 14745600 B -> D3D12_Weights (gpu 26 MiB, source decommitted 26 MiB)
+[xbox0] pack #3 'blk.0.ffn_up.weight' 14745600 B -> D3D12_Weights (gpu 40 MiB, source decommitted 40 MiB)
+[xbox0] pack #4 'blk.0.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 60 MiB, source decommitted 60 MiB)
+[xbox0] pack #32 'blk.7.ffn_down.weight' 14745600 B -> D3D12_Weights (gpu 456 MiB, source decommitted 456 MiB)
+[xbox0] pack #64 'blk.15.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 892 MiB, source decommitted 892 MiB)
+[xbox0] pack #96 'blk.23.ffn_down.weight' 14745600 B -> D3D12_Weights (gpu 1318 MiB, source decommitted 1317 MiB)
+[xbox0] pack #128 'blk.31.ffn_down.weight' 21504000 B -> D3D12_Weights (gpu 1764 MiB, source decommitted 1764 MiB)
+[xbox0] token=1 gpu_matmuls=144 cpu_nodes=1123 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+[xbox0] get_tensor 'result_output' 000001FFF643A000 +0 n=524288
+[xbox0] get_tensor 'cache_k_l0 (view)' 000001FFE5630000 +0 n=124928
+[xbox0] get_tensor 'cache_k_l1 (view)' 000001FFE6030000 +0 n=124928
+[xbox0] get_tensor 'cache_k_l2 (view)' 000001FFE6A30000 +0 n=124928
+[xbox0] get_tensor 'cache_k_l4 (view)' 000001FFE7430000 +0 n=124928
+[xbox0] get_tensor 'cache_k_l5 (view)' 000001FFE7E30000 +0 n=124928
+[xbox0] prof graphs=64 ms/graph: total=348.6 gpu=192.4 cpu=136.2 setup=19.5 other=0.4 idle_between=109.9 gpu_runs=107.9 cpu_runs=108.9
+[xbox0] token=64 gpu_matmuls=9207 cpu_nodes=71842 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+[xbox0] prof graphs=64 ms/graph: total=70.0 gpu=25.5 cpu=44.0 setup=0.3 other=0.3 idle_between=17.3 gpu_runs=108.0 cpu_runs=109.0
+[xbox0] token=128 gpu_matmuls=18423 cpu_nodes=143714 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+[xbox0] prof graphs=64 ms/graph: total=329.1 gpu=192.1 cpu=136.4 setup=0.3 other=0.3 idle_between=108.1 gpu_runs=107.9 cpu_runs=108.9
+[xbox0] token=192 gpu_matmuls=27630 cpu_nodes=215556 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+[xbox0] prof graphs=64 ms/graph: total=71.5 gpu=25.5 cpu=45.5 setup=0.3 other=0.3 idle_between=16.9 gpu_runs=108.0 cpu_runs=109.0
+[xbox0] token=256 gpu_matmuls=36846 cpu_nodes=287428 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+[xbox0] prof graphs=64 ms/graph: total=71.4 gpu=25.5 cpu=45.3 setup=0.3 other=0.3 idle_between=16.1 gpu_runs=108.0 cpu_runs=109.0
+[xbox0] token=320 gpu_matmuls=46062 cpu_nodes=359300 weights_on_gpu=144 gpu_mib=2008 decommitted_mib=2007 restores=0
+recv returned 0 (peer closed?)
+

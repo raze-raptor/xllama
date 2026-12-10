@@ -264,7 +264,7 @@ float thread_chunk(ggml_type t, const std::uint8_t* w, std::uint32_t row_off, st
 } // namespace
 
 ggml_type d3d12_activation_type(ggml_type weight) {
-    return weight == GGML_TYPE_Q4_0 ? GGML_TYPE_Q8_0 : GGML_TYPE_Q8_K;
+    return weight == GGML_TYPE_Q4_0 || weight == GGML_TYPE_Q8_0 ? GGML_TYPE_Q8_0 : GGML_TYPE_Q8_K;
 }
 
 void d3d12_quantize_activations(ggml_type weight, const float* x, std::size_t x_stride, int k,

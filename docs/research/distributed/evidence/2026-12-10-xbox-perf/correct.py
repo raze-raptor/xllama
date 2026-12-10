@@ -10,13 +10,13 @@ CASES={"reason":"A train leaves at 14:35 and arrives at 17:10. How many minutes 
        "tool":"What's the weather in Leeds?"}
 out={}
 try:
-    L.start(gguf,"d3d12")
+    L.start(gguf,os.environ.get("MODE","d3d12"))
     for k,p in CASES.items():
         b={"messages":[{"role":"user","content":p}],"n_predict":96,"temperature":0,"seed":1,"cache_prompt":False}
         if k=="tool": b["tools"]=[TOOL]
         outs=[]
         for _ in range(2):
-            m=L.req(b)["choices"][0]["message"]; outs.append(json.dumps({"c":m.get("content"),"t":m.get("tool_calls")},sort_keys=True))
+            m=L.req(b)["choices"][0]["message"]; outs.append(json.dumps({"c":m.get("content"),"r":m.get("reasoning_content"),"t":m.get("tool_calls")},sort_keys=True))
         out[k]={"same_twice":outs[0]==outs[1],"out":json.loads(outs[0])}; print(k,out[k]["same_twice"],outs[0][:160],flush=True)
 finally:
     L.stop(); json.dump(out,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"results",f"correct-{gguf}-{tag}.json"),"w"),indent=1)

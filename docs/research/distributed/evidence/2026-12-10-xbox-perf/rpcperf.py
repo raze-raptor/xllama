@@ -18,7 +18,7 @@ try:
     assert bench.worker_set_mode(mode), "worker port not open"
     bench.sh("pkill -9 -x llama-server; tmux kill-session -t bench 2>/dev/null; rm -f ~/bench-srv.log"); time.sleep(2)
     t0=time.time()
-    bench.sh(f"tmux new-session -d -s bench 'cd ~/xboxai-rpc/build/native/bin && GGML_RPC=1 ./llama-server -m ~/xboxai-rpc/models/{gguf} -ngl {os.environ.get('NGL','99')} -c 4096 -t 4 --rpc {bench.XBOX}:50052 --host 127.0.0.1 --port 8099 --no-warmup {EXTRA} > ~/bench-srv.log 2>&1'")
+    bench.sh(f"tmux new-session -d -s bench 'cd ~/xboxai-rpc/build/native/bin && GGML_RPC=1 GGML_RPC_GRAPH_CACHE_MAX={os.environ.get('GCM','')} ./llama-server -m ~/xboxai-rpc/models/{gguf} -ngl {os.environ.get('NGL','99')} -c 4096 -t 4 --rpc {bench.XBOX}:50052 --host 127.0.0.1 --port 8099 --no-warmup {EXTRA} > ~/bench-srv.log 2>&1'")
     ok,info=bench.bast_wait(900); rec["load_s"]=round(time.time()-t0,1); print(gguf,mode,"load",rec["load_s"],ok,flush=True)
     assert ok, info
     for i in range(reps+1):

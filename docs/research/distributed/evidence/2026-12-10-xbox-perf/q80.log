@@ -1,0 +1,20 @@
+spark-x26-4b-q4km.gguf d3d12 load 116.5 True
+0 {'prefill_tps': 40.0, 'ttft_s': 18.994, 'decode_tps': 13.73, 'predicted_n': 128, 'prompt_n': 760}
+1 {'prefill_tps': 40.4, 'ttft_s': 18.832, 'decode_tps': 13.75, 'predicted_n': 128, 'prompt_n': 760}
+2 {'prefill_tps': 40.6, 'ttft_s': 18.706, 'decode_tps': 14.09, 'predicted_n': 128, 'prompt_n': 760}
+3 {'prefill_tps': 40.1, 'ttft_s': 18.941, 'decode_tps': 14.05, 'predicted_n': 128, 'prompt_n': 760}
+median decode 14.05 worker WS 3408.5625
+Traceback (most recent call last):
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\correct.py", line 13, in <module>
+    L.start(gguf,"d3d12")
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\rpcperf_lib.py", line 10, in start
+    time.sleep(3); assert bench.worker_set_mode(mode)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\bench.py", line 57, in worker_set_mode
+    wdp.put(path,name="rpcworker.cfg")
+  File "C:\Users\matt\Projects\XboxAI-Bench\scripts\wdp.py", line 114, in put
+    raise RuntimeError(f"upload {name}: HTTP {s} {b[:200]!r}")
+RuntimeError: upload rpcworker.cfg: HTTP 500 b'{"Code" : -2147023728, "CodeText" : "Element not found.\\r\\n", "Reason" : "Failed to get package origin from name", "Success" : false}'
+reason True {"c": "155", "t": null}
+code True {"c": "", "t": null}
+tool False {"c": "", "t": [{"function": {"arguments": "{\"city\":\"Leeds\"}", "name": "get_weather"}, "id": "nwqs3MrP2kZWnG2E43TTjj7xNt5iIgu2", "type": "function"}]}

@@ -1,0 +1,161 @@
+{
+ "gguf": "spark-x26-4b-q4km.gguf",
+ "runs": [
+  {
+   "i": 0,
+   "decode_tps": 14.01,
+   "ws_mib": 3390
+  },
+  {
+   "i": 1,
+   "decode_tps": 13.49,
+   "ws_mib": 3396
+  },
+  {
+   "i": 2,
+   "decode_tps": 14.04,
+   "ws_mib": 3402
+  },
+  {
+   "i": 3,
+   "decode_tps": 13.81,
+   "ws_mib": 3409
+  },
+  {
+   "i": 4,
+   "decode_tps": 13.98,
+   "ws_mib": 3415
+  },
+  {
+   "i": 5,
+   "decode_tps": 13.71,
+   "ws_mib": 3422
+  },
+  {
+   "i": 6,
+   "decode_tps": 14.07,
+   "ws_mib": 3429
+  },
+  {
+   "i": 7,
+   "decode_tps": 13.89,
+   "ws_mib": 3435
+  },
+  {
+   "i": 8,
+   "decode_tps": 13.69,
+   "ws_mib": 3442
+  },
+  {
+   "i": 9,
+   "decode_tps": 13.76,
+   "ws_mib": 3449
+  },
+  {
+   "i": 10,
+   "decode_tps": 13.79,
+   "ws_mib": 3455
+  },
+  {
+   "i": 11,
+   "decode_tps": 13.01,
+   "ws_mib": 3462
+  },
+  {
+   "i": 12,
+   "decode_tps": 13.76,
+   "ws_mib": 3468
+  },
+  {
+   "i": 13,
+   "decode_tps": 11.95,
+   "ws_mib": 3475
+  },
+  {
+   "i": 14,
+   "decode_tps": 11.94,
+   "ws_mib": 3482
+  },
+  {
+   "i": 15,
+   "decode_tps": 13.15,
+   "ws_mib": 3488
+  },
+  {
+   "i": 16,
+   "decode_tps": 13.47,
+   "ws_mib": 3495
+  },
+  {
+   "i": 17,
+   "decode_tps": 13.48,
+   "ws_mib": 3501
+  },
+  {
+   "i": 18,
+   "decode_tps": 13.35,
+   "ws_mib": 3508
+  },
+  {
+   "i": 19,
+   "decode_tps": 13.66,
+   "ws_mib": 3515
+  },
+  {
+   "i": 20,
+   "decode_tps": 12.29,
+   "ws_mib": 3520
+  },
+  {
+   "i": 21,
+   "decode_tps": 14.14,
+   "ws_mib": 3528
+  },
+  {
+   "i": 22,
+   "decode_tps": 14.01,
+   "ws_mib": 3534
+  },
+  {
+   "i": 23,
+   "decode_tps": 13.85,
+   "ws_mib": 3541
+  },
+  {
+   "i": 24,
+   "decode_tps": 14.14,
+   "ws_mib": 3548
+  },
+  {
+   "i": 25,
+   "decode_tps": 13.93,
+   "ws_mib": 3554
+  },
+  {
+   "i": 26,
+   "decode_tps": 13.87,
+   "ws_mib": 3561
+  },
+  {
+   "i": 27,
+   "decode_tps": 13.75,
+   "ws_mib": 3567
+  },
+  {
+   "i": 28,
+   "decode_tps": 13.74,
+   "ws_mib": 3574
+  },
+  {
+   "i": 29,
+   "decode_tps": 13.88,
+   "ws_mib": 3580
+  }
+ ],
+ "prof": [
+  "[xbox0] prof graphs=64 ms/graph: total=290.8 gpu=235.5 cpu=54.8 setup=0.3 other=0.3 idle_between=123.5 gpu_runs=144.9 cpu_runs=144.9",
+  "[xbox0] token=3840 gpu_matmuls=694680 cpu_nodes=4169430 weights_on_gpu=181 gpu_mib=2730 decommitted_mib=2730 restores=0",
+  "[xbox0] prof graphs=64 ms/graph: total=54.5 gpu=32.5 cpu=21.4 setup=0.3 other=0.2 idle_between=17.7 gpu_runs=145.0 cpu_runs=145.0",
+  "[xbox0] token=3904 gpu_matmuls=706264 cpu_nodes=4238934 weights_on_gpu=181 gpu_mib=2730 decommitted_mib=2730 restores=0"
+ ]
+}

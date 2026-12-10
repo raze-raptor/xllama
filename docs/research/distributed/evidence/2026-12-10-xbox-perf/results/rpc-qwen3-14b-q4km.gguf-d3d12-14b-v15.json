@@ -1,0 +1,51 @@
+{
+ "ngl": "19",
+ "xcfg": "graph_cache_max=32",
+ "xgpu_mb": "3600",
+ "gguf": "qwen3-14b-q4km.gguf",
+ "mode": "d3d12",
+ "tag": "14b-v15",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 699,
+   "prefill_tps": 17.3,
+   "ttft_s": 40.466,
+   "predicted_n": 128,
+   "decode_tps": 3.27,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 22.1,
+   "ttft_s": 31.652,
+   "predicted_n": 128,
+   "decode_tps": 3.29,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 22.0,
+   "ttft_s": 31.803,
+   "predicted_n": 128,
+   "decode_tps": 3.29,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 20.7,
+   "ttft_s": 33.775,
+   "predicted_n": 128,
+   "decode_tps": 3.28,
+   "text_head": ""
+  }
+ ],
+ "load_s": 193.0,
+ "peak_ws_mib": 4581.578125,
+ "decode_median": 3.29,
+ "worker_log_tail": ""
+}

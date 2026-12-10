@@ -1,0 +1,15 @@
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp (llama.cpp submodule; also applied to Bastion ~/xboxai-rpc/llama.cpp)
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+-const size_t GRAPH_CACHE_MAX = 1024;
++// Both ends clear their graph cache at this many entries, so they must agree: set
++// GGML_RPC_GRAPH_CACHE_MAX to the same value for client and server (default 1024).
++// Each server entry keeps its deserialisation buffer (~1 MB for a 4B decode graph).
++static size_t graph_cache_max() {
++    static const size_t v = [] {
++        const char * e = std::getenv("GGML_RPC_GRAPH_CACHE_MAX");
++        const long n = e ? std::atol(e) : 0;
++        return n > 0 ? (size_t) n : (size_t) 1024;
++    }();
++    return v;
++}
++#define GRAPH_CACHE_MAX graph_cache_max()
