@@ -1,0 +1,97 @@
+{
+ "case": "stop",
+ "q14_load_s": 181,
+ "warm": {
+  "status": 200,
+  "routed": "q14",
+  "text": "4",
+  "chars": 1,
+  "error": null,
+  "ttft": 1.52,
+  "s": 2.35
+ },
+ "inject_call_s": 0.52,
+ "fault_to_router_detect_s": 0.52,
+ "inflight": {
+  "status": 200,
+  "routed": "q14",
+  "text": "The lighthouse keeper, Elias, had spent thirty years tending the beacon that sto",
+  "chars": 128,
+  "error": {
+   "code": 500,
+   "message": "Compute error.",
+   "type": "server_error"
+  },
+  "ttft": 1.7,
+  "s": 10.49,
+  "fault_to_end_s": 0.49
+ },
+ "fault_to_first_good_fallback_s": 9.3,
+ "fallback_answer": {
+  "routed": "fast",
+  "text": "4",
+  "s": 1.54,
+  "ttft": 1.46
+ },
+ "attempts": [
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 0.53
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.18,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 1.71
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 2.72
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 3.73
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 4.74
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 5.74
+  },
+  {
+   "status": 503,
+   "routed": null,
+   "s": 0.01,
+   "error": "{\"error\": {\"message\": \"no healthy backend for model=auto; up=[]. Start one with ~/cluster.sh <profile>.\"}}",
+   "t": 6.76
+  },
+  {
+   "status": 200,
+   "routed": "fast",
+   "s": 1.54,
+   "error": null,
+   "t": 9.3
+  }
+ ],
+ "routed_to_q14_after_detect": 0,
+ "cluster_log": "[cluster] 09:47:41 profile=q14 nodes: xbox=1 pc=0\n[cluster] 09:50:54.388 worker lost or server exited -> relaunching\n[cluster] 09:50:57 profile=fast nodes: xbox=0 pc=0\n127.0.0.1 - - [10/Dec/2026 09:50:56] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [10/Dec/2026 09:50:57] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [10/Dec/2026 09:50:58] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [10/Dec/2026 09:50:59] \"POST /v1/chat/completions HTTP/1.1\" 503 -\n127.0.0.1 - - [10/Dec/2026 09:51:02] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n09:51:02 auto hard=False -> fast",
+ "relaunches": 1
+}

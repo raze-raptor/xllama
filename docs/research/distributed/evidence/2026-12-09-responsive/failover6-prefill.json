@@ -1,0 +1,25 @@
+{
+ "case": "prefill",
+ "q14_load_s": 181,
+ "warm": {
+  "status": 200,
+  "routed": "q14",
+  "text": "4",
+  "chars": 1,
+  "error": null,
+  "ttft": 1.54,
+  "s": 2.38
+ },
+ "prefill": {
+  "status": 200,
+  "routed": "q14",
+  "text": "There are **230 lines** in the log above.\n\n**Summary:** The log consists of repe",
+  "chars": 160,
+  "error": null,
+  "ttft": 203.45,
+  "s": 248.45
+ },
+ "prompt_tokens_est": 3422,
+ "cluster_log": "[cluster] 09:51:38 profile=q14 nodes: xbox=1 pc=0\n127.0.0.1 - - [10/Dec/2026 09:54:35] \"GET /health HTTP/1.1\" 503 -\n127.0.0.1 - - [10/Dec/2026 09:54:38] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:54:39] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n09:54:40 auto hard=False -> q14\n127.0.0.1 - - [10/Dec/2026 09:58:03] \"POST /v1/chat/completions HTTP/1.1\" 200 -\n09:58:48 q14 hard=True -> q14",
+ "relaunches": 0
+}

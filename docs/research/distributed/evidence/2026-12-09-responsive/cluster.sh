@@ -14,8 +14,9 @@ import socket,sys
 h,p=sys.argv[1].rsplit(':',1); s=socket.create_connection((h,int(p)),2); s.settimeout(1.5)
 try: sys.exit(1 if s.recv(1)==b'' else 0)
 except socket.timeout: sys.exit(0)" "$1" 2>/dev/null; }
+probe(){ X=0 P=0; up $XBOX && X=1; up $PC && P=1; }  # once per launch: a dead node costs one 2 s timeout, not one per profile
 args(){ # $1 profile -> fills A; returns 1 if its nodes are down
-  local X=0 P=0; up $XBOX && X=1; up $PC && P=1; N=()
+  [ -n "$X" ] || probe; N=()
   SPEC=(--spec-type draft-simple -md $M/qwen3-0.6b-q8.gguf --spec-draft-n-max 4 -ngld 0)
   case "$1" in
     fast) A=(-m $M/bonsai-8b-q1_0.gguf -c 4096) ;;
@@ -28,11 +29,15 @@ args(){ # $1 profile -> fills A; returns 1 if its nodes are down
 # worker with a second connection is not safe (it serves one client). Checked only after every link has been seen.
 conns_ok(){ for n in "${N[@]}"; do ss -Htn state established "( dst $n )" | grep -q . || return 1; done; }
 node_lost(){ if conns_ok; then SEEN=1; return 1; fi; [ "$SEEN" = 1 ]; }
-run(){ cd $BIN && GGML_RPC=1 exec ./llama-server "${A[@]}" -t 4 --host 127.0.0.1 --port $PORT --no-warmup; }
+# Silent drop (power/network loss) leaves the worker socket open and llama.cpp waits ~forever. The shim turns on TCP
+# keepalive + TCP_USER_TIMEOUT (3 s) on llama-server's own RPC sockets: the kernel then closes a dead link, which
+# node_lost sees and llama.cpp fails the request at once. Probes are answered by the worker's kernel, so a busy worker passes.
+KA=~/xboxai-rpc/rpc_keepalive.so
+run(){ cd $BIN && GGML_RPC=1 LD_PRELOAD=$KA exec ./llama-server "${A[@]}" -t 4 --host 127.0.0.1 --port $PORT --no-warmup; }
 if [ "$1" != auto ]; then args "$1" || { echo "[cluster] $1 unavailable (nodes down or bad profile)"; exit 2; }; run; fi
 while true; do
-  for p in big q14 fast; do args $p && break; done
+  probe; for p in big q14 fast; do args $p && break; done
   SEEN=0; echo "$p" > ~/cluster-state; ( run ) > $LOG 2>&1 & S=$!
   until node_lost || grep -qF -e "an RPC worker was lost" -e "decode() failed" $LOG 2>/dev/null || ! kill -0 $S 2>/dev/null; do sleep 1; done
-  echo down > ~/cluster-state; echo "[cluster] $(date +%T) worker lost or server exited -> relaunching"; kill -9 $S 2>/dev/null; wait $S 2>/dev/null; sleep 1
+  echo down > ~/cluster-state; echo "[cluster] $(date +%T.%3N) worker lost or server exited -> relaunching"; kill -9 $S 2>/dev/null; wait $S 2>/dev/null; sleep 1
 done

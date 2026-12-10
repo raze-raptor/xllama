@@ -1,0 +1,15 @@
+09:50:40 q14 up 181
+09:50:42 warm {'status': 200, 'routed': 'q14', 'text': '4', 'chars': 1, 'error': None, 'ttft': 1.52, 's': 2.35}
+09:50:53 stop fault injected
+09:50:53 router stops routing to q14 after 0.52
+09:50:53 in-flight {'status': 200, 'routed': 'q14', 'text': 'The lighthouse keeper, Elias, had spent thirty years tending the beacon that sto', 'chars': 128, 'error': {'code': 500, 'message': 'Compute error.', 'type': 'server_error'}, 'ttft': 1.7, 's': 10.49, 'fault_to_end_s': 0.49}
+09:51:02 first good fallback 9.3 {'routed': 'fast', 'text': '4', 's': 1.54, 'ttft': 1.46} attempts 8
+[cluster] 09:47:41 profile=q14 nodes: xbox=1 pc=0
+[cluster] 09:50:54.388 worker lost or server exited -> relaunching
+[cluster] 09:50:57 profile=fast nodes: xbox=0 pc=0
+127.0.0.1 - - [10/Dec/2026 09:50:56] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:50:57] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:50:58] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:50:59] "POST /v1/chat/completions HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:51:02] "POST /v1/chat/completions HTTP/1.1" 200 -
+09:51:02 auto hard=False -> fast

@@ -1,0 +1,7 @@
+09:29:44 q14 up 181
+09:29:47 warm {'status': 200, 'routed': 'q14', 'text': '4', 'chars': 1, 'error': None, 'ttft': 2.08, 's': 2.92}
+09:29:58 silent fault injected
+09:32:58 router stops routing to q14 after None
+09:37:58 in-flight {'fault_to_end_s': 480.27}
+09:37:58 first good fallback None None attempts 0
+[cluster] 09:26:47 profile=q14 nodes: xbox=1 pc=0

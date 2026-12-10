@@ -172,8 +172,48 @@ Branch `xboxai/rpc-worker` from ad0888a. Committed locally, not pushed. Evidence
 - Before these changes, the in-flight request stalled ~135 s, and the router kept routing to the dead server.
 
 **Limits:**
-- A worker that disappears without closing its socket (power or network loss) isn't caught this way. It still falls back to llama.cpp's ~135 s stall and the `decode() failed` trigger.
+- A worker that disappears without closing its socket (power or network loss) wasn't caught this way. It is fixed in "Silent drop" below.
 - The answer in flight is lost; the client must retry.
+
+## Silent drop (no FIN/RST) (2026-12-10, `failover6.py`, `rpc_keepalive.c`)
+**Fault:** with q14 streaming a 400-token answer, Bastion drops all packets on the Xbox RPC port only, in both directions (`iptables -I OUTPUT -d 192.168.0.141 -p tcp --dport 50052 -j DROP` and `-I INPUT -s 192.168.0.141 -p tcp --sport 50052 -j DROP`). The socket stays open, and SSH and other traffic are untouched. The rules remove themselves after 90 s, and the script deletes them again on exit.
+
+| From fault injection | Before (270a353) | After (keepalive shim + one probe) |
+|---|---|---|
+| Router stops routing to q14 | never (still listed at 180 s) | **4.27 s** |
+| Interrupted stream ends with an error | 480 s+ (test limit hit, still hanging) | **4.09 s** (`Compute error.` after 128 chars) |
+| First correct fallback answer (Bonsai `fast`, "4") | none within 300 s | **11.89 s** |
+| Relaunches per fault | 0 | 1 |
+
+Intermediate run (shim only, 16.21 s to fallback): after the loss, `args()` probed the blackholed Xbox once per profile (2 s connect timeout each), which put fallback over the 15 s target. Probing once per relaunch fixed it.
+
+**Control cases (same build):**
+| Case | Result |
+|---|---|
+| Normal worker stop mid-stream | detect 0.52 s, stream error 0.49 s, fallback 9.30 s, 1 relaunch |
+| Healthy long prefill (~2.8K-token prompt to q14, 203 s to first token) | answered correctly ("230 lines"), 0 relaunches, no false failover |
+
+During recovery, the router answered 503 and never routed to q14 (`routed_to_q14_after_detect: 0` in every run).
+
+**Why the first attempt failed:** I first watched `ss -i` for data that stayed unACKed. At the drop, though, llama-server had already sent its command and was waiting for a reply, so nothing was unACKed (`lastsnd` 392 s, `unacked` absent). Nothing on that link changes when the peer silently disappears, so a transport signal has to be generated.
+
+**Fix:**
+- `rpc_keepalive.so`, an `LD_PRELOAD` shim built on Bastion, wraps `connect()` and sets `SO_KEEPALIVE`, `TCP_KEEPIDLE`=1 s, `TCP_KEEPINTVL`=1 s and `TCP_USER_TIMEOUT`=3000 ms on llama-server's outgoing TCP sockets (the RPC links).
+- The Xbox kernel answers keepalive probes even while the worker is busy computing, so long prefill is never flagged.
+- A dead peer makes the kernel close the socket after ~3 s. llama.cpp then fails the request at once, and the existing `node_lost` check sees the link gone.
+- `cluster.sh` now probes nodes once per relaunch instead of once per profile tried.
+- To tune, set `RPC_KA_MS`.
+
+**What controls the remaining ~12 s:**
+- ~4 s to detect: 1 s keepalive idle plus the 3 s user timeout.
+- ~3 s to relaunch: kill, a 1 s sleep, and a 2 s connect timeout on the dead Xbox.
+- ~4 s for Bonsai to load, then a 1.5 s answer.
+
+**Reproduce:** `python failover6.py silent|stop|prefill` from the scratch tools directory (it needs `bench.py`). It restarts the worker, starts the router and `cluster.sh auto`, waits for q14, then injects the fault. Results are written to `failover6-<case>.json`/`.log` under `evidence/2026-12-09-responsive/`; `failover6-silent-before.*` is the pre-fix run.
+
+**Limits:**
+- The answer in flight is lost and is not replayed; the client must retry.
+- The PC node goes through an SSH tunnel on loopback, so keepalive can't see past the tunnel there. That case still depends on SSH's own `ServerAliveInterval`.
 
 ## Launch commands
 PC (optional node, from `Projects\tools\llama-vulkan-build\bin`):

@@ -1,0 +1,8 @@
+09:54:37 q14 up 181
+09:54:40 warm {'status': 200, 'routed': 'q14', 'text': '4', 'chars': 1, 'error': None, 'ttft': 1.54, 's': 2.38}
+09:58:48 prefill {'status': 200, 'routed': 'q14', 'text': 'There are **230 lines** in the log above.\n\n**Summary:** The log consists of repe', 'chars': 160, 'error': None, 'ttft': 203.45, 's': 248.45}
+[cluster] 09:51:38 profile=q14 nodes: xbox=1 pc=0
+127.0.0.1 - - [10/Dec/2026 09:54:39] "POST /v1/chat/completions HTTP/1.1" 200 -
+09:54:40 auto hard=False -> q14
+127.0.0.1 - - [10/Dec/2026 09:58:03] "POST /v1/chat/completions HTTP/1.1" 200 -
+09:58:48 q14 hard=True -> q14

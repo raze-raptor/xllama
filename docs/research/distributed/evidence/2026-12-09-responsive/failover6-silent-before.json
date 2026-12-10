@@ -1,0 +1,24 @@
+{
+ "case": "silent",
+ "q14_load_s": 181,
+ "warm": {
+  "status": 200,
+  "routed": "q14",
+  "text": "4",
+  "chars": 1,
+  "error": null,
+  "ttft": 2.08,
+  "s": 2.92
+ },
+ "inject_call_s": 0.35,
+ "fault_to_router_detect_s": null,
+ "inflight": {
+  "fault_to_end_s": 480.27
+ },
+ "fault_to_first_good_fallback_s": null,
+ "fallback_answer": null,
+ "attempts": [],
+ "routed_to_q14_after_detect": 0,
+ "cluster_log": "[cluster] 09:26:47 profile=q14 nodes: xbox=1 pc=0\n127.0.0.1 - - [10/Dec/2026 09:32:56] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:32:56] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:32:57] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:32:57] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:32:57] \"GET /health HTTP/1.1\" 200 -\n127.0.0.1 - - [10/Dec/2026 09:32:57] \"GET /health HTTP/1.1\" 200 -",
+ "relaunches": 0
+}
