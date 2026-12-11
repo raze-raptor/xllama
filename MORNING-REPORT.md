@@ -52,6 +52,10 @@ Prefix reuse still works without checkpoints (only the 15 new tokens are process
 
 `--api-key` through the worker: no key or wrong key 401, right key 200, `/health` stays open. `-np 2`, 4 concurrent requests: 2 decode together at ~12 tok/s each (~24 tok/s aggregate, +25% over one request), the other 2 queue (no rejection), worst latency 23.9 s vs 12.6 s. Script: `authcheck.py`.
 
+## Expert-major prefill (synthetic, P2)
+
+`expert_major.c`, 128 experts, top-8, skewed routing: grouping a 512-token batch by expert reads 768 MiB of expert weights instead of 24.6 GiB (32x less; 64 tokens: 4.2x less), same outputs. CPU timing ratios (up to 7x) are inflated (the 1-token case, identical work, shows 3.6x), so only the byte counts are claimed. This is the order an SSD-streamed 35B must use for prefill; not yet in the worker.
+
 ## Newer llama.cpp (reviewed, not rebuilt)
 
 130 commits ahead. The big one: upstream **moe-cache** (#33963 and follow-ups), an SSD-backed expert cache with direct I/O and a routing-replay tuner. That is the #481 design and the most credible path to a 35B MoE on the Xbox alone. Estimate (unmeasured): 10 tok/s needs a >= ~80% hit rate with ~3 GB of experts cached. Measuring the hit rate needs the 35B to run once on Citadel or Bastion (your approval). Details: `evidence/2026-12-11-campaign/llama-cpp-upstream-eval.md`.

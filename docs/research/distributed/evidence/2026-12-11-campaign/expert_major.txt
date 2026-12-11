@@ -1,0 +1,4 @@
+﻿T=   1 token-major     12.2 ms reads      48 MiB | expert-major      3.4 ms reads    48 MiB (  8 experts) |  3.56x | maxdiff 7.5e-07
+T=   8 token-major     94.0 ms reads     384 MiB | expert-major     21.7 ms reads   288 MiB ( 48 experts) |  4.34x | maxdiff 1.1e-06
+T=  64 token-major    662.9 ms reads    3072 MiB | expert-major    112.1 ms reads   732 MiB (122 experts) |  5.91x | maxdiff 1.3e-06
+T= 512 token-major   5227.5 ms reads   24576 MiB | expert-major    734.9 ms reads   768 MiB (128 experts) |  7.11x | maxdiff 1.6e-06
