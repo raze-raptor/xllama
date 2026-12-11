@@ -336,7 +336,8 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                     std::uint32_t c[8] = {op.n, op.b_rows,
                                           static_cast<std::uint32_t>(q->ne[2] / k->ne[2]),
                                           static_cast<std::uint32_t>(node->nb[1] / sizeof(float)),
-                                          0, op.sb.stride, 0, 0};
+                                          0, op.sb.stride, static_cast<std::uint32_t>(q->ne[2]),
+                                          static_cast<std::uint32_t>(node->nb[2] / sizeof(float))};
                     cl->SetPipelineState(g.pipelines.pso_flash_attn.Get());
                     // pass 0: chunk partials into xq
                     cl->SetComputeRootUnorderedAccessView(2, xq_va + op.sb.off);
@@ -769,12 +770,13 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             if ((done.needs_flush(q) || done.needs_flush(m)) && !flush(Flush::Input))
                 return GGML_STATUS_FAILED;
             const std::uint32_t D = static_cast<std::uint32_t>(q->ne[0]);
-            const std::uint32_t heads = static_cast<std::uint32_t>(q->ne[2]);
+            const std::uint32_t n_q = static_cast<std::uint32_t>(q->ne[1]);
+            const std::uint32_t heads = static_cast<std::uint32_t>(q->ne[2]) * n_q; // group rows
             const std::uint32_t n_kv = static_cast<std::uint32_t>(k->ne[1]);
             const std::size_t q_bytes = std::size_t(D) * heads * sizeof(float);
-            const std::size_t m_bytes = (std::size_t(n_kv) * 2 + 3) & ~std::size_t(3);
+            const std::size_t m_bytes = (std::size_t(n_kv) * 2 + 3) & ~std::size_t(3); // per token
             const std::uint32_t nchunk = (n_kv + 127) / 128; // cells per chunk in the kernel
-            const std::size_t blk_bytes = (64 + q_bytes + m_bytes + 255) & ~std::size_t(255);
+            const std::size_t blk_bytes = (64 + q_bytes + m_bytes * n_q + 255) & ~std::size_t(255);
             const std::size_t part_bytes =
                 (std::size_t(heads) * nchunk * (2 + D) * sizeof(float) + 255) & ~std::size_t(255);
             const std::size_t need = blk_bytes + part_bytes;
@@ -790,11 +792,16 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             prm[3] = static_cast<std::uint32_t>(v->nb[2]);
             std::memcpy(&prm[4], node->op_params, sizeof(float)); // scale
             prm[5] = static_cast<std::uint32_t>(64 + q_bytes);
+            prm[6] = static_cast<std::uint32_t>(m_bytes); // mask row stride (bytes)
             std::memcpy(blk, prm, sizeof(prm));
-            for (std::uint32_t h = 0; h < heads; ++h)
-                std::memcpy(blk + 64 + std::size_t(h) * D * sizeof(float),
-                            static_cast<const std::uint8_t*>(q->data) + h * q->nb[2], D * sizeof(float));
-            std::memcpy(blk + 64 + q_bytes, m->data, std::size_t(n_kv) * 2);
+            const std::uint32_t nh = heads / n_q;
+            for (std::uint32_t r = 0; r < heads; ++r) // row r = token r / nh, head r % nh
+                std::memcpy(blk + 64 + std::size_t(r) * D * sizeof(float),
+                            static_cast<const std::uint8_t*>(q->data) + (r % nh) * q->nb[2] + (r / nh) * q->nb[1],
+                            D * sizeof(float));
+            for (std::uint32_t t = 0; t < n_q; ++t)
+                std::memcpy(blk + 64 + q_bytes + t * m_bytes, static_cast<const std::uint8_t*>(m->data) + t * m->nb[1],
+                            std::size_t(n_kv) * 2);
             Op o{node, 0, 0, false};
             o.seg = 4;
             o.sa.kind = Op::SegSrc::Staged;
