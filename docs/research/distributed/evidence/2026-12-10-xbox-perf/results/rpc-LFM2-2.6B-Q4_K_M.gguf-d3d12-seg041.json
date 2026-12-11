@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=512",
+ "xgpu_mb": "3300",
+ "gguf": "LFM2-2.6B-Q4_K_M.gguf",
+ "mode": "d3d12",
+ "tag": "seg041",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 624,
+   "prefill_tps": 102.8,
+   "ttft_s": 6.069,
+   "predicted_n": 128,
+   "decode_tps": 34.37,
+   "text_head": "**Weather Report: Comprehensive Analysis of Stations 0 to 27**\n\nThis detailed weather report examine"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 103.4,
+   "ttft_s": 6.032,
+   "predicted_n": 128,
+   "decode_tps": 34.39,
+   "text_head": "**Weather Report: Comprehensive Analysis of Stations 0 to 27**\n\nThis is a detailed weather report co"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 103.8,
+   "ttft_s": 6.01,
+   "predicted_n": 128,
+   "decode_tps": 33.71,
+   "text_head": "**Weather Report: Regional Overview from Station 0 to Station 27**\n\nThis comprehensive weather repor"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 103.8,
+   "ttft_s": 6.012,
+   "predicted_n": 128,
+   "decode_tps": 33.85,
+   "text_head": "**Weather Report: Regional Overview from Station 0 to Station 27**\n\nThis comprehensive weather repor"
+  }
+ ],
+ "load_s": 64.6,
+ "peak_ws_mib": 1726.0390625,
+ "decode_median": 33.85,
+ "worker_log_tail": ""
+}

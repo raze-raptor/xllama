@@ -1,0 +1,6 @@
+LFM2-2.6B-Q4_K_M.gguf d3d12 load 64.6 True
+0 {'prefill_tps': 102.8, 'ttft_s': 6.069, 'decode_tps': 34.37, 'predicted_n': 128, 'prompt_n': 624}
+1 {'prefill_tps': 103.4, 'ttft_s': 6.032, 'decode_tps': 34.39, 'predicted_n': 128, 'prompt_n': 624}
+2 {'prefill_tps': 103.8, 'ttft_s': 6.01, 'decode_tps': 33.71, 'predicted_n': 128, 'prompt_n': 624}
+3 {'prefill_tps': 103.8, 'ttft_s': 6.012, 'decode_tps': 33.85, 'predicted_n': 128, 'prompt_n': 624}
+median decode 33.85 worker WS 1726.0390625

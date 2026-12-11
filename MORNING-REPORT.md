@@ -45,6 +45,17 @@ How: `MUL_MAT_ID` is expanded into one 2D matmul per (token, selected expert); e
 Correctness: first token divergence vs CPU at step 7 (log-prob error up to 0.3), the same order as this model's GPU drift before the change. The reasoning/coding/tool prompts run out of budget mid-reasoning on both CPU and GPU, so they do not settle it.
 Next: prefill groups tokens per expert (expert-major, see below) instead of one GEMV per token.
 
+## LFM2 2.6B and LFM3 1.7B (new models)
+
+Weights on Bastion, running on the Xbox GPU through the worker (3 runs x 128 tokens):
+
+| Model | Decode tok/s | Prefill tok/s | Worker memory | Parity vs CPU |
+|---|---|---|---|---|
+| LFM2-2.6B Q4_K_M | **33.85** | 104 | 1.7 GB | first difference at token 32, a near-tie |
+| LFM3-1.7B Q4_K_M | **31.04** | 151 | 1.3 GB | first difference at token 55 |
+
+Both clear 30 tok/s, but they are smaller than 4B; the 4B itself stays at 19.35.
+
 ## Prefix reuse and the checkpoint finding
 
 llama-server makes a context checkpoint per request (default `-ctxcp 32`). Over RPC that copies the slot state back across the network: Bastion received **127 MB per request**, even for a 15-token prompt. With `-ctxcp 0` (spark-4B, 3 reps):
