@@ -45,6 +45,11 @@ How: `MUL_MAT_ID` is expanded into one 2D matmul per (token, selected expert); e
 Correctness: first token divergence vs CPU at step 7 (log-prob error up to 0.3), the same order as this model's GPU drift before the change. The reasoning/coding/tool prompts run out of budget mid-reasoning on both CPU and GPU, so they do not settle it.
 Next: prefill groups tokens per expert (expert-major, see below) instead of one GEMV per token.
 
+## 35B runs without the PC: 4.09 tok/s
+
+Qwen3.6-35B-A3B (IQ3_XXS, 13.2 GB): 12 of 40 layers on the Xbox GPU (experts on GPU, `moe=1`), 28 on Bastion, which pages part of the model from its SSD because it has 7.7 GB of RAM.
+Decode 4.09 tok/s (runs 4.05 / 4.28 / 4.09), prefill about 30 tok/s, Xbox worker 4.4 GB (inside 4500 MiB). Answers are coherent on the reasoning, coding and tool prompts. Target is 10-15; the limit is Bastion's RAM. Next: a smaller quant (needs Bastion disk space) or an SSD-aware expert cache.
+
 ## LFM2 2.6B and LFM3 1.7B (new models)
 
 Weights on Bastion, running on the Xbox GPU through the worker (3 runs x 128 tokens):

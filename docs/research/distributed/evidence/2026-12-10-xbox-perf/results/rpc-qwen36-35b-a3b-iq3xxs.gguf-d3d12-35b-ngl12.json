@@ -1,0 +1,51 @@
+{
+ "ngl": "12",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=256;moe=1",
+ "xgpu_mb": "3300",
+ "gguf": "qwen36-35b-a3b-iq3xxs.gguf",
+ "mode": "d3d12",
+ "tag": "35b-ngl12",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 703,
+   "prefill_tps": 16.9,
+   "ttft_s": 41.609,
+   "predicted_n": 64,
+   "decode_tps": 2.88,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 702,
+   "prefill_tps": 23.4,
+   "ttft_s": 29.974,
+   "predicted_n": 64,
+   "decode_tps": 4.05,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 703,
+   "prefill_tps": 30.4,
+   "ttft_s": 23.126,
+   "predicted_n": 64,
+   "decode_tps": 4.28,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 703,
+   "prefill_tps": 29.6,
+   "ttft_s": 23.758,
+   "predicted_n": 64,
+   "decode_tps": 4.09,
+   "text_head": ""
+  }
+ ],
+ "load_s": 170.8,
+ "peak_ws_mib": 4400.3671875,
+ "decode_median": 4.09,
+ "worker_log_tail": ""
+}

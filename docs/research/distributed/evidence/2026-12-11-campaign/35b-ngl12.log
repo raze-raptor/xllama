@@ -1,0 +1,6 @@
+qwen36-35b-a3b-iq3xxs.gguf d3d12 load 170.8 True
+0 {'prefill_tps': 16.9, 'ttft_s': 41.609, 'decode_tps': 2.88, 'predicted_n': 64, 'prompt_n': 703}
+1 {'prefill_tps': 23.4, 'ttft_s': 29.974, 'decode_tps': 4.05, 'predicted_n': 64, 'prompt_n': 702}
+2 {'prefill_tps': 30.4, 'ttft_s': 23.126, 'decode_tps': 4.28, 'predicted_n': 64, 'prompt_n': 703}
+3 {'prefill_tps': 29.6, 'ttft_s': 23.758, 'decode_tps': 4.09, 'predicted_n': 64, 'prompt_n': 703}
+median decode 4.09 worker WS 4400.3671875
