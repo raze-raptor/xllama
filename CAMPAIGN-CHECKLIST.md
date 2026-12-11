@@ -30,9 +30,12 @@ push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock mode
 
 - q8_0 KV cache (`-fa on -ctk q8_0 -ctv q8_0`, spark-4B RPC, segment on): ~10.8 tok/s decode, 31.5 prefill vs 15.48/43.1. CPU dequant cost exceeds bandwidth saved. evidence/2026-12-11-campaign/seg-kvq8.log
 
+- GQA-grouped flash attention (one group per KV head x 128 cells, K/V read once): 0.343 ms/call vs 0.305 for the split-KV kernel, 16.77 tok/s (1 rep, timed). Parity fine. Attention is latency-bound (serial softmax, dependent V loads, 64 groups), not bandwidth-bound. Reverted.
+
 ## Progress log
 - 2026-12-11: upstream merge clean, rpcworker builds.
 - 2026-12-11: LM-head-on-Bastion rejected (2.88 tok/s). Segment kernels written + worker 0.1.0.16 deployed.
 - 2026-12-11: segment ops measured. Runs/token 145 -> 74 alone gave ~0 (14.19): submit overhead was not the bottleneck. CPU opprof (0.1.0.17): FLASH_ATTN_EXT 17.8 ms, GEGLU 3.45 ms of 22 ms. GEGLU on GPU (0.1.0.19, after fixing a prefill staging-size overflow crash in 0.1.0.18): 15.48 tok/s median (3 reps). Next: attention (17.8 ms CPU).
 - 2026-12-11: GPU flash attention (0.1.0.21): 17.26 tok/s. Per token now worker 41.7 ms (GPU 40.3, CPU 0.9) + idle 15.7 ms between graphs. Next: RPC idle, ROPE/SET_ROWS on GPU (one run per layer), matmul kernel efficiency.
 - 2026-12-11: GPU RoPE knob alone 17.31 (noise). SET_ROWS F16 kernel + in-place GPU outputs in GPU-visible buffers (0.1.0.22): 17.75 tok/s median (17.59-17.82), prefill 45, runs/token 74 -> 38, WS 3.35 GB, parity 54/64 unchanged. Per token: worker 40.4 ms (GPU 39.5) + RPC idle 15.7 ms.
+- 2026-12-11: per-dispatch GPU profile (0.1.0.23, d3d12-dispatch-timing): per token flash_attn 11.0 ms, Q4_K 9.5 (149 GB/s), Q6_K 5.1 (115 GB/s), Q8_0 attn_output 3.9 (99 GB/s), LM head 2.8 (120 GB/s), quantize+small ~2.2. RPC trace: GET_TENSOR wait 48.9 ms = worker ~40 + ~8.5 network/logits; Bastion gap ~2.5 ms. Backend sampling (-bs) rejected again: 12.04 tok/s (full-vocab ARGSORT 15 ms + LOG 8 ms on CPU).

@@ -385,6 +385,14 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         fprintf(stderr, "[xbox0] prof graphs=%lld ms/graph: total=%.1f gpu=%.1f cpu=%.1f setup=%.1f other=%.1f idle_between=%.1f gpu_runs=%.1f cpu_runs=%.1f\n",
                 p_n, p_total / p_n, p_gpu / p_n, p_cpu / p_n, p_setup / p_n, (p_total - p_gpu - p_cpu - p_setup) / p_n,
                 p_idle / p_n, (double) p_gpu_runs / p_n, (double) p_cpu_runs / p_n);
+        {   // backend phase counters (and per-dispatch GPU times with d3d12-dispatch-timing.txt)
+            xllama::D3d12PhaseStats ps;
+            if (xllama::ggml_d3d12_take_stats(&ps)) {
+                fprintf(stderr, "%s\n", xllama::format_d3d12_phase("w64", ps).c_str());
+                if (!ps.dispatch.sorted().empty())
+                    fprintf(stderr, "%s\n", xllama::format_d3d12_dispatch_profile("w64", ps.dispatch).c_str());
+            }
+        }
         if (g_opprof) {
             std::string line = "[xbox0] cpu ms/graph by op:";
             for (auto & kv : g_opms) { char b[64]; snprintf(b, sizeof b, " %s=%.2f", kv.first.c_str(), kv.second / p_n); line += b; }
