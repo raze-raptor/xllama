@@ -33,7 +33,7 @@ For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 
 
 ## 8B MoE baseline
 
-LFM2.5-8B-A1B (UD-IQ3_S, already on the Xbox) on stock xllama: **14.42 tok/s** decode, ~62 tok/s prefill, 3.7 GB peak (3 reps). Stock runs every tensor on the CPU. Its experts are IQ2_S/IQ4_XS and its projections IQ3_S (read from the GGUF header). The 20 tok/s path needs D3D12 IQ2_S and IQ3_S kernels plus a GPU-side MUL_MAT_ID; active expert bytes are only ~0.3 GB/token (*estimate*), so it is bandwidth-plausible. Estimated 1-2 days of kernel work; not started.
+LFM2.5-8B-A1B (UD-IQ3_S, already on the Xbox) on stock xllama: **14.42 tok/s** decode, ~62 tok/s prefill, 3.7 GB peak (3 reps). Stock runs every tensor on the CPU. Its experts are IQ2_S/IQ4_XS and its projections IQ3_S (read from the GGUF header). The 20 tok/s path needs D3D12 IQ2_S and IQ3_S kernels plus a GPU-side MUL_MAT_ID; active expert bytes are only ~0.3 GB/token (*estimate*), so it is bandwidth-plausible. **Started:** D3D12 IQ3_S kernel done (worker 0.1.0.35): through the worker the 8B runs at **14.75 tok/s**, prefill **72** (stock 14.42 / 62). The expert matmuls still take 33.9 ms/token on the Xbox CPU; GPU MUL_MAT_ID (IQ2_S + IQ4_XS) is next, est. ~25 tok/s. Caveat: on this IQ2 MoE the GPU path drifts from CPU tokens by step 5 even without the new kernel (log-prob error up to 0.4); cause not proven (router flips suspected).
 
 ## Prefix reuse and the checkpoint finding
 
