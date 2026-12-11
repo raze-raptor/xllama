@@ -1,0 +1,35 @@
+{
+ "reason": {
+  "same_twice": true,
+  "out": {
+   "c": "155",
+   "r": "We need answer just number. Need compute duration from 14:35 to 17:10. 14:35 to 17:35 is 3 hours =180 min, minus 25 min =155 min. Or 17:10 -14:35 = 2h35 =155. Need answer just number.",
+   "t": null
+  }
+ },
+ "code": {
+  "same_twice": true,
+  "out": {
+   "c": "",
+   "r": "We need answer only code. Need write Python function is_prime(n). Need decide constraints? \"Only code.\" likely provide function. Need maybe handle n? Prime definition: positive integer >1 with exactly two divisors. Need code. Could include type hints? Only code. Need maybe no explanation. We can provide concise implementation. Need think about efficiency. Function is_prime(n). Could handle n < 2 return False. Check divisibility up to sqrt(n).",
+   "t": null
+  }
+ },
+ "tool": {
+  "same_twice": false,
+  "out": {
+   "c": "",
+   "r": "The user is asking about the weather in Leeds. I have a get_weather tool that takes a city parameter. Let me call it with \"Leeds\".",
+   "t": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"Leeds\"}",
+      "name": "get_weather"
+     },
+     "id": "lWczZOmitY7GtxNr52XrZPhWDyyecJQw",
+     "type": "function"
+    }
+   ]
+  }
+ }
+}

@@ -11,7 +11,7 @@ cbuffer Params : register(b0) {
     uint a_stride;
     uint b_stride;
     uint y_stride;
-    uint pad0;
+    uint geglu; // 1: GEGLU, gelu(a) * b (tanh form, as ggml_gelu_f32)
     uint pad1;
     uint pad2;
     uint pad3;
@@ -28,5 +28,12 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
         return;
     const float a = A[gid.y * a_stride + i];
     const float b = B[gid.y * b_stride + i];
-    Y[gid.y * y_stride + i] = (a / (1.0f + exp(-a))) * b;
+    float act;
+    if (geglu != 0) {
+        const float t = 0.79788456080286535587989211986876f * a * (1.0f + 0.044715f * a * a);
+        act = 0.5f * a * (1.0f + tanh(t));
+    } else {
+        act = a / (1.0f + exp(-a));
+    }
+    Y[gid.y * y_stride + i] = act * b;
 }

@@ -112,7 +112,7 @@ bool segment_supported(const ggml_tensor* op) {
                uniform_rows(b) && host_or_none(b, true) && b->ne[0] == a->ne[0] &&
                (ggml_nrows(b) == 1 || ggml_are_same_shape(a, b));
     case GGML_OP_GLU:
-        if (ggml_get_glu_op(op) != GGML_GLU_OP_SWIGLU || !uniform_rows(a) || !host_or_none(a, false))
+        if ((ggml_get_glu_op(op) != GGML_GLU_OP_SWIGLU && ggml_get_glu_op(op) != GGML_GLU_OP_GEGLU) || !uniform_rows(a) || !host_or_none(a, false))
             return false;
         if (b)
             return ggml_are_same_shape(a, op) && ggml_are_same_shape(b, op) && uniform_rows(b) &&

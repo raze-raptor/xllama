@@ -12,7 +12,7 @@ Log: append dated lines under "Progress log". [x] done, [~] in progress, [!] blo
 ## P1 Xbox speed
 - [!] LFM2 2.6B / LFM3 1.7B benchmark: not on console; stock 1.12 lacks catalogue entry and Xbox storage full (30.5 GB of models in stock LocalState, incl. two 3.8 GB 9B IQ3 variants). Native-bench mode in worker also blocked on storage. Needs approval to delete a model.
 - [ ] GPU-resident layers (needs host-visible RPC buffers)
-- [~] RMSNorm/ADD/MUL/SwiGLU GPU kernels (#753 segment, d3d12-segment.txt; worker cfg segment=1), range-tracked UAV barriers, in-batch GPU quantize; worker 0.1.0.16 deployed, measuring
+- [x] (spark-4B RPC 14.05 -> 15.48 tok/s, prefill 40.8 -> 43.1; parity: first greedy divergence step 54 vs 50 before; reasoning/tool identical to CPU) RMSNorm/ADD/MUL/SwiGLU/GEGLU GPU kernels (#753 segment, d3d12-segment.txt; worker cfg segment=1), range-tracked UAV barriers, in-batch GPU quantize; worker 0.1.0.16 deployed, measuring
 - [ ] Q3_K/Q4_K, MoE expert kernels; prefill/microbatch
 - [ ] DeltaNet / short-conv HLSL; newer llama.cpp
 
@@ -31,3 +31,4 @@ push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock mode
 ## Progress log
 - 2026-12-11: upstream merge clean, rpcworker builds.
 - 2026-12-11: LM-head-on-Bastion rejected (2.88 tok/s). Segment kernels written + worker 0.1.0.16 deployed.
+- 2026-12-11: segment ops measured. Runs/token 145 -> 74 alone gave ~0 (14.19): submit overhead was not the bottleneck. CPU opprof (0.1.0.17): FLASH_ATTN_EXT 17.8 ms, GEGLU 3.45 ms of 22 ms. GEGLU on GPU (0.1.0.19, after fixing a prefill staging-size overflow crash in 0.1.0.18): 15.48 tok/s median (3 reps). Next: attention (17.8 ms CPU).

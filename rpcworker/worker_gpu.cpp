@@ -73,6 +73,8 @@ std::recursive_mutex g_mu;
 std::map<char *, Placed> g_placed;
 std::set<char *> g_refused;                   // D3D12 can't run it: never retry
 
+bool g_opprof = false;    // cfg opprof=1: time CPU nodes one by one (profiling, slower)
+std::map<std::string, double> g_opms;
 bool g_segment = false;   // cfg segment=1: elementwise ops join the GPU runs (#753)
 long long g_seg_nodes = 0;
 long long g_tok = 0, g_gpu_matmuls = 0, g_cpu_nodes = 0, g_repacks = 0, g_restores = 0;
@@ -304,7 +306,14 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     auto flush = [&]() -> enum ggml_status {
         enum ggml_status st = GGML_STATUS_SUCCESS;
         const double tf = prof_now();
-        if (run->n_nodes) st = ggml_backend_graph_compute(cur == 1 ? g_gpu : g_cpu, run);
+        if (run->n_nodes && cur == 0 && g_opprof) {   // profiling only: one CPU node at a time, timed by op
+            for (int k = 0; k < run->n_nodes && st == GGML_STATUS_SUCCESS; k++) {
+                ggml_cgraph v = ggml_graph_view(run, k, k + 1);
+                const double tk = prof_now();
+                st = ggml_backend_graph_compute(g_cpu, &v);
+                g_opms[ggml_op_desc(run->nodes[k])] += prof_now() - tk;
+            }
+        } else if (run->n_nodes) st = ggml_backend_graph_compute(cur == 1 ? g_gpu : g_cpu, run);
         restore_outs(st == GGML_STATUS_SUCCESS);
         if (run->n_nodes) { if (cur == 1) { p_gpu += prof_now() - tf; p_gpu_runs++; } else { p_cpu += prof_now() - tf; p_cpu_runs++; } }
         run->n_nodes = 0; run->n_leafs = 0;
@@ -362,6 +371,12 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         fprintf(stderr, "[xbox0] prof graphs=%lld ms/graph: total=%.1f gpu=%.1f cpu=%.1f setup=%.1f other=%.1f idle_between=%.1f gpu_runs=%.1f cpu_runs=%.1f\n",
                 p_n, p_total / p_n, p_gpu / p_n, p_cpu / p_n, p_setup / p_n, (p_total - p_gpu - p_cpu - p_setup) / p_n,
                 p_idle / p_n, (double) p_gpu_runs / p_n, (double) p_cpu_runs / p_n);
+        if (g_opprof) {
+            std::string line = "[xbox0] cpu ms/graph by op:";
+            for (auto & kv : g_opms) { char b[64]; snprintf(b, sizeof b, " %s=%.2f", kv.first.c_str(), kv.second / p_n); line += b; }
+            fprintf(stderr, "%s\n", line.c_str());
+            g_opms.clear();
+        }
         p_gpu = p_cpu = p_setup = p_total = p_idle = 0; p_n = p_gpu_runs = p_cpu_runs = 0;
     }
     if (g_tok == 1 || g_tok % 64 == 0)
@@ -418,6 +433,7 @@ ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, size_t gpu_weights_mb
     if (!g_host_buft || !g_wbuft) { err = "d3d12 buffer types unavailable"; return nullptr; }
     g_gpu_cap = gpu_weights_mb << 20;
     { const char * e = getenv("XBOX0_SEGMENT"); g_segment = e && strcmp(e, "1") == 0; }
+    { const char * e = getenv("XBOX0_OPPROF"); g_opprof = e && strcmp(e, "1") == 0; }
     fprintf(stderr, "[xbox0] segment routing: %s\n", g_segment ? "on (needs d3d12-segment.txt=1)" : "off");
 
     g_dev = {};

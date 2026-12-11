@@ -328,7 +328,8 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                         cl->SetComputeRoot32BitConstants(0, 8, c, 0);
                         cl->Dispatch(gx, op.rows, 1);
                     } else {
-                        const std::uint32_t c[8] = {op.n, op.sa.stride, op.sb.stride, y_stride, 0, 0, 0, 0};
+                        const std::uint32_t c[8] = {op.n, op.sa.stride, op.sb.stride, y_stride,
+                                                    ggml_get_glu_op(node) == GGML_GLU_OP_GEGLU ? 1u : 0u, 0, 0, 0};
                         cl->SetPipelineState(g.pipelines.pso_swiglu.Get());
                         cl->SetComputeRoot32BitConstants(0, 8, c, 0);
                         cl->Dispatch(gx, op.rows, 1);
@@ -696,7 +697,8 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             const auto staged_bytes = [&](const ggml_tensor* t, std::uint32_t rows) {
                 return foreign(t) ? ((row_bytes * rows + 255) & ~std::size_t(255)) : 0;
             };
-            const std::size_t need = staged_bytes(a, o.rows) + staged_bytes(b, o.b_rows);
+            const std::uint32_t brows = o.seg == 2 ? o.b_rows : o.rows;
+            const std::size_t need = staged_bytes(a, o.rows) + staged_bytes(b, brows);
             if (need && used + need > g.scratch.xq_bytes && !flush(Flush::Scratch))
                 return GGML_STATUS_FAILED;
             if (need && !ensure_xq(g, used + need))
@@ -723,7 +725,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             };
             take(a, a_off, o.rows, o.sa);
             if (b)
-                take(b, b_off, o.seg == 2 ? o.b_rows : o.rows, o.sb);
+                take(b, b_off, brows, o.sb);
             ops.push_back(o);
             done.note_write(node);
             continue;
