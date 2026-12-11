@@ -48,6 +48,10 @@ Prefix reuse still works without checkpoints (only the 15 new tokens are process
 
 `response_format` json_schema through the worker (spark-4B, 4 requests): with thinking on, the model spent all 256 tokens reasoning and returned empty content. With `chat_template_kwargs.enable_thinking=false`: 4/4 schema-valid, TTFT 0.70 s, ~20 tok/s, ~4.7 s per complete report. Script: `jsoncheck.py`. Auth/admission control not evaluated.
 
+## Newer llama.cpp (reviewed, not rebuilt)
+
+130 commits ahead. The big one: upstream **moe-cache** (#33963 and follow-ups), an SSD-backed expert cache with direct I/O and a routing-replay tuner. That is the #481 design and the most credible path to a 35B MoE on the Xbox alone. Estimate (unmeasured): 10 tok/s needs a >= ~80% hit rate with ~3 GB of experts cached. Measuring the hit rate needs the 35B to run once on Citadel or Bastion (your approval). Details: `evidence/2026-12-11-campaign/llama-cpp-upstream-eval.md`.
+
 ## What was built (all opt-in, defaults unchanged)
 
 - d3d12 backend "segment" ops (#753 knob `d3d12-segment.txt`): HLSL kernels for RMS_NORM, ADD/MUL with broadcast, SWIGLU/GEGLU, split-KV FLASH_ATTN_EXT decode (F16 K/V read in place), SET_ROWS F32->F16. Range-tracked UAV barriers. Matmul inputs written earlier in the same batch are quantized on the GPU instead of forcing a CPU flush.
