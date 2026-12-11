@@ -17,7 +17,8 @@ cbuffer Params : register(b0) {
     uint y_stride; // floats between output heads
     uint pass;     // 0 chunks, 1 merge
     uint nchunk;
-    uint pad0, pad1;
+    uint heads;    // query heads; group row = token * heads + head
+    uint y_tok;    // floats between output tokens
 };
 
 ByteAddressBuffer K : register(t0);
@@ -46,14 +47,14 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
             L += asfloat(S.Load(b + 4)) * f;
             acc += asfloat(S.Load(b + 8 + tid * 4)) * f;
         }
-        O.Store((head * y_stride + tid) * 4, asuint(L > 0.0f ? acc / L : 0.0f));
+        O.Store(((head % heads) * y_stride + (head / heads) * y_tok + tid) * 4, asuint(L > 0.0f ? acc / L : 0.0f));
         return;
     }
     const uint chunk = gid.y;
     const uint k_nb1 = S.Load(0), k_nb2 = S.Load(4), v_nb1 = S.Load(8), v_nb2 = S.Load(12);
     const float scale = asfloat(S.Load(16));
-    const uint m_off = S.Load(20);
-    const uint kvh = head / gqa;
+    const uint m_off = S.Load(20) + (head / heads) * S.Load(24); // this token's mask row
+    const uint kvh = (head % heads) / gqa;
     if (tid < D) qs[tid] = asfloat(S.Load(64 + (head * D + tid) * 4));
     GroupMemoryBarrierWithGroupSync();
     // C = NUM_THREADS / 2 cells per chunk; two threads (halves of D) score each cell.

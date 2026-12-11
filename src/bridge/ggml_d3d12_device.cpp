@@ -143,14 +143,14 @@ bool flash_attn_supported(const ggml_tensor* op) {
     };
     const auto al4 = [](std::size_t x) { return x % 4 == 0; };
     return max_bias == 0.0f && softcap == 0.0f && pow2 && k->ne[0] == D && v->ne[0] == D &&
-           q->ne[1] == 1 && q->ne[3] == 1 && k->ne[3] == 1 && v->ne[3] == 1 && k->ne[1] == v->ne[1] &&
+           q->ne[1] >= 1 && q->ne[1] <= 32 && m->ne[1] >= q->ne[1] && m->nb[1] % 2 == 0 && q->nb[1] % 4 == 0 && q->ne[3] == 1 && k->ne[3] == 1 && v->ne[3] == 1 && k->ne[1] == v->ne[1] &&
            k->ne[1] > 0 && k->ne[1] <= 32768 && k->ne[2] == v->ne[2] && k->ne[2] > 0 &&
-           q->ne[2] % k->ne[2] == 0 && q->ne[2] <= kD3d12MaxGroups && q->nb[0] == sizeof(float) &&
+           q->ne[2] % k->ne[2] == 0 && q->ne[2] * q->ne[1] <= kD3d12MaxGroups && q->nb[0] == sizeof(float) &&
            k->nb[0] == 2 && v->nb[0] == 2 && al4(k->nb[1]) && al4(k->nb[2]) && al4(v->nb[1]) &&
            al4(v->nb[2]) && m->ne[0] >= k->ne[1] && m->nb[0] == 2 && ours(k) && ours(v) &&
            al4(static_cast<std::size_t>(static_cast<const char*>(k->data) - static_cast<const char*>(d3d12_tensor_owner(k)->data))) &&
            al4(static_cast<std::size_t>(static_cast<const char*>(v->data) - static_cast<const char*>(d3d12_tensor_owner(v)->data))) &&
-           op->ne[0] == D && op->ne[1] == q->ne[2] && op->ne[2] == 1 && op->nb[0] == sizeof(float) &&
+           op->ne[0] == D && op->ne[1] == q->ne[2] && op->ne[2] == q->ne[1] && op->ne[3] == 1 && op->nb[0] == sizeof(float) && op->nb[1] % 4 == 0 && op->nb[2] % 4 == 0 &&
            host_or_none(op, false) && host_or_none(q, false) && host_or_none(m, false);
 }
 

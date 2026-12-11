@@ -16,7 +16,7 @@ All numbers are measured (3 reps after a warmup, median, temp 0, ~760-token prom
 | Stable build 0.1.0.25 | 17.70 | 45.0 |
 | **+ 128-cell attention chunks (0.1.0.26, final)** | **18.83** | **45.0** |
 
-+34% decode, +10% prefill. Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 38% faster than stock for this model.
++34% decode; prefill +29% with `-ctxcp 0` (40.8 -> 52.7). Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 38% faster than stock for this model.
 Correctness: greedy tokens match the CPU-only worker until step 54 through 0.1.0.25 and step 50 with the final attention kernel (yesterday's accepted build: 50); divergence is accumulation order. Reasoning (155), coding (valid is_prime) and the tool call match the CPU on the final build.
 
 Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 before). It is limited by Bastion: measured read bandwidth 21.5 GB/s, and Bastion's ~4.6 GB share of weights (*estimate*) caps it at ~4.6 tok/s whatever the Xbox does.
@@ -29,9 +29,18 @@ Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 befor
 
 For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 ms), so native execution is the next big win, not more kernels.
 
-## Prefix reuse (agent-style requests)
+## Prefix reuse and the checkpoint finding
 
-Same 750-token system prompt, a new 15-token question each time, `cache_prompt: true`: time to first token 17.9 s -> **2.9 s**, decode unchanged (18.6). The 15-token tail still costs 2.9 s because multi-token batches skip the GPU attention kernel; GPU attention for batches is the next kernel to write. Script: `2026-12-10-xbox-perf/prefixperf.py`.
+llama-server makes a context checkpoint per request (default `-ctxcp 32`). Over RPC that copies the slot state back across the network: Bastion received **127 MB per request**, even for a 15-token prompt. With `-ctxcp 0` (spark-4B, 3 reps):
+
+| | checkpoints on (default) | `-ctxcp 0` |
+|---|---|---|
+| New 760-token prompt: prefill tok/s | 45.0 | **52.7** |
+| New 760-token prompt: TTFT | 16.9 s | **14.4 s** |
+| Same 750-token prefix, new 15-token question: TTFT | 2.78 s | **0.37 s** |
+| Decode tok/s | 18.83 | 18.67 (noise) |
+
+Prefix reuse still works without checkpoints (only the 15 new tokens are processed). **Recommendation: add `-ctxcp 0` to every RPC cluster llama-server launch.** Scripts: `prefixperf.py`, `prefixnet.py` (byte counts).
 
 ## What was built (all opt-in, defaults unchanged)
 
@@ -81,5 +90,5 @@ Attention after the 128-cell change was not re-profiled per dispatch. Next lever
 
 ## State left behind
 
-- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.26 installed with the fast config above, stopped so stock has the console.
+- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.29 installed with the fast config above, stopped so stock has the console.
 - No 32K tests, no Citadel access, no purchases, no credentials written anywhere.

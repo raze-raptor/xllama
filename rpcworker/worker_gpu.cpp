@@ -245,8 +245,10 @@ static double p_gpu = 0, p_cpu = 0, p_setup = 0, p_total = 0, p_idle = 0, p_last
 enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     std::lock_guard<std::recursive_mutex> l(g_mu);
     const double t0 = prof_now();
+    const double idle0 = p_last_end > 0 ? t0 - p_last_end : 0;
     if (p_last_end > 0) p_idle += t0 - p_last_end;
     g_tok++;
+    const double g0 = p_gpu, c0 = p_cpu; const long long r0 = p_gpu_runs + p_cpu_runs;
     const int N = ggml_graph_n_nodes(g);
     // 1) swap placed weights in (cached across tokens); remember the RPC-side source
     // A tensor any CPU op reads (anything but MUL_MAT src0) must keep its source pages.
@@ -381,6 +383,9 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     for (auto & kv : orig) kv.first->src[0] = kv.second;
     ggml_free(gc);
     p_last_end = prof_now(); p_total += p_last_end - t0; p_n++;
+    if (p_last_end - t0 > 100.0 || idle0 > 300.0)   // slow graph (prefill, batch): where did it go?
+        fprintf(stderr, "[xbox0] slow graph at=%.0f idle_before=%.1f nodes=%d ms=%.1f gpu=%.1f cpu=%.1f runs=%lld\n", t0, idle0, N, p_last_end - t0,
+                p_gpu - g0, p_cpu - c0, p_gpu_runs + p_cpu_runs - r0);
     if (g_tok % 64 == 0) {
         fprintf(stderr, "[xbox0] prof graphs=%lld ms/graph: total=%.1f gpu=%.1f cpu=%.1f setup=%.1f other=%.1f idle_between=%.1f gpu_runs=%.1f cpu_runs=%.1f\n",
                 p_n, p_total / p_n, p_gpu / p_n, p_cpu / p_n, p_setup / p_n, (p_total - p_gpu - p_cpu - p_setup) / p_n,

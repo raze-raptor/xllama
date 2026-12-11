@@ -3,7 +3,7 @@
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
          IgnorableNamespaces="uap mp">
-  <Identity Name="XboxAI.RpcWorker" Publisher="CN=xboxai-rpc-test" Version="0.1.0.26" ProcessorArchitecture="x64" />
+  <Identity Name="XboxAI.RpcWorker" Publisher="CN=xboxai-rpc-test" Version="0.1.0.29" ProcessorArchitecture="x64" />
   <mp:PhoneIdentity PhoneProductId="9b7e1c4a-2f3d-4e8a-a1b6-7c0d5e2f9a13" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>XboxAI RPC Worker (experimental)</DisplayName>
