@@ -44,6 +44,10 @@ llama-server makes a context checkpoint per request (default `-ctxcp 32`). Over 
 
 Prefix reuse still works without checkpoints (only the 15 new tokens are processed). **Recommendation: add `-ctxcp 0` to every RPC cluster llama-server launch.** Scripts: `prefixperf.py`, `prefixnet.py` (byte counts).
 
+## Structured JSON (P3)
+
+`response_format` json_schema through the worker (spark-4B, 4 requests): with thinking on, the model spent all 256 tokens reasoning and returned empty content. With `chat_template_kwargs.enable_thinking=false`: 4/4 schema-valid, TTFT 0.70 s, ~20 tok/s, ~4.7 s per complete report. Script: `jsoncheck.py`. Auth/admission control not evaluated.
+
 ## What was built (all opt-in, defaults unchanged)
 
 - d3d12 backend "segment" ops (#753 knob `d3d12-segment.txt`): HLSL kernels for RMS_NORM, ADD/MUL with broadcast, SWIGLU/GEGLU, split-KV FLASH_ATTN_EXT decode (F16 K/V read in place), SET_ROWS F32->F16. Range-tracked UAV barriers. Matmul inputs written earlier in the same batch are quantized on the GPU instead of forcing a CPU flush.

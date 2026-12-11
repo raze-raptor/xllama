@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=512",
+ "xgpu_mb": "3300",
+ "gguf": "spark-x26-4b-q4km.gguf",
+ "mode": "d3d12",
+ "tag": "json",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 39,
+   "prefill_tps": 51.0,
+   "ttft_s": 0.765,
+   "predicted_n": 61,
+   "decode_tps": 20.03,
+   "text_head": "{\"file\": \"app.py\", \"line\": 10, \"severity\": \"high\", \"fix\": \"Use a context manager (e.g., `with open(...) as f:`) or explicitly call `f.close()` to ensure the file is closed after reading.\"}"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 39,
+   "prefill_tps": 55.4,
+   "ttft_s": 0.704,
+   "predicted_n": 80,
+   "decode_tps": 20.28,
+   "text_head": "{\n  \"file\": \"app.py\",\n  \"line\": 11,\n  \"severity\": \"high\",\n  \"fix\": \"Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly closed, or explicitly call `file_obj.close()` after reading.\"\n}"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 39,
+   "prefill_tps": 55.9,
+   "ttft_s": 0.698,
+   "predicted_n": 80,
+   "decode_tps": 20.59,
+   "text_head": "{\n  \"file\": \"app.py\",\n  \"line\": 12,\n  \"severity\": \"high\",\n  \"fix\": \"Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly closed, or explicitly call `file_obj.close()` after reading.\"\n}"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 39,
+   "prefill_tps": 55.8,
+   "ttft_s": 0.699,
+   "predicted_n": 80,
+   "decode_tps": 20.11,
+   "text_head": "{\n  \"file\": \"app.py\",\n  \"line\": 13,\n  \"severity\": \"high\",\n  \"fix\": \"Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly closed, or explicitly call `file_obj.close()` after reading.\"\n}"
+  }
+ ],
+ "load_s": 111.6,
+ "peak_ws_mib": 3330.7109375,
+ "decode_median": 20.28,
+ "worker_log_tail": ""
+}

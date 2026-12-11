@@ -1,0 +1,22 @@
+spark-x26-4b-q4km.gguf d3d12 load 111.6 True
+json_valid True {"file": "app.py", "line": 10, "severity": "high", "fix": "Use a context manager (e.g., `with open(...) as f:`) or explicitly call `f.close()` to ensure the fil
+0 {'prefill_tps': 51.0, 'ttft_s': 0.765, 'decode_tps': 20.03, 'predicted_n': 61, 'prompt_n': 39}
+json_valid True {
+  "file": "app.py",
+  "line": 11,
+  "severity": "high",
+  "fix": "Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly c
+1 {'prefill_tps': 55.4, 'ttft_s': 0.704, 'decode_tps': 20.28, 'predicted_n': 80, 'prompt_n': 39}
+json_valid True {
+  "file": "app.py",
+  "line": 12,
+  "severity": "high",
+  "fix": "Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly c
+2 {'prefill_tps': 55.9, 'ttft_s': 0.698, 'decode_tps': 20.59, 'predicted_n': 80, 'prompt_n': 39}
+json_valid True {
+  "file": "app.py",
+  "line": 13,
+  "severity": "high",
+  "fix": "Use a context manager (e.g., `with open(...) as file_obj:`) to ensure the file is properly c
+3 {'prefill_tps': 55.8, 'ttft_s': 0.699, 'decode_tps': 20.11, 'predicted_n': 80, 'prompt_n': 39}
+median decode 20.28 worker WS 3330.7109375
