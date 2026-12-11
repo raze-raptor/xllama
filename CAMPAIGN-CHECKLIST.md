@@ -17,7 +17,8 @@ Log: append dated lines under "Progress log". [x] done, [~] in progress, [!] blo
 - [ ] DeltaNet / short-conv HLSL; newer llama.cpp
 
 ## P2 larger models / P3 responsiveness / P4 open source
-- [ ] Bastion bandwidth check; Citadel read-only inspection (no benchmark without approval)
+- [x] Bastion bandwidth: i7-1165G7, 7.7 GB RAM, read 8.8 GB/s (1 thread), 21.5 (4), 20.0 (8) (evidence/2026-12-11-campaign/bw.c). Distributed 14B at 18 Xbox layers: Bastion reads ~4.6 GB/token (estimate from layer split) -> >= 215 ms/token -> ceiling ~4.6 tok/s regardless of Xbox speed. Measured 3.23 tok/s with segment worker (3.21 before): Bastion-bound. 8 tok/s needs a different split (Xbox D3D12 pool caps ~3.3 GB of weights).
+- [ ] Citadel read-only inspection (no benchmark without approval)
 - [ ] SSD MoE (#481), expert routing/cache stats, speculation
 - [ ] prefix/checkpoint reuse, end-to-end task timing
 - [ ] fork push (needs approval), clean upstream branches, PR drafts
@@ -39,3 +40,4 @@ push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock mode
 - 2026-12-11: GPU flash attention (0.1.0.21): 17.26 tok/s. Per token now worker 41.7 ms (GPU 40.3, CPU 0.9) + idle 15.7 ms between graphs. Next: RPC idle, ROPE/SET_ROWS on GPU (one run per layer), matmul kernel efficiency.
 - 2026-12-11: GPU RoPE knob alone 17.31 (noise). SET_ROWS F16 kernel + in-place GPU outputs in GPU-visible buffers (0.1.0.22): 17.75 tok/s median (17.59-17.82), prefill 45, runs/token 74 -> 38, WS 3.35 GB, parity 54/64 unchanged. Per token: worker 40.4 ms (GPU 39.5) + RPC idle 15.7 ms.
 - 2026-12-11: per-dispatch GPU profile (0.1.0.23, d3d12-dispatch-timing): per token flash_attn 11.0 ms, Q4_K 9.5 (149 GB/s), Q6_K 5.1 (115 GB/s), Q8_0 attn_output 3.9 (99 GB/s), LM head 2.8 (120 GB/s), quantize+small ~2.2. RPC trace: GET_TENSOR wait 48.9 ms = worker ~40 + ~8.5 network/logits; Bastion gap ~2.5 ms. Backend sampling (-bs) rejected again: 12.04 tok/s (full-vocab ARGSORT 15 ms + LOG 8 ms on CPU).
+- 2026-12-11: stable worker 0.1.0.25 = 17.70 tok/s spark-4B RPC. 14B distributed 3.23 (unchanged, Bastion bandwidth-bound, 21.5 GB/s measured).
