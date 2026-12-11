@@ -31,9 +31,19 @@ Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 befor
 
 For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 ms), so native execution is the next big win, not more kernels.
 
-## 8B MoE baseline
+## 8B MoE: target met
 
-LFM2.5-8B-A1B (UD-IQ3_S, already on the Xbox) on stock xllama: **14.42 tok/s** decode, ~62 tok/s prefill, 3.7 GB peak (3 reps). Stock runs every tensor on the CPU. Its experts are IQ2_S/IQ4_XS and its projections IQ3_S (read from the GGUF header). The 20 tok/s path needs D3D12 IQ2_S and IQ3_S kernels plus a GPU-side MUL_MAT_ID; active expert bytes are only ~0.3 GB/token (*estimate*), so it is bandwidth-plausible. **Started:** D3D12 IQ3_S kernel done (worker 0.1.0.35): through the worker the 8B runs at **14.75 tok/s**, prefill **72** (stock 14.42 / 62). The expert matmuls still take 33.9 ms/token on the Xbox CPU; GPU MUL_MAT_ID (IQ2_S + IQ4_XS) is next, est. ~25 tok/s. Caveat: on this IQ2 MoE the GPU path drifts from CPU tokens by step 5 even without the new kernel (log-prob error up to 0.4); cause not proven (router flips suspected).
+LFM2.5-8B-A1B (UD-IQ3_S, 32 experts, top-4), 3 reps, 128 tokens:
+
+| | Decode tok/s | Prefill tok/s |
+|---|---|---|
+| Stock xllama native | 14.42 | 62 |
+| Worker, experts on Xbox CPU (+ new IQ3_S kernel) | 14.75 | 72 |
+| **Worker, experts on GPU (`moe=1`, + new IQ2_S kernel)** | **20.73** | 62 |
+
+How: `MUL_MAT_ID` is expanded into one 2D matmul per (token, selected expert); each expert slice moves to GPU memory on first use and its RAM pages are released (worker 3.6 GB, inside 4500 MiB). Per token now: GPU 28 ms, CPU 1.7 ms, network/idle 18 ms.
+Correctness: first token divergence vs CPU at step 7 (log-prob error up to 0.3), the same order as this model's GPU drift before the change. The reasoning/coding/tool prompts run out of budget mid-reasoning on both CPU and GPU, so they do not settle it.
+Next: prefill groups tokens per expert (expert-major, see below) instead of one GEMV per token.
 
 ## Prefix reuse and the checkpoint finding
 

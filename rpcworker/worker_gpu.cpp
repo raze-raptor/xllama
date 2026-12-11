@@ -75,6 +75,7 @@ std::set<char *> g_refused;                   // D3D12 can't run it: never retry
 
 bool g_opprof = false;    // cfg opprof=1: time CPU nodes one by one (profiling, slower)
 std::map<std::string, double> g_opms;
+bool g_moe = false;       // cfg moe=1: MUL_MAT_ID becomes per-expert matmuls; expert slices cached on the GPU
 bool g_segment = false;   // cfg segment=1: elementwise ops join the GPU runs (#753)
 long long g_seg_nodes = 0;
 long long g_tok = 0, g_gpu_matmuls = 0, g_cpu_nodes = 0, g_repacks = 0, g_restores = 0;
@@ -225,6 +226,41 @@ ggml_tensor * place_weight(ggml_tensor * node) {
     return gw;
 }
 
+// ---- expert slices (cfg moe=1) ----
+// One expert of a MUL_MAT_ID weight is a contiguous 2D slice. A slice moves to
+// D3D12_Weights on first use while the weight cap allows, then its source pages
+// are decommitted; every later use of that expert runs on the GPU. Others stay
+// on the CPU. ponytail: first-come placement, no eviction; LRU if hit rate matters.
+struct XSlice { ggml_tensor * gw; ggml_backend_buffer_t buf; ggml_context * ctx; };
+std::map<char *, XSlice> g_xplaced;
+std::set<char *> g_xrefused;
+long long g_xhits = 0, g_xmiss = 0;
+ggml_tensor * place_slice(ggml_tensor * w3, int64_t e, ggml_tensor * b2) {
+    char * key = (char *) w3->data + e * w3->nb[2];
+    auto it = g_xplaced.find(key);
+    if (it != g_xplaced.end()) return it->second.gw;
+    if (g_gpu_full || g_xrefused.count(key)) return nullptr;
+    const size_t n = w3->nb[2];
+    if (g_gpu_bytes + n > g_gpu_cap) { g_gpu_full = true; return nullptr; }
+    struct ggml_init_params ip = { 3 * ggml_tensor_overhead() + 64, nullptr, true };
+    ggml_context * c = ggml_init(ip);
+    ggml_tensor * gw = ggml_new_tensor_2d(c, w3->type, w3->ne[0], w3->ne[1]);
+    ggml_backend_buffer_t b = ggml_backend_alloc_ctx_tensors_from_buft(c, g_wbuft);
+    if (!b) { ggml_free(c); g_gpu_full = true; return nullptr; }
+    ggml_tensor * probe = ggml_mul_mat(c, gw, b2);   // shape check only (no data)
+    if (!ggml_backend_dev_supports_op(g_gpu_dev, probe)) { ggml_backend_buffer_free(b); ggml_free(c); g_xrefused.insert(key); return nullptr; }
+    ggml_backend_tensor_set(gw, key, 0, n);
+    char * lo = (char *) (((uintptr_t) key + PAGE - 1) & ~(uintptr_t)(PAGE - 1));
+    char * hi = (char *) (((uintptr_t) key + n) & ~(uintptr_t)(PAGE - 1));
+    if (hi > lo && VirtualFree(lo, hi - lo, MEM_DECOMMIT)) g_decommitted += hi - lo;
+    g_xplaced.emplace(key, XSlice{ gw, b, c });
+    g_gpu_bytes += n;
+    if (g_xplaced.size() <= 2 || g_xplaced.size() % 64 == 0)
+        fprintf(stderr, "[xbox0] expert slice #%zu '%s'[%lld] -> D3D12_Weights (gpu %zu MiB)\n",
+                g_xplaced.size(), w3->name, (long long) e, g_gpu_bytes >> 20);
+    return gw;
+}
+
 // ---- output staging: one bounded, reused D3D12_Host buffer for GPU matmul outputs ----
 ggml_backend_buffer_t g_stage = nullptr;
 size_t g_stage_cap = 0;
@@ -256,7 +292,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     for (int i = 0; i < N; i++) {
         ggml_tensor * n = ggml_graph_node(g, i);
         for (int j = 0; j < GGML_MAX_SRC && n->src[j]; j++)
-            if (n->op != GGML_OP_MUL_MAT || j != 0) {
+            if ((n->op != GGML_OP_MUL_MAT && !(g_moe && n->op == GGML_OP_MUL_MAT_ID)) || j != 0) {
                 ggml_tensor * s = n->src[j]->view_src ? n->src[j]->view_src : n->src[j];
                 cpu_read.insert((char *) s->data);
             }
@@ -270,9 +306,10 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     }
     // 2) run consecutive same-backend nodes as one graph_compute. GPU nodes write
     //    into the staging buffer; results are copied home after their run.
-    struct ggml_init_params ip = { ggml_graph_overhead_custom(N, false) + ggml_tensor_overhead(), nullptr, true };
+    const size_t RUN_CAP = (size_t) N + (g_moe ? 8192 : 0);   // moe: one node per (token, expert) of a ubatch
+    struct ggml_init_params ip = { ggml_graph_overhead_custom(RUN_CAP, false) + ggml_tensor_overhead(), nullptr, true };
     ggml_context * gc = ggml_init(ip);
-    ggml_cgraph * run = ggml_new_graph_custom(gc, N, false);
+    ggml_cgraph * run = ggml_new_graph_custom(gc, RUN_CAP, false);
     struct Out { ggml_tensor * t; void * data; ggml_backend_buffer_t buf; size_t off, n; };
     std::vector<Out> outs;
     // #753 segment: a GPU node can read another GPU node of the same run through a
@@ -332,10 +369,101 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     };
     enum ggml_status st = GGML_STATUS_SUCCESS;
     p_setup += prof_now() - t0;
+    auto emit = [&](ggml_tensor * n, int b) -> bool {
+            // An output already in GPU-visible memory (kv_gpu_max_mb) is written in place: no staging, no copy back.
+            const bool inplace = b == 1 && n->buffer && ggml_backend_buffer_get_type(n->buffer) == g_host_buft;
+            const size_t nb = inplace ? 0 : (ggml_nbytes(n) + 255) & ~size_t(255);
+            if (cur != -1 && (b != cur || (b == 1 && nb > 0 && used > 0 && used + nb > g_stage_cap))) st = flush();
+            if (st != GGML_STATUS_SUCCESS) return false;
+            cur = b;
+            if (b == 1 && inplace) {
+                redirect_srcs(n);
+                g_gpu_matmuls++;
+            } else if (b == 1) {
+                if (!stage_reserve(used + nb)) { st = GGML_STATUS_ALLOC_FAILED; return false; }
+                redirect_srcs(n);
+                outs.push_back({ n, n->data, n->buffer, used, ggml_nbytes(n) });
+                n->data = (char *) ggml_backend_buffer_get_base(g_stage) + used;
+                n->buffer = g_stage;
+                used += nb;
+                g_gpu_matmuls++;
+            } else {
+                g_cpu_nodes++;
+            }
+            run->nodes[run->n_nodes++] = n;
+            return true;
+    };
+    // cfg moe=1: MUL_MAT_ID -> one 2D MUL_MAT per (token, selected expert), writing
+    // straight into the right slice of the output. The expert ids are read on the
+    // CPU, so whatever produced them is flushed first.
+    std::vector<ggml_context *> xctx;
+    auto moe_expand = [&](ggml_tensor * n) -> bool {
+        if (cur != -1) { st = flush(); cur = -1; if (st != GGML_STATUS_SUCCESS) return false; }
+        ggml_tensor * w3 = n->src[0], * bt = n->src[1], * ids = n->src[2];
+        const int64_t K = ids->ne[0], T = ids->ne[1];
+        struct ggml_init_params ip = { (size_t) (3 * K * T + 8) * ggml_tensor_overhead(), nullptr, true };
+        ggml_context * c = ggml_init(ip); xctx.push_back(c);
+        std::vector<std::pair<ggml_tensor *, int>> nodes;
+        for (int64_t t = 0; t < T; t++) for (int64_t k = 0; k < K; k++) {
+            const int32_t e = *(const int32_t *) ((const char *) ids->data + k * ids->nb[0] + t * ids->nb[1]);
+            ggml_tensor * bv = ggml_view_2d(c, bt, bt->ne[0], 1, bt->nb[1], (k % bt->ne[1]) * bt->nb[1] + t * bt->nb[2]);
+            {   // views made here skip ggml_backend_view_init; RPC-side views may carry no buffer either
+                ggml_tensor * own = bt; while (!own->buffer && own->view_src) own = own->view_src;
+                bv->buffer = own->buffer;
+                static bool said = false;
+                if (!said) { said = true; fprintf(stderr, "[xbox0] moe b '%s' buffer=%p host=%d view_src=%p\n", bt->name,
+                    (void *) bv->buffer, bv->buffer ? (int) ggml_backend_buffer_is_host(bv->buffer) : -1, (void *) bt->view_src); }
+            }
+            ggml_tensor * gw = place_slice(w3, e, bv);
+            ggml_tensor * wv = gw ? gw : ggml_view_2d(c, w3, w3->ne[0], w3->ne[1], w3->nb[1], e * w3->nb[2]);
+            if (!gw) wv->buffer = w3->buffer;
+            ggml_tensor * o = ggml_mul_mat(c, wv, bv);
+            o->data = (char *) n->data + k * n->nb[1] + t * n->nb[2];
+            o->buffer = n->buffer;
+            o->flags |= GGML_TENSOR_FLAG_COMPUTE;   // hand-built node: backends skip nodes without it
+            nodes.push_back({ o, gw ? 1 : 0 });
+            if (gw) g_xhits++; else g_xmiss++;
+        }
+        // debug (cfg moe_check=1): first single-token op, compare with the CPU MUL_MAT_ID.
+        // Only with gpu_weights_mb low enough that no slice is placed: the CPU reference
+        // reads every expert, and placed slices have their source pages decommitted.
+        static int checked = 0;
+        std::vector<float> ref;
+        const bool chk = !checked && T == 1 && getenv("XBOX0_MOE_CHECK") && n->type == GGML_TYPE_F32;
+        if (chk) {
+            ggml_cgraph one = ggml_graph_view(g, 0, 0); (void) one;
+            struct ggml_init_params ip2 = { ggml_graph_overhead_custom(1, false), nullptr, true };
+            ggml_context * c2 = ggml_init(ip2); ggml_cgraph * g1 = ggml_new_graph_custom(c2, 1, false);
+            g1->nodes[g1->n_nodes++] = n;
+            ggml_backend_graph_compute(g_cpu, g1); ggml_free(c2);
+            ref.assign((float *) n->data, (float *) n->data + ggml_nelements(n));
+            memset(n->data, 0, ggml_nbytes(n));
+        }
+        std::stable_sort(nodes.begin(), nodes.end(), [](auto & x, auto & y) { return x.second > y.second; });
+        for (auto & p : nodes) {
+            if ((size_t) run->n_nodes >= RUN_CAP) { st = flush(); cur = -1; if (st != GGML_STATUS_SUCCESS) return false; }
+            if (!emit(p.first, p.second)) return false;
+        }
+        if (chk) fprintf(stderr, "[xbox0] moe_check pre-flush cur=%d run_nodes=%d node0 op=%s data=%p n.data=%p src0.data=%p w3.data=%p\n",
+                         cur, run->n_nodes, run->n_nodes ? ggml_op_name(run->nodes[0]->op) : "-", run->n_nodes ? run->nodes[0]->data : nullptr,
+                         n->data, run->n_nodes ? run->nodes[0]->src[0]->data : nullptr, w3->data);
+        if (cur != -1) { st = flush(); cur = -1; }   // land every slice before anything reads n
+        if (chk) fprintf(stderr, "[xbox0] moe_check post-flush st=%d y0=%g\n", (int) st, ((float *) n->data)[0]);
+        if (chk) {
+            checked = 1; double md = 0; const float * y = (const float *) n->data;
+            for (size_t i = 0; i < ref.size(); i++) md = std::max(md, (double) fabsf(y[i] - ref[i]));
+            fprintf(stderr, "[xbox0] moe_check '%s' K=%lld ne=%lld,%lld,%lld b=%lld,%lld,%lld ids0=%d maxdiff=%g ref0=%g got0=%g\n",
+                    n->name, (long long) K, (long long) n->ne[0], (long long) n->ne[1], (long long) n->ne[2],
+                    (long long) bt->ne[0], (long long) bt->ne[1], (long long) bt->ne[2],
+                    *(const int32_t *) ids->data, md, ref[0], y[0]);
+        }
+        return st == GGML_STATUS_SUCCESS;
+    };
     for (int i = 0; i < N && st == GGML_STATUS_SUCCESS; i++) {
         ggml_tensor * n = ggml_graph_node(g, i);
         if (ggml_is_empty(n) || n->op == GGML_OP_NONE || n->op == GGML_OP_RESHAPE || n->op == GGML_OP_VIEW ||
             n->op == GGML_OP_PERMUTE || n->op == GGML_OP_TRANSPOSE) continue;   // no compute: never split a run
+        if (g_moe && n->op == GGML_OP_MUL_MAT_ID && n->src[2] && n->src[2]->type == GGML_TYPE_I32) { if (!moe_expand(n)) break; continue; }
         int b = 0;
         auto o = orig.find(n);
         if (o != orig.end()) {
@@ -354,27 +482,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
             b = 1;
             g_seg_nodes++;
         }
-        // An output already in GPU-visible memory (kv_gpu_max_mb) is written in place: no staging, no copy back.
-        const bool inplace = b == 1 && n->buffer && ggml_backend_buffer_get_type(n->buffer) == g_host_buft;
-        const size_t nb = inplace ? 0 : (ggml_nbytes(n) + 255) & ~size_t(255);
-        if (cur != -1 && (b != cur || (b == 1 && nb > 0 && used > 0 && used + nb > g_stage_cap))) st = flush();
-        if (st != GGML_STATUS_SUCCESS) break;
-        cur = b;
-        if (b == 1 && inplace) {
-            redirect_srcs(n);
-            g_gpu_matmuls++;
-        } else if (b == 1) {
-            if (!stage_reserve(used + nb)) { st = GGML_STATUS_ALLOC_FAILED; break; }
-            redirect_srcs(n);
-            outs.push_back({ n, n->data, n->buffer, used, ggml_nbytes(n) });
-            n->data = (char *) ggml_backend_buffer_get_base(g_stage) + used;
-            n->buffer = g_stage;
-            used += nb;
-            g_gpu_matmuls++;
-        } else {
-            g_cpu_nodes++;
-        }
-        run->nodes[run->n_nodes++] = n;
+        if (!emit(n, b)) break;
     }
     if (st == GGML_STATUS_SUCCESS && cur != -1) st = flush();
     restore_outs(false);   // error path: never leave a tensor pointing at staging
@@ -382,6 +490,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     // put every swapped weight back so the next run starts from the RPC-side source.
     for (auto & kv : orig) kv.first->src[0] = kv.second;
     ggml_free(gc);
+    for (auto * c : xctx) ggml_free(c);
     p_last_end = prof_now(); p_total += p_last_end - t0; p_n++;
     if (p_last_end - t0 > 100.0 || idle0 > 300.0)   // slow graph (prefill, batch): where did it go?
         fprintf(stderr, "[xbox0] slow graph at=%.0f idle_before=%.1f nodes=%d ms=%.1f gpu=%.1f cpu=%.1f runs=%lld\n", t0, idle0, N, p_last_end - t0,
@@ -407,6 +516,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         p_gpu = p_cpu = p_setup = p_total = p_idle = 0; p_n = p_gpu_runs = p_cpu_runs = 0;
     }
     if (g_tok == 1 || g_tok % 64 == 0)
+        fprintf(stderr, "[xbox0] moe slices=%zu hits=%lld miss=%lld\n", g_xplaced.size(), g_xhits, g_xmiss);
         fprintf(stderr, "[xbox0] seg_nodes=%lld token=%lld gpu_matmuls=%lld cpu_nodes=%lld weights_on_gpu=%zu gpu_mib=%zu decommitted_mib=%zu restores=%lld\n",
                 g_seg_nodes, g_tok, g_gpu_matmuls, g_cpu_nodes, g_placed.size(), g_gpu_bytes >> 20, g_decommitted >> 20, g_restores);
     return st;
@@ -460,6 +570,8 @@ ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, size_t gpu_weights_mb
     if (!g_host_buft || !g_wbuft) { err = "d3d12 buffer types unavailable"; return nullptr; }
     g_gpu_cap = gpu_weights_mb << 20;
     { const char * e = getenv("XBOX0_SEGMENT"); g_segment = e && strcmp(e, "1") == 0; }
+    { const char * e = getenv("XBOX0_MOE"); g_moe = e && strcmp(e, "1") == 0; }
+    fprintf(stderr, "[xbox0] moe expert cache: %s\n", g_moe ? "on" : "off");
     { const char * e = getenv("XBOX0_OPPROF"); g_opprof = e && strcmp(e, "1") == 0; }
     { const char * e = getenv("XBOX0_KV_GPU_MAX_MB"); g_kv_gpu_max = e && *e ? (size_t) strtoull(e, nullptr, 10) << 20 : 0; }
     fprintf(stderr, "[xbox0] kv_gpu_max_mb=%zu\n", g_kv_gpu_max >> 20);

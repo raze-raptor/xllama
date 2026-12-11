@@ -1,0 +1,6 @@
+LFM2.5-8B-A1B-UD-IQ3_S.gguf d3d12 load 148.0 True
+0 {'prefill_tps': 49.9, 'ttft_s': 12.5, 'decode_tps': 19.23, 'predicted_n': 128, 'prompt_n': 624}
+1 {'prefill_tps': 60.9, 'ttft_s': 10.246, 'decode_tps': 20.65, 'predicted_n': 128, 'prompt_n': 624}
+2 {'prefill_tps': 62.1, 'ttft_s': 10.05, 'decode_tps': 20.76, 'predicted_n': 128, 'prompt_n': 624}
+3 {'prefill_tps': 61.9, 'ttft_s': 10.074, 'decode_tps': 20.73, 'predicted_n': 128, 'prompt_n': 624}
+median decode 20.73 worker WS 3627.03125

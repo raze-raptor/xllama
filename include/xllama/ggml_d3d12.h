@@ -60,8 +60,9 @@ inline constexpr unsigned kD3d12OptionalMmvIq4Xs = 1u << 1;
 inline constexpr unsigned kD3d12OptionalMmvIq3Xxs = 1u << 2;
 inline constexpr unsigned kD3d12OptionalMmvQ80 = 1u << 3;
 inline constexpr unsigned kD3d12OptionalMmvIq3S = 1u << 4;
+inline constexpr unsigned kD3d12OptionalMmvIq2S = 1u << 5;
 inline constexpr unsigned kD3d12OptionalMmvAll =
-    kD3d12OptionalMmvQ5K | kD3d12OptionalMmvIq4Xs | kD3d12OptionalMmvIq3Xxs | kD3d12OptionalMmvQ80 | kD3d12OptionalMmvIq3S;
+    kD3d12OptionalMmvQ5K | kD3d12OptionalMmvIq4Xs | kD3d12OptionalMmvIq3Xxs | kD3d12OptionalMmvQ80 | kD3d12OptionalMmvIq3S | kD3d12OptionalMmvIq2S;
 
 inline unsigned d3d12_optional_mmv_bit(ggml_type t) {
     switch (t) {
@@ -75,6 +76,8 @@ inline unsigned d3d12_optional_mmv_bit(ggml_type t) {
         return kD3d12OptionalMmvQ80;
     case GGML_TYPE_IQ3_S:
         return kD3d12OptionalMmvIq3S;
+    case GGML_TYPE_IQ2_S:
+        return kD3d12OptionalMmvIq2S;
     default:
         return 0;
     }

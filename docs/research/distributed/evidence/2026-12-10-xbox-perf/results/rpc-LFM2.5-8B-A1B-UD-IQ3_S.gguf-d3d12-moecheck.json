@@ -1,0 +1,11 @@
+{
+ "ngl": "99",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=512;moe=1;moe_check=1",
+ "xgpu_mb": "3300",
+ "gguf": "LFM2.5-8B-A1B-UD-IQ3_S.gguf",
+ "mode": "d3d12",
+ "tag": "moecheck",
+ "extra": "-ctxcp 0",
+ "runs": [],
+ "load_s": 154.2
+}
