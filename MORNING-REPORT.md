@@ -48,7 +48,7 @@ Next: prefill groups tokens per expert (expert-major, see below) instead of one 
 ## Why the 4B is stuck near 19 tok/s (measured)
 
 Per token (52 ms): GPU kernels 29 ms, submit/fence overhead about 4 ms, network wait between Bastion and Xbox about 17 ms.
-Even perfect GPU batching only reaches about 21 tok/s; 30+ needs the server running on the Xbox itself so the 17 ms of network disappears (estimated ceiling ~34 tok/s with today's kernels).
+Moving the per-layer attention gate to the GPU (worker 0.1.0.48) cut GPU/CPU switches from 38 to 2 per token but did not change speed (19.29 tok/s), so switching was not a real cost; 30+ needs the server running on the Xbox itself so the 17 ms of network disappears (estimated ceiling ~34 tok/s with today's kernels).
 
 ## 35B runs without the PC: 4.09 tok/s
 

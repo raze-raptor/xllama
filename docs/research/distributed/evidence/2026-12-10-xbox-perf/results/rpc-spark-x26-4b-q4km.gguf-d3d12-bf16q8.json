@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=512",
+ "xgpu_mb": "3300",
+ "gguf": "spark-x26-4b-q4km.gguf",
+ "mode": "d3d12",
+ "tag": "bf16q8",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 760,
+   "prefill_tps": 53.4,
+   "ttft_s": 14.233,
+   "predicted_n": 128,
+   "decode_tps": 18.38,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 53.6,
+   "ttft_s": 14.166,
+   "predicted_n": 128,
+   "decode_tps": 18.92,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 54.0,
+   "ttft_s": 14.084,
+   "predicted_n": 128,
+   "decode_tps": 19.12,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 760,
+   "prefill_tps": 54.1,
+   "ttft_s": 14.054,
+   "predicted_n": 128,
+   "decode_tps": 18.91,
+   "text_head": ""
+  }
+ ],
+ "load_s": 111.7,
+ "peak_ws_mib": 3343.015625,
+ "decode_median": 18.92,
+ "worker_log_tail": ""
+}

@@ -115,6 +115,8 @@ const char* dispatch_op_name(const ggml_tensor* node) {
         return "mul";
     case GGML_OP_GLU:
         return "swiglu";
+    case GGML_OP_UNARY:
+        return "sigmoid";
     case GGML_OP_FLASH_ATTN_EXT:
         return "flash_attn";
     case GGML_OP_SET_ROWS:
@@ -136,7 +138,7 @@ D3d12DispatchKind dispatch_kind(const ggml_tensor* node) {
     D3d12DispatchKind k;
     k.type = ggml_type_name(w->type);
     k.cols = d3d12_cols_class(dispatch_columns(node));
-    if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU ||
+    if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU || node->op == GGML_OP_UNARY ||
         node->op == GGML_OP_FLASH_ATTN_EXT || node->op == GGML_OP_SET_ROWS) {
         k.op = dispatch_op_name(node);
         k.threads = kD3d12AddThreads;
@@ -378,8 +380,10 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                         cl->SetComputeRoot32BitConstants(0, 8, c, 0);
                         cl->Dispatch(op.rows, 1, 1);
                     } else if (op.seg == 2) {
+                        const std::uint32_t mode = node->op == GGML_OP_UNARY ? 2u : node->op == GGML_OP_MUL ? 1u : 0u;
+                        const std::uint32_t b_col = node->src[1] && node->src[1]->ne[0] == 1 && op.n > 1 ? 1u : 0u;
                         const std::uint32_t c[8] = {op.n, op.sa.stride, op.sb.stride, y_stride, op.b_rows,
-                                                    node->op == GGML_OP_MUL ? 1u : 0u, b_srv ? 1u : 0u, 0};
+                                                    mode, b_srv ? 1u : 0u, b_col};
                         cl->SetPipelineState(g.pipelines.pso_binary.Get());
                         cl->SetComputeRoot32BitConstants(0, 8, c, 0);
                         cl->Dispatch(gx, op.rows, 1);
@@ -597,6 +601,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
         case GGML_OP_RMS_NORM:
         case GGML_OP_MUL:
         case GGML_OP_GLU:
+        case GGML_OP_UNARY:
         case GGML_OP_FLASH_ATTN_EXT:
         case GGML_OP_SET_ROWS:
             mm.push_back(node);
@@ -821,7 +826,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
                               node->src[1]->buffer->buft == &kWeightsBuft &&
                               g.options.bias_add &&
                               d3d12_add_supported(node, &kWeightsBuft, &kHostBuft);
-        if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU ||
+        if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU || node->op == GGML_OP_UNARY ||
             (node->op == GGML_OP_ADD && !bias_add)) {
             GGML_ASSERT(g.options.segment && node->buffer && node->buffer->buft == &kHostBuft);
             if (ggml_nelements(node) == 0)
@@ -842,6 +847,10 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
                     b = a;
                     (swapped ? a_off : b_off) = static_cast<std::size_t>(node->ne[0]) * sizeof(float);
                 }
+            } else if (node->op == GGML_OP_UNARY) {   // sigmoid: binary kernel mode 2, no B
+                o.seg = 2;
+                b = nullptr;
+                o.b_rows = 1;
             } else {
                 o.seg = 2;
                 o.b_rows = static_cast<std::uint32_t>(ggml_nrows(b));
@@ -853,7 +862,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             };
             const std::size_t row_bytes = static_cast<std::size_t>(o.n) * sizeof(float);
             const auto staged_bytes = [&](const ggml_tensor* t, std::uint32_t rows) {
-                return foreign(t) ? ((row_bytes * rows + 255) & ~std::size_t(255)) : 0;
+                return foreign(t) ? (((t->ne[0] == 1 ? sizeof(float) : row_bytes) * rows + 255) & ~std::size_t(255)) : 0;
             };
             const std::uint32_t brows = o.seg == 2 ? o.b_rows : o.rows;
             const std::size_t need = staged_bytes(a, o.rows) + staged_bytes(b, brows);
@@ -874,12 +883,13 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
                 GGML_ASSERT(ggml_backend_buffer_is_host(t->buffer));
                 src.kind = Op::SegSrc::Staged;
                 src.off = used;
-                src.stride = o.n;
+                const std::size_t trb = t->ne[0] == 1 ? sizeof(float) : row_bytes;   // column B: one value a row
+                src.stride = static_cast<std::uint32_t>(trb / sizeof(float));
                 // Rows are uniformly strided (supports_op), so row r is at r * nb[1].
                 for (std::uint32_t r = 0; r < rows; ++r)
-                    std::memcpy(g.scratch.xq_ptr + used + r * row_bytes,
-                                static_cast<const std::uint8_t*>(t->data) + off + r * t->nb[1], row_bytes);
-                used += (row_bytes * rows + 255) & ~std::size_t(255);
+                    std::memcpy(g.scratch.xq_ptr + used + r * trb,
+                                static_cast<const std::uint8_t*>(t->data) + off + r * t->nb[1], trb);
+                used += (trb * rows + 255) & ~std::size_t(255);
             };
             take(a, a_off, o.rows, o.sa);
             if (b)

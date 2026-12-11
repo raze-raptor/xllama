@@ -13,9 +13,9 @@ cbuffer Params : register(b0) {
     uint b_stride;
     uint y_stride;
     uint b_rows;
-    uint is_mul;
+    uint is_mul;   // 0 add, 1 mul, 2 sigmoid(A) (B unused)
     uint b_srv;
-    uint pad0;
+    uint b_col;    // 1: B is one value per row (ne0 == 1), broadcast across the row
 };
 
 StructuredBuffer<float> W : register(t0);
@@ -28,9 +28,9 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
     const uint i = gid.x * NUM_THREADS + tid;
     if (i >= n)
         return;
-    const uint bi = (gid.y % b_rows) * b_stride + i;
-    const float b = b_srv != 0 ? W[bi] : B[bi];
+    const uint bi = (gid.y % b_rows) * b_stride + (b_col != 0 ? 0 : i);
+    const float b = is_mul == 2 ? 0.0f : b_srv != 0 ? W[bi] : B[bi];
     const float a = A[gid.y * a_stride + i];
-    precise float r = is_mul != 0 ? a * b : a + b;
+    precise float r = is_mul == 2 ? 1.0f / (1.0f + exp(-a)) : is_mul != 0 ? a * b : a + b;
     Y[gid.y * y_stride + i] = r;
 }

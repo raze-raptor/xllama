@@ -108,9 +108,16 @@ bool segment_supported(const ggml_tensor* op) {
         return ggml_are_same_shape(a, op) && uniform_rows(a) && host_or_none(a, false);
     case GGML_OP_ADD:
     case GGML_OP_MUL:
+        if (b && op->op == GGML_OP_MUL && b->ne[0] == 1 && a->ne[0] > 1)   // column broadcast (attention gates)
+            return ggml_are_same_shape(a, op) && uniform_rows(a) && host_or_none(a, false) &&
+                   uniform_rows(b) && host_or_none(b, true) && b->ne[1] == a->ne[1] &&
+                   b->ne[2] == a->ne[2] && b->ne[3] == a->ne[3];
         return b && ggml_are_same_shape(a, op) && uniform_rows(a) && host_or_none(a, false) &&
                uniform_rows(b) && host_or_none(b, true) && b->ne[0] == a->ne[0] &&
                (ggml_nrows(b) == 1 || ggml_are_same_shape(a, b));
+    case GGML_OP_UNARY:
+        return ggml_get_unary_op(op) == GGML_UNARY_OP_SIGMOID && ggml_are_same_shape(a, op) &&
+               uniform_rows(a) && host_or_none(a, false);
     case GGML_OP_GLU:
         if ((ggml_get_glu_op(op) != GGML_GLU_OP_SWIGLU && ggml_get_glu_op(op) != GGML_GLU_OP_GEGLU) || !uniform_rows(a) || !host_or_none(a, false))
             return false;
@@ -269,6 +276,7 @@ bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
     case GGML_OP_RMS_NORM:
     case GGML_OP_MUL:
     case GGML_OP_GLU:
+    case GGML_OP_UNARY:
         return segment_supported(op);
     case GGML_OP_FLASH_ATTN_EXT:
         return flash_attn_supported(op);

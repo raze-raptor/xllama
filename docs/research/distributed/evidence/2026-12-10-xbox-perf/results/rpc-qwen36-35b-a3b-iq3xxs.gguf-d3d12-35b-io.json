@@ -1,0 +1,42 @@
+{
+ "ngl": "12",
+ "xcfg": "graph_cache_max=32;segment=1;kv_gpu_max_mb=256;moe=1",
+ "xgpu_mb": "3300",
+ "gguf": "qwen36-35b-a3b-iq3xxs.gguf",
+ "mode": "d3d12",
+ "tag": "35b-io",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 703,
+   "prefill_tps": 17.7,
+   "ttft_s": 39.615,
+   "predicted_n": 128,
+   "decode_tps": 3.37,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 703,
+   "prefill_tps": 28.1,
+   "ttft_s": 24.991,
+   "predicted_n": 128,
+   "decode_tps": 4.06,
+   "text_head": ""
+  },
+  {
+   "warmup": false,
+   "prompt_n": 703,
+   "prefill_tps": 32.1,
+   "ttft_s": 21.892,
+   "predicted_n": 128,
+   "decode_tps": 4.42,
+   "text_head": ""
+  }
+ ],
+ "load_s": 177.9,
+ "peak_ws_mib": 4402.5625,
+ "decode_median": 4.42,
+ "worker_log_tail": ""
+}

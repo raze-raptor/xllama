@@ -192,6 +192,7 @@ struct ggml_backend_buffer_type g_ram_buft = {
 // interior pages of the source. Returns the GPU weight or nullptr (stays on CPU).
 ggml_tensor * place_weight(ggml_tensor * node) {
     ggml_tensor * w = node->src[0];
+    if (w && w->type == GGML_TYPE_BF16) { static int k = 0; if (k++ < 3) fprintf(stderr, "[xbox0] bf16 weight '%s' buf=%d view=%d\n", w->name, w->buffer && w->buffer->buft == &g_ram_buft, w->view_src != nullptr); }
     if (!w || !w->buffer || w->buffer->buft != &g_ram_buft || w->view_src) return nullptr;
     char * key = (char *) w->data;
     auto it = g_placed.find(key);
@@ -202,7 +203,10 @@ ggml_tensor * place_weight(ggml_tensor * node) {
 
     struct ggml_init_params ip = { ggml_tensor_overhead() + 64, nullptr, true };
     ggml_context * c = ggml_init(ip);
-    ggml_tensor * gw = ggml_dup_tensor(c, w);
+    // BF16/F16 weights (e.g. per-head attention gates) have no D3D12 kernel: requantize to Q8_0
+    // (near-lossless) so the node stays on the GPU instead of splitting the run.
+    const bool rq = (w->type == GGML_TYPE_BF16 || w->type == GGML_TYPE_F16) && w->ne[0] % 32 == 0 && ggml_is_contiguous(w);
+    ggml_tensor * gw = rq ? ggml_new_tensor(c, GGML_TYPE_Q8_0, GGML_MAX_DIMS, w->ne) : ggml_dup_tensor(c, w);
     ggml_set_name(gw, w->name);
     ggml_backend_buffer_t b = ggml_backend_alloc_ctx_tensors_from_buft(c, g_wbuft);
     if (!b) { ggml_free(c); g_gpu_full = true; return nullptr; }          // D3D12 pool full
@@ -210,7 +214,20 @@ ggml_tensor * place_weight(ggml_tensor * node) {
     node->src[0] = gw;
     bool ok = ggml_backend_dev_supports_op(g_gpu_dev, node);
     node->src[0] = saved;
+    if (rq) fprintf(stderr, "[xbox0] requant '%s' %s->q8_0 [%lld,%lld] supports=%d\n", w->name, ggml_type_name(w->type), (long long) w->ne[0], (long long) w->ne[1], (int) ok);
     if (!ok) { ggml_backend_buffer_free(b); ggml_free(c); g_refused.insert(key); return nullptr; }
+    if (rq) {
+        const int64_t ne0 = w->ne[0], nr = ggml_nrows(w);
+        std::vector<float> f(ne0 * nr);
+        for (int64_t r = 0; r < nr; r++) {
+            const char * src = (const char *) w->data + r * w->nb[1];
+            if (w->type == GGML_TYPE_BF16) ggml_bf16_to_fp32_row((const ggml_bf16_t *) src, f.data() + r * ne0, ne0);
+            else                           ggml_fp16_to_fp32_row((const ggml_fp16_t *) src, f.data() + r * ne0, ne0);
+        }
+        std::vector<char> q(ggml_nbytes(gw));
+        ggml_quantize_chunk(GGML_TYPE_Q8_0, f.data(), q.data(), 0, nr, ne0, nullptr);
+        ggml_backend_tensor_set(gw, q.data(), 0, q.size());
+    } else
     ggml_backend_tensor_set(gw, w->data, 0, n);                          // upload; returns when copied
 
     Placed p{ gw, b, c, n };
@@ -390,8 +407,12 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
             } else {
                 g_cpu_nodes++;
                 static std::map<std::string, int> ops; static long long seen = 0;
-                if (seen < 20000) {   // one-time histogram of CPU-side ops (what splits GPU runs)
-                    ops[std::string(ggml_op_desc(n))]++;
+                if (seen < 20000 && n->ne[1] * n->ne[2] <= 64 && g_tok > 200) {   // decode-sized nodes after warm-up   // one-time histogram of CPU-side ops (what splits GPU runs)
+                    { char k[256]; snprintf(k, sizeof k, "%s a=%s[%lld,%lld,%lld] b=%s[%lld,%lld,%lld] cont=%d,%d", ggml_op_desc(n),
+      n->src[0] ? ggml_type_name(n->src[0]->type) : "-", n->src[0] ? (long long) n->src[0]->ne[0] : 0, n->src[0] ? (long long) n->src[0]->ne[1] : 0, n->src[0] ? (long long) n->src[0]->ne[2] : 0,
+      n->src[1] ? ggml_type_name(n->src[1]->type) : "-", n->src[1] ? (long long) n->src[1]->ne[0] : 0, n->src[1] ? (long long) n->src[1]->ne[1] : 0, n->src[1] ? (long long) n->src[1]->ne[2] : 0,
+      n->src[0] ? (int) ggml_is_contiguous(n->src[0]) : -1, n->src[1] ? (int) ggml_is_contiguous(n->src[1]) : -1);
+  ops[k]++; }
                     if (++seen == 20000) { for (auto & kv : ops) fprintf(stderr, "[xbox0] cpu op %s x%d\n", kv.first.c_str(), kv.second); }
                 }
             }
@@ -482,7 +503,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
                 fprintf(stderr, "[xbox0] D3D12 refused placed '%s' at this shape -> source restored, CPU\n", src->name);
             }
         } else if (g_segment && (n->op == GGML_OP_RMS_NORM || n->op == GGML_OP_MUL || n->op == GGML_OP_ADD ||
-                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE || n->op == GGML_OP_FLASH_ATTN_EXT || n->op == GGML_OP_SET_ROWS) &&
+                                 n->op == GGML_OP_GLU || n->op == GGML_OP_UNARY || n->op == GGML_OP_ROPE || n->op == GGML_OP_FLASH_ATTN_EXT || n->op == GGML_OP_SET_ROWS) &&
                    ggml_backend_dev_supports_op(g_gpu_dev, n)) {
             b = 1;
             g_seg_nodes++;
