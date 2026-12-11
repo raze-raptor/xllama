@@ -23,7 +23,7 @@ void CSMain(uint tid : SV_GroupIndex, uint3 gid : SV_GroupID) {
     for (uint blk = ix; blk < nchunk; blk += IN_FLIGHT) {
         const uint xb = col * x_stride + (blk * 8u + b) * 34u + 2u + 16u * h;
         const float dx = f16tof32(xld16(col * x_stride + (blk * 8u + b) * 34u));
-        const uint x0 = xld32(xb), x1 = xld32(xb + 4u), x2 = xld32(xb + 8u), x3 = xld32(xb + 12u);
+        const uint4 xv = xld128(xb);
 
         [unroll]
         for (uint r = 0; r < NUM_ROWS; ++r) {
@@ -31,8 +31,8 @@ void CSMain(uint tid : SV_GroupIndex, uint3 gid : SV_GroupID) {
             const uint bb = row * w_row_bytes + (blk * 8u + b) * 34u;
             const float d = f16tof32(ld16(bb));
             const uint q = bb + 2u + 16u * h;
-            const int s = dot4(ld32(q), x0) + dot4(ld32(q + 4u), x1) +
-                          dot4(ld32(q + 8u), x2) + dot4(ld32(q + 12u), x3);
+            const uint4 wv = ld128(q);
+            const int s = dot4(wv.x, xv.x) + dot4(wv.y, xv.y) + dot4(wv.z, xv.z) + dot4(wv.w, xv.w);
             acc[r] += (d * dx) * (float)s;
         }
     }
