@@ -55,6 +55,10 @@ Moving the per-layer attention gate to the GPU (worker 0.1.0.48) cut GPU/CPU swi
 Qwen3.6-35B-A3B (IQ3_XXS, 13.2 GB): 12 of 40 layers on the Xbox GPU (experts on GPU, `moe=1`), 28 on Bastion, which pages part of the model from its SSD because it has 7.7 GB of RAM.
 Decode 4.09 tok/s (runs 4.05 / 4.28 / 4.09), prefill about 30 tok/s, Xbox worker 4.4 GB (inside 4500 MiB). Answers are coherent on the reasoning, coding and tool prompts. Target is 10-15. Measured SSD reads during decode are only ~40 MB/s (~9 MB/token), so most experts are already served from Bastion's page cache: the limit is Bastion's CPU and memory bandwidth, not paging. Next: a smaller quant (needs Bastion disk space) or an SSD-aware expert cache.
 
+## 35B expert routing and cache hit rates (measured)
+
+Over ~510 decode tokens, the Xbox's 11 MoE layers used 2072 of 2816 experts. An LRU expert cache would hit: 21% at 5% of experts cached, 41% at 10%, 64% at 20%, 80% at 30%, 92% at 50%. Routing is broad, so an SSD- or network-backed expert cache needs to hold about half the experts before misses become rare.
+
 ## DeltaNet port: measured, deferred
 
 35B profile (5.19 tok/s in a 256-token run, about 193 ms per token): the Xbox's 12 layers take 30-35 ms, of which CPU-side DeltaNet/short-conv and router ops are 6-14 ms. Bastion's 28 layers plus network take 130-150 ms. Porting DeltaNet to HLSL would save at most ~7% of the 35B's time, so it is deferred until more of the model runs on the Xbox.

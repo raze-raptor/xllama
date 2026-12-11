@@ -432,6 +432,10 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         std::vector<std::pair<ggml_tensor *, int>> nodes;
         for (int64_t t = 0; t < T; t++) for (int64_t k = 0; k < K; k++) {
             const int32_t e = *(const int32_t *) ((const char *) ids->data + k * ids->nb[0] + t * ids->nb[1]);
+            if (T == 1 && getenv("XBOX0_MOE_TRACE")) {   // routing trace in the log: decode tokens only
+                static long long tn = 0;
+                if (tn++ < 400000) fprintf(stderr, "[rt] %s %d\n", w3->name, e);
+            }
             ggml_tensor * bv = ggml_view_2d(c, bt, bt->ne[0], 1, bt->nb[1], (k % bt->ne[1]) * bt->nb[1] + t * bt->nb[2]);
             {   // views made here skip ggml_backend_view_init; RPC-side views may carry no buffer either
                 ggml_tensor * own = bt; while (!own->buffer && own->view_src) own = own->view_src;

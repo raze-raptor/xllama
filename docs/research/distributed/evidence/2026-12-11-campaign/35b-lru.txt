@@ -1,0 +1,6 @@
+accesses 44904 layers 11 distinct (layer,expert) 2072 of 2816
+cache 5% of experts (140): hit 21.4%
+cache 10% of experts (281): hit 40.5%
+cache 20% of experts (563): hit 64.0%
+cache 30% of experts (844): hit 80.4%
+cache 50% of experts (1408): hit 91.7%
