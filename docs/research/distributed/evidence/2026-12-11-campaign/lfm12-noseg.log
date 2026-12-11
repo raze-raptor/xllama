@@ -1,0 +1,6 @@
+LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf d3d12 load 29.6 True
+0 {'prefill_tps': 196.2, 'ttft_s': 3.18, 'decode_tps': 39.49, 'predicted_n': 128, 'prompt_n': 624}
+1 {'prefill_tps': 195.6, 'ttft_s': 3.191, 'decode_tps': 39.28, 'predicted_n': 128, 'prompt_n': 624}
+2 {'prefill_tps': 198.4, 'ttft_s': 3.145, 'decode_tps': 39.13, 'predicted_n': 128, 'prompt_n': 624}
+3 {'prefill_tps': 199.2, 'ttft_s': 3.132, 'decode_tps': 39.08, 'predicted_n': 128, 'prompt_n': 624}
+median decode 39.13 worker WS 915.56640625

@@ -21,6 +21,14 @@ Correctness: greedy tokens match the CPU-only worker until step 54 through 0.1.0
 
 Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 before). It is limited by Bastion: measured read bandwidth 21.5 GB/s, and Bastion's ~4.6 GB share of weights (*estimate*) caps it at ~4.6 tok/s whatever the Xbox does.
 
+## Other models (same worker, segment off -> on, 3 reps)
+
+| Model | Decode tok/s | Prefill tok/s |
+|---|---|---|
+| LFM2.5-1.2B Q4_0 | 39.13 -> **44.21** | 198 -> 213 |
+
+For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 ms), so native execution is the next big win, not more kernels.
+
 ## What was built (all opt-in, defaults unchanged)
 
 - d3d12 backend "segment" ops (#753 knob `d3d12-segment.txt`): HLSL kernels for RMS_NORM, ADD/MUL with broadcast, SWIGLU/GEGLU, split-KV FLASH_ATTN_EXT decode (F16 K/V read in place), SET_ROWS F32->F16. Range-tracked UAV barriers. Matmul inputs written earlier in the same batch are quantized on the GPU instead of forcing a CPU flush.
@@ -57,7 +65,7 @@ Attention after the 128-cell change was not re-profiled per dispatch. Next lever
 ## Blocked, needs your decision
 
 1. **Xbox storage is full** (stock xllama holds ~30.5 GB of models, including two 3.8 GB Qwen3.5-9B IQ3 variants). Blocks: native-bench mode inside the worker, LFM2 2.6B / LFM3 1.7B benchmarks. Deleting one model would unblock it.
-2. **Push** the branch to our fork (nothing pushed).
+2. Pushed: clean branch `feat/d3d12-segment-kernels` on our fork (backend + shaders only). The research branch with evidence (LAN addresses, logs) stays local. No PR opened.
 3. Citadel inspection/benchmark, large copies to Bastion (91% disk): not touched.
 
 ## Upstream contribution candidates (drafts only, nothing submitted)
