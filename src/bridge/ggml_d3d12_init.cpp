@@ -11,6 +11,7 @@
         #include "ggml_d3d12_add_bias_f32_dxil.h"
         #include "ggml_d3d12_binary_f32_dxil.h"
         #include "ggml_d3d12_flash_attn_f16_dxil.h"
+        #include "ggml_d3d12_set_rows_f16_dxil.h"
         #include "ggml_d3d12_rms_norm_f32_dxil.h"
         #include "ggml_d3d12_swiglu_f32_dxil.h"
         #include "ggml_d3d12_get_rows_q6_k_dxil.h"
@@ -341,6 +342,11 @@ bool init_gpu(Gpu& g) {
         pd.CS = {kGgmlD3d12FlashAttnF16Dxil, kGgmlD3d12FlashAttnF16DxilSize};
         if (FAILED(g.device->CreateComputePipelineState(&pd, IID_PPV_ARGS(&g.pipelines.pso_flash_attn))))
             g.pipelines.pso_flash_attn.Reset();
+        pd.CS = {kGgmlD3d12SetRowsF16Dxil, kGgmlD3d12SetRowsF16DxilSize};
+        if (FAILED(g.device->CreateComputePipelineState(&pd, IID_PPV_ARGS(&g.pipelines.pso_set_rows))))
+            g.pipelines.pso_set_rows.Reset();
+        log_output(std::string("[xllama] d3d12: segment set_rows=") +
+                   (g.pipelines.pso_set_rows ? "1" : "0") + "\n");
         log_output(std::string("[xllama] d3d12: segment flash_attn=") +
                    (g.pipelines.pso_flash_attn ? "1" : "0") + "\n");
     }

@@ -117,6 +117,8 @@ const char* dispatch_op_name(const ggml_tensor* node) {
         return "swiglu";
     case GGML_OP_FLASH_ATTN_EXT:
         return "flash_attn";
+    case GGML_OP_SET_ROWS:
+        return "set_rows";
     default:
         return "mul_mat";
     }
@@ -135,7 +137,7 @@ D3d12DispatchKind dispatch_kind(const ggml_tensor* node) {
     k.type = ggml_type_name(w->type);
     k.cols = d3d12_cols_class(dispatch_columns(node));
     if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU ||
-        node->op == GGML_OP_FLASH_ATTN_EXT) {
+        node->op == GGML_OP_FLASH_ATTN_EXT || node->op == GGML_OP_SET_ROWS) {
         k.op = dispatch_op_name(node);
         k.threads = kD3d12AddThreads;
     } else if (node->op == GGML_OP_ADD) {
@@ -303,6 +305,24 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                         cl->ResourceBarrier(1, &uav);
                     quant_pending = false;
                     prev_add = false;
+                }
+                if (op.seg == 5) {
+                    prev = true;
+                    const D3D12_GPU_VIRTUAL_ADDRESS x_va = op.sa.kind == Op::SegSrc::Staged
+                                                               ? xq_va + op.sa.off
+                                                               : Transfer::bind_tensor(g, op.sa.t);
+                    cl->SetComputeRootShaderResourceView(1, x_va);
+                    cl->SetComputeRootUnorderedAccessView(2, Transfer::bind_tensor(g, node));
+                    cl->SetComputeRootUnorderedAccessView(3, x_va);
+                    cl->SetComputeRootUnorderedAccessView(4, xq_va + op.sb.off);
+                    const std::uint32_t pairs = op.n / 2;
+                    const std::uint32_t c[8] = {pairs, op.sa.stride,
+                                                static_cast<std::uint32_t>(node->nb[1]), 0, 0, 0, 0, 0};
+                    cl->SetPipelineState(g.pipelines.pso_set_rows.Get());
+                    cl->SetComputeRoot32BitConstants(0, 8, c, 0);
+                    cl->Dispatch((pairs + kD3d12AddThreads - 1) / kD3d12AddThreads, op.rows, 1);
+                    after_dispatch();
+                    continue;
                 }
                 if (op.seg == 4) {
                     prev = true;
@@ -577,6 +597,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
         case GGML_OP_MUL:
         case GGML_OP_GLU:
         case GGML_OP_FLASH_ATTN_EXT:
+        case GGML_OP_SET_ROWS:
             mm.push_back(node);
             break;
         case GGML_OP_NONE:
@@ -691,6 +712,52 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
                 used += (tab_bytes + 255) & ~std::size_t(255);
             }
             o.tab_off = tab->off;
+            ops.push_back(o);
+            done.note_write(node);
+            continue;
+        }
+        if (node->op == GGML_OP_SET_ROWS) {
+            const ggml_tensor *x = node->src[0], *ids = node->src[1];
+            GGML_ASSERT(g.options.segment && node->buffer && node->buffer->buft == &kHostBuft);
+            if (done.needs_flush(ids) && !flush(Flush::Input))
+                return GGML_STATUS_FAILED;
+            const std::uint32_t rows = static_cast<std::uint32_t>(x->ne[1]);
+            const bool x_foreign = !(x->buffer && x->buffer->buft == &kHostBuft);
+            const std::size_t xrow = static_cast<std::size_t>(x->ne[0]) * sizeof(float);
+            const std::size_t id_bytes = (std::size_t(rows) * 4 + 255) & ~std::size_t(255);
+            const std::size_t x_bytes = x_foreign ? (xrow * rows + 255) & ~std::size_t(255) : 0;
+            if (used + id_bytes + x_bytes > g.scratch.xq_bytes && !flush(Flush::Scratch))
+                return GGML_STATUS_FAILED;
+            if (!ensure_xq(g, used + id_bytes + x_bytes))
+                return GGML_STATUS_FAILED;
+            Op o{node, 0, 0, false};
+            o.seg = 5;
+            o.n = static_cast<std::uint32_t>(x->ne[0]);
+            o.rows = rows;
+            auto* idp = reinterpret_cast<std::uint32_t*>(g.scratch.xq_ptr + used);
+            for (std::uint32_t r = 0; r < rows; ++r) {
+                const std::int64_t v = ids->type == GGML_TYPE_I64
+                                           ? static_cast<const std::int64_t*>(ids->data)[r]
+                                           : static_cast<const std::int32_t*>(ids->data)[r];
+                GGML_ASSERT(v >= 0 && v < node->ne[1]);
+                idp[r] = static_cast<std::uint32_t>(v);
+            }
+            o.sb.kind = Op::SegSrc::Staged;
+            o.sb.off = used;
+            used += id_bytes;
+            o.sa.t = x;
+            if (x_foreign) {
+                o.sa.kind = Op::SegSrc::Staged;
+                o.sa.off = used;
+                o.sa.stride = o.n;
+                for (std::uint32_t r = 0; r < rows; ++r)
+                    std::memcpy(g.scratch.xq_ptr + used + r * xrow,
+                                static_cast<const std::uint8_t*>(x->data) + r * x->nb[1], xrow);
+                used += x_bytes;
+            } else {
+                o.sa.kind = Op::SegSrc::Direct;
+                o.sa.stride = rows > 1 ? static_cast<std::uint32_t>(x->nb[1] / sizeof(float)) : o.n;
+            }
             ops.push_back(o);
             done.note_write(node);
             continue;

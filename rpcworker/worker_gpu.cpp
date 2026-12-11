@@ -280,6 +280,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     struct Fix { ggml_tensor * t; void * data; ggml_backend_buffer_t buf; };
     std::vector<Fix> fixes;
     auto redirect_srcs = [&](ggml_tensor * n) {
+        if (outs.empty()) return;
         char * sb = (char *) ggml_backend_buffer_get_base(g_stage);
         for (int j = 0; j < GGML_MAX_SRC && n->src[j]; j++) {
             ggml_tensor * s = n->src[j];
@@ -346,16 +347,21 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
                 fprintf(stderr, "[xbox0] D3D12 refused placed '%s' at this shape -> source restored, CPU\n", src->name);
             }
         } else if (g_segment && (n->op == GGML_OP_RMS_NORM || n->op == GGML_OP_MUL || n->op == GGML_OP_ADD ||
-                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE || n->op == GGML_OP_FLASH_ATTN_EXT) &&
+                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE || n->op == GGML_OP_FLASH_ATTN_EXT || n->op == GGML_OP_SET_ROWS) &&
                    ggml_backend_dev_supports_op(g_gpu_dev, n)) {
             b = 1;
             g_seg_nodes++;
         }
-        const size_t nb = (ggml_nbytes(n) + 255) & ~size_t(255);
-        if (cur != -1 && (b != cur || (b == 1 && used > 0 && used + nb > g_stage_cap))) st = flush();
+        // An output already in GPU-visible memory (kv_gpu_max_mb) is written in place: no staging, no copy back.
+        const bool inplace = b == 1 && n->buffer && ggml_backend_buffer_get_type(n->buffer) == g_host_buft;
+        const size_t nb = inplace ? 0 : (ggml_nbytes(n) + 255) & ~size_t(255);
+        if (cur != -1 && (b != cur || (b == 1 && nb > 0 && used > 0 && used + nb > g_stage_cap))) st = flush();
         if (st != GGML_STATUS_SUCCESS) break;
         cur = b;
-        if (b == 1) {
+        if (b == 1 && inplace) {
+            redirect_srcs(n);
+            g_gpu_matmuls++;
+        } else if (b == 1) {
             if (!stage_reserve(used + nb)) { st = GGML_STATUS_ALLOC_FAILED; break; }
             redirect_srcs(n);
             outs.push_back({ n, n->data, n->buffer, used, ggml_nbytes(n) });

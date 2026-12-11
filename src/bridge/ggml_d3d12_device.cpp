@@ -154,6 +154,23 @@ bool flash_attn_supported(const ggml_tensor* op) {
            host_or_none(op, false) && host_or_none(q, false) && host_or_none(m, false);
 }
 
+// SET_ROWS F32 rows into an F16 destination that already lives in our host
+// buffer (the KV cache), written in place; I32 or I64 row ids.
+bool set_rows_supported(const ggml_tensor* op) {
+    if (!gpu().options.segment || !gpu().pipelines.pso_set_rows)
+        return false;
+    const ggml_tensor *x = op->src[0], *ids = op->src[1];
+    const ggml_tensor* o = d3d12_tensor_owner(op);
+    return x && ids && x->type == GGML_TYPE_F32 && op->type == GGML_TYPE_F16 &&
+           (ids->type == GGML_TYPE_I32 || ids->type == GGML_TYPE_I64) && ggml_is_contiguous(ids) &&
+           ids->ne[0] == x->ne[1] && ggml_nelements(ids) == x->ne[1] && uniform_rows(x) &&
+           x->ne[2] == 1 && x->ne[3] == 1 && host_or_none(x, false) && op->ne[0] == x->ne[0] &&
+           op->ne[0] % 2 == 0 && op->ne[2] == 1 && op->ne[3] == 1 && op->nb[0] == 2 && op->nb[1] % 4 == 0 &&
+           (static_cast<const char*>(op->data) - static_cast<const char*>(o->data)) % 4 == 0 &&
+           o->buffer && o->buffer->buft == &kHostBuft && x->ne[1] <= kD3d12MaxGroups &&
+           op->ne[0] / 2 <= std::int64_t(kD3d12MaxGroups) * kD3d12AddThreads;
+}
+
 bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
     switch (op->op) {
     case GGML_OP_NONE:
@@ -255,6 +272,8 @@ bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
         return segment_supported(op);
     case GGML_OP_FLASH_ATTN_EXT:
         return flash_attn_supported(op);
+    case GGML_OP_SET_ROWS:
+        return set_rows_supported(op);
     default:
         return false;
     }
