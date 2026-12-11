@@ -11,7 +11,7 @@ Log: append dated lines under "Progress log". [x] done, [~] in progress, [!] blo
 
 ## P1 Xbox speed
 - [!] LFM2 2.6B / LFM3 1.7B benchmark: not on console; stock 1.12 lacks catalogue entry and Xbox storage full (30.5 GB of models in stock LocalState, incl. two 3.8 GB 9B IQ3 variants). Native-bench mode in worker also blocked on storage. Needs approval to delete a model.
-- [ ] GPU-resident layers (needs host-visible RPC buffers)
+- [x] GPU attention: worker cfg kv_gpu_max_mb=512 puts KV/compute RPC buffers in D3D12_Host; split-KV FLASH_ATTN_EXT decode kernel. spark-4B RPC 15.48 -> 17.26 tok/s (3 reps), parity unchanged (54/64). First single-pass kernel was 9.81 (rejected, rewritten).
 - [x] (spark-4B RPC 14.05 -> 15.48 tok/s, prefill 40.8 -> 43.1; parity: first greedy divergence step 54 vs 50 before; reasoning/tool identical to CPU) RMSNorm/ADD/MUL/SwiGLU/GEGLU GPU kernels (#753 segment, d3d12-segment.txt; worker cfg segment=1), range-tracked UAV barriers, in-batch GPU quantize; worker 0.1.0.16 deployed, measuring
 - [ ] Q3_K/Q4_K, MoE expert kernels; prefill/microbatch
 - [ ] DeltaNet / short-conv HLSL; newer llama.cpp
@@ -28,7 +28,10 @@ push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock mode
 ## Rejected experiments
 - LM head on Bastion (`-ot output\.weight=CPU`, spark-4B RPC): 2.88 tok/s median (3 reps) vs 14.05 baseline. Bastion CPU reading the 357 MB Q8_0 head per token is far slower than shipping logits. Evidence: evidence/2026-12-11-campaign/lmhead.log, results/rpc-spark-x26-4b-q4km.gguf-d3d12-lmhead-bastion.json.
 
+- q8_0 KV cache (`-fa on -ctk q8_0 -ctv q8_0`, spark-4B RPC, segment on): ~10.8 tok/s decode, 31.5 prefill vs 15.48/43.1. CPU dequant cost exceeds bandwidth saved. evidence/2026-12-11-campaign/seg-kvq8.log
+
 ## Progress log
 - 2026-12-11: upstream merge clean, rpcworker builds.
 - 2026-12-11: LM-head-on-Bastion rejected (2.88 tok/s). Segment kernels written + worker 0.1.0.16 deployed.
 - 2026-12-11: segment ops measured. Runs/token 145 -> 74 alone gave ~0 (14.19): submit overhead was not the bottleneck. CPU opprof (0.1.0.17): FLASH_ATTN_EXT 17.8 ms, GEGLU 3.45 ms of 22 ms. GEGLU on GPU (0.1.0.19, after fixing a prefill staging-size overflow crash in 0.1.0.18): 15.48 tok/s median (3 reps). Next: attention (17.8 ms CPU).
+- 2026-12-11: GPU flash attention (0.1.0.21): 17.26 tok/s. Per token now worker 41.7 ms (GPU 40.3, CPU 0.9) + idle 15.7 ms between graphs. Next: RPC idle, ROPE/SET_ROWS on GPU (one run per layer), matmul kernel efficiency.

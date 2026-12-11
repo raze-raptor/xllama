@@ -112,6 +112,7 @@ struct Gpu : d3d12c::CommandContext {
         ComPtr<ID3D12PipelineState> pso_rms_norm; // #753 segment
         ComPtr<ID3D12PipelineState> pso_binary;   // #753 segment ADD/MUL
         ComPtr<ID3D12PipelineState> pso_swiglu;   // #753 segment GLU
+        ComPtr<ID3D12PipelineState> pso_flash_attn; // #753 segment FLASH_ATTN_EXT decode (optional)
         bool root_has_u2 = false;                 // five-parameter root (ROPE table / segment B)
     } pipelines;
 

@@ -123,6 +123,37 @@ bool segment_supported(const ggml_tensor* op) {
     }
 }
 
+// FLASH_ATTN_EXT for one query token: F16 K/V already in a D3D12 host buffer
+// (read in place), F16 mask, no ALiBi, softcap or sinks.
+bool flash_attn_supported(const ggml_tensor* op) {
+    if (!gpu().options.segment || !gpu().pipelines.pso_flash_attn)
+        return false;
+    const ggml_tensor *q = op->src[0], *k = op->src[1], *v = op->src[2], *m = op->src[3];
+    if (!q || !k || !v || !m || op->src[4] || q->type != GGML_TYPE_F32 || k->type != GGML_TYPE_F16 ||
+        v->type != GGML_TYPE_F16 || m->type != GGML_TYPE_F16 || op->type != GGML_TYPE_F32)
+        return false;
+    float max_bias, softcap;
+    std::memcpy(&max_bias, op->op_params + 1, sizeof(float));
+    std::memcpy(&softcap, op->op_params + 2, sizeof(float));
+    const std::int64_t D = q->ne[0];
+    const bool pow2 = D >= 32 && D <= 256 && (D & (D - 1)) == 0;
+    const auto ours = [](const ggml_tensor* t) {
+        const ggml_tensor* o = d3d12_tensor_owner(t);
+        return o->buffer && o->buffer->buft == &kHostBuft;
+    };
+    const auto al4 = [](std::size_t x) { return x % 4 == 0; };
+    return max_bias == 0.0f && softcap == 0.0f && pow2 && k->ne[0] == D && v->ne[0] == D &&
+           q->ne[1] == 1 && q->ne[3] == 1 && k->ne[3] == 1 && v->ne[3] == 1 && k->ne[1] == v->ne[1] &&
+           k->ne[1] > 0 && k->ne[1] <= 32768 && k->ne[2] == v->ne[2] && k->ne[2] > 0 &&
+           q->ne[2] % k->ne[2] == 0 && q->ne[2] <= kD3d12MaxGroups && q->nb[0] == sizeof(float) &&
+           k->nb[0] == 2 && v->nb[0] == 2 && al4(k->nb[1]) && al4(k->nb[2]) && al4(v->nb[1]) &&
+           al4(v->nb[2]) && m->ne[0] >= k->ne[1] && m->nb[0] == 2 && ours(k) && ours(v) &&
+           al4(static_cast<std::size_t>(static_cast<const char*>(k->data) - static_cast<const char*>(d3d12_tensor_owner(k)->data))) &&
+           al4(static_cast<std::size_t>(static_cast<const char*>(v->data) - static_cast<const char*>(d3d12_tensor_owner(v)->data))) &&
+           op->ne[0] == D && op->ne[1] == q->ne[2] && op->ne[2] == 1 && op->nb[0] == sizeof(float) &&
+           host_or_none(op, false) && host_or_none(q, false) && host_or_none(m, false);
+}
+
 bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
     switch (op->op) {
     case GGML_OP_NONE:
@@ -222,6 +253,8 @@ bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
     case GGML_OP_MUL:
     case GGML_OP_GLU:
         return segment_supported(op);
+    case GGML_OP_FLASH_ATTN_EXT:
+        return flash_attn_supported(op);
     default:
         return false;
     }

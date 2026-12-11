@@ -161,7 +161,15 @@ const ggml_backend_buffer_i kRamBufIface = {
     /*set_tensor_2d*/ nullptr, /*get_tensor_2d*/ nullptr, ram_cpy, ram_clear, /*reset*/ nullptr,
 };
 const char * ram_name(ggml_backend_buffer_type_t) { return "XBOX0_RAM"; }
+size_t g_kv_gpu_max = 0;   // cfg kv_gpu_max_mb: RPC buffers up to this size go to D3D12_Host (GPU-visible)
 ggml_backend_buffer_t ram_alloc(ggml_backend_buffer_type_t bt, size_t size) {
+    // KV cache and compute buffers in GPU-visible memory let D3D12 read them in
+    // place (attention). The weights buffer stays in RAM: it is packed per tensor.
+    if (g_kv_gpu_max && size > 0 && size <= g_kv_gpu_max && g_host_buft) {
+        ggml_backend_buffer_t b = ggml_backend_buft_alloc_buffer(g_host_buft, size);
+        if (b) { fprintf(stderr, "[xbox0] D3D12_Host RPC buffer %zu MiB\n", size >> 20); return b; }
+        fprintf(stderr, "[xbox0] D3D12_Host RPC buffer %zu MiB failed -> XBOX0_RAM\n", size >> 20);
+    }
     size = std::max<size_t>(size, PAGE);
     void * p = VirtualAlloc(nullptr, size, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
     if (!p) {
@@ -338,7 +346,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
                 fprintf(stderr, "[xbox0] D3D12 refused placed '%s' at this shape -> source restored, CPU\n", src->name);
             }
         } else if (g_segment && (n->op == GGML_OP_RMS_NORM || n->op == GGML_OP_MUL || n->op == GGML_OP_ADD ||
-                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE) &&
+                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE || n->op == GGML_OP_FLASH_ATTN_EXT) &&
                    ggml_backend_dev_supports_op(g_gpu_dev, n)) {
             b = 1;
             g_seg_nodes++;
@@ -434,6 +442,8 @@ ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, size_t gpu_weights_mb
     g_gpu_cap = gpu_weights_mb << 20;
     { const char * e = getenv("XBOX0_SEGMENT"); g_segment = e && strcmp(e, "1") == 0; }
     { const char * e = getenv("XBOX0_OPPROF"); g_opprof = e && strcmp(e, "1") == 0; }
+    { const char * e = getenv("XBOX0_KV_GPU_MAX_MB"); g_kv_gpu_max = e && *e ? (size_t) strtoull(e, nullptr, 10) << 20 : 0; }
+    fprintf(stderr, "[xbox0] kv_gpu_max_mb=%zu\n", g_kv_gpu_max >> 20);
     fprintf(stderr, "[xbox0] segment routing: %s\n", g_segment ? "on (needs d3d12-segment.txt=1)" : "off");
 
     g_dev = {};

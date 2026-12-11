@@ -10,6 +10,7 @@
 
         #include "ggml_d3d12_add_bias_f32_dxil.h"
         #include "ggml_d3d12_binary_f32_dxil.h"
+        #include "ggml_d3d12_flash_attn_f16_dxil.h"
         #include "ggml_d3d12_rms_norm_f32_dxil.h"
         #include "ggml_d3d12_swiglu_f32_dxil.h"
         #include "ggml_d3d12_get_rows_q6_k_dxil.h"
@@ -333,6 +334,15 @@ bool init_gpu(Gpu& g) {
         if (!g.options.segment)
             for (auto* p : dst)
                 p->Reset();
+    }
+    if (g.options.segment) { // optional: without it attention stays on the CPU
+        D3D12_COMPUTE_PIPELINE_STATE_DESC pd = {};
+        pd.pRootSignature = g.pipelines.root.Get();
+        pd.CS = {kGgmlD3d12FlashAttnF16Dxil, kGgmlD3d12FlashAttnF16DxilSize};
+        if (FAILED(g.device->CreateComputePipelineState(&pd, IID_PPV_ARGS(&g.pipelines.pso_flash_attn))))
+            g.pipelines.pso_flash_attn.Reset();
+        log_output(std::string("[xllama] d3d12: segment flash_attn=") +
+                   (g.pipelines.pso_flash_attn ? "1" : "0") + "\n");
     }
     log_output(std::string("[xllama] d3d12: segment=") + (g.options.segment ? "1" : "0") + "\n");
     if (stop_after(g, D3d12InitStage::pipelines_other))

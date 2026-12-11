@@ -115,6 +115,8 @@ const char* dispatch_op_name(const ggml_tensor* node) {
         return "mul";
     case GGML_OP_GLU:
         return "swiglu";
+    case GGML_OP_FLASH_ATTN_EXT:
+        return "flash_attn";
     default:
         return "mul_mat";
     }
@@ -132,7 +134,8 @@ D3d12DispatchKind dispatch_kind(const ggml_tensor* node) {
     D3d12DispatchKind k;
     k.type = ggml_type_name(w->type);
     k.cols = d3d12_cols_class(dispatch_columns(node));
-    if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU) {
+    if (node->op == GGML_OP_RMS_NORM || node->op == GGML_OP_MUL || node->op == GGML_OP_GLU ||
+        node->op == GGML_OP_FLASH_ATTN_EXT) {
         k.op = dispatch_op_name(node);
         k.threads = kD3d12AddThreads;
     } else if (node->op == GGML_OP_ADD) {
@@ -230,6 +233,10 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                     if (!op.staged)
                         r.push_back(tensor_range(x));
                     w_.push_back(xq_range(op.xq_off, std::size_t(op.xq_row) * x->ne[1]));
+                } else if (op.seg == 4) {
+                    r.push_back(tensor_range(n->src[1]));
+                    r.push_back(tensor_range(n->src[2]));
+                    w_.push_back(tensor_range(n));
                 } else if (op.seg) {
                     if (op.sa.kind == Op::SegSrc::Direct)
                         r.push_back(tensor_range(op.sa.t));
@@ -296,6 +303,34 @@ bool submit_ops(Gpu& g, const std::vector<Op>& ops) {
                         cl->ResourceBarrier(1, &uav);
                     quant_pending = false;
                     prev_add = false;
+                }
+                if (op.seg == 4) {
+                    prev = true;
+                    const ggml_tensor* k = node->src[1];
+                    const ggml_tensor* v = node->src[2];
+                    const ggml_tensor* q = node->src[0];
+                    cl->SetComputeRootShaderResourceView(1, Transfer::bind_tensor(g, k));
+                    cl->SetComputeRootUnorderedAccessView(2, Transfer::bind_tensor(g, node));
+                    cl->SetComputeRootUnorderedAccessView(3, xq_va + op.sa.off);
+                    cl->SetComputeRootUnorderedAccessView(4, Transfer::bind_tensor(g, v));
+                    std::uint32_t c[8] = {op.n, op.b_rows,
+                                          static_cast<std::uint32_t>(q->ne[2] / k->ne[2]),
+                                          static_cast<std::uint32_t>(node->nb[1] / sizeof(float)),
+                                          0, op.sb.stride, 0, 0};
+                    cl->SetPipelineState(g.pipelines.pso_flash_attn.Get());
+                    // pass 0: chunk partials into xq
+                    cl->SetComputeRootUnorderedAccessView(2, xq_va + op.sb.off);
+                    cl->SetComputeRoot32BitConstants(0, 8, c, 0);
+                    cl->Dispatch(op.rows, op.sb.stride, 1);
+                    cl->ResourceBarrier(1, &uav);
+                    // pass 1: merge into the output
+                    c[4] = 1;
+                    cl->SetComputeRootUnorderedAccessView(2, Transfer::bind_tensor(g, node));
+                    cl->SetComputeRootUnorderedAccessView(3, xq_va + op.sb.off);
+                    cl->SetComputeRoot32BitConstants(0, 8, c, 0);
+                    cl->Dispatch(op.rows, 1, 1);
+                    after_dispatch();
+                    continue;
                 }
                 if (op.seg) {
                     prev = true;
@@ -541,6 +576,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
         case GGML_OP_RMS_NORM:
         case GGML_OP_MUL:
         case GGML_OP_GLU:
+        case GGML_OP_FLASH_ATTN_EXT:
             mm.push_back(node);
             break;
         case GGML_OP_NONE:
@@ -655,6 +691,54 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
                 used += (tab_bytes + 255) & ~std::size_t(255);
             }
             o.tab_off = tab->off;
+            ops.push_back(o);
+            done.note_write(node);
+            continue;
+        }
+        if (node->op == GGML_OP_FLASH_ATTN_EXT) {
+            const ggml_tensor *q = node->src[0], *k = node->src[1], *v = node->src[2], *m = node->src[3];
+            GGML_ASSERT(g.options.segment && node->buffer && node->buffer->buft == &kHostBuft);
+            // Q and the mask are read by the CPU here: wait for any GPU write to them.
+            if ((done.needs_flush(q) || done.needs_flush(m)) && !flush(Flush::Input))
+                return GGML_STATUS_FAILED;
+            const std::uint32_t D = static_cast<std::uint32_t>(q->ne[0]);
+            const std::uint32_t heads = static_cast<std::uint32_t>(q->ne[2]);
+            const std::uint32_t n_kv = static_cast<std::uint32_t>(k->ne[1]);
+            const std::size_t q_bytes = std::size_t(D) * heads * sizeof(float);
+            const std::size_t m_bytes = (std::size_t(n_kv) * 2 + 3) & ~std::size_t(3);
+            const std::uint32_t nchunk = (n_kv + 255) / 256;
+            const std::size_t blk_bytes = (64 + q_bytes + m_bytes + 255) & ~std::size_t(255);
+            const std::size_t part_bytes =
+                (std::size_t(heads) * nchunk * (2 + D) * sizeof(float) + 255) & ~std::size_t(255);
+            const std::size_t need = blk_bytes + part_bytes;
+            if (used + need > g.scratch.xq_bytes && !flush(Flush::Scratch))
+                return GGML_STATUS_FAILED;
+            if (!ensure_xq(g, used + need))
+                return GGML_STATUS_FAILED;
+            std::uint8_t* blk = g.scratch.xq_ptr + used;
+            std::uint32_t prm[16] = {};
+            prm[0] = static_cast<std::uint32_t>(k->nb[1]);
+            prm[1] = static_cast<std::uint32_t>(k->nb[2]);
+            prm[2] = static_cast<std::uint32_t>(v->nb[1]);
+            prm[3] = static_cast<std::uint32_t>(v->nb[2]);
+            std::memcpy(&prm[4], node->op_params, sizeof(float)); // scale
+            prm[5] = static_cast<std::uint32_t>(64 + q_bytes);
+            std::memcpy(blk, prm, sizeof(prm));
+            for (std::uint32_t h = 0; h < heads; ++h)
+                std::memcpy(blk + 64 + std::size_t(h) * D * sizeof(float),
+                            static_cast<const std::uint8_t*>(q->data) + h * q->nb[2], D * sizeof(float));
+            std::memcpy(blk + 64 + q_bytes, m->data, std::size_t(n_kv) * 2);
+            Op o{node, 0, 0, false};
+            o.seg = 4;
+            o.sa.kind = Op::SegSrc::Staged;
+            o.sa.off = used;
+            o.n = D;
+            o.rows = heads;
+            o.b_rows = n_kv;
+            o.sb.kind = Op::SegSrc::Staged; // the chunk partials, written by pass 0
+            o.sb.off = used + blk_bytes;
+            o.sb.stride = nchunk;
+            used += need;
             ops.push_back(o);
             done.note_write(node);
             continue;
