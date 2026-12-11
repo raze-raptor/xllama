@@ -1,0 +1,6 @@
+qwen3-14b-q4km.gguf d3d12 load 187.0 True
+0 {'prefill_tps': 19.1, 'ttft_s': 36.506, 'decode_tps': 3.26, 'predicted_n': 128, 'prompt_n': 699}
+1 {'prefill_tps': 23.0, 'ttft_s': 30.395, 'decode_tps': 3.27, 'predicted_n': 128, 'prompt_n': 699}
+2 {'prefill_tps': 21.8, 'ttft_s': 32.095, 'decode_tps': 3.27, 'predicted_n': 128, 'prompt_n': 699}
+3 {'prefill_tps': 21.3, 'ttft_s': 32.772, 'decode_tps': 3.27, 'predicted_n': 128, 'prompt_n': 699}
+median decode 3.27 worker WS 4426.6484375

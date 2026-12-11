@@ -1,0 +1,51 @@
+{
+ "ngl": "18",
+ "xcfg": "graph_cache_max=32;segment=1",
+ "xgpu_mb": "3600",
+ "gguf": "qwen3-14b-q4km.gguf",
+ "mode": "d3d12",
+ "tag": "14b-ctxcp0",
+ "extra": "-ctxcp 0",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 699,
+   "prefill_tps": 19.1,
+   "ttft_s": 36.506,
+   "predicted_n": 128,
+   "decode_tps": 3.26,
+   "text_head": ", 25. 21. 22. 21, 22, 21, 21, 21, 25. 21, 21, 21, 19, 21. 19, 21, 19, 21, 21, 27, 21, 21, 21, 21, 19"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 23.0,
+   "ttft_s": 30.395,
+   "predicted_n": 128,
+   "decode_tps": 3.27,
+   "text_head": ", but 12, 21, 6, 21, 21, 21, 12, 21, 21, 21, 12, 12, 2, 12, 12, 12, 12, 12, 12, 2, 1, 1, 1, 2, 2, 2,"
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 21.8,
+   "ttft_s": 32.095,
+   "predicted_n": 128,
+   "decode_tps": 3.27,
+   "text_head": ", and. 2, 2. 12, 21, 26, 21, 26, 1, 12, 21, 16, 19, 12, 12, 12, 12, 12, 12, 12, 2, 2, 12, 1, 12, 2, "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 699,
+   "prefill_tps": 21.3,
+   "ttft_s": 32.772,
+   "predicted_n": 128,
+   "decode_tps": 3.27,
+   "text_head": ", 26, 21, 6, 26, 21, 21, 21, 21, 21, 21, 21, 21, 20, 21, 21, 21, 21, 22, 25, 25, 21, 21, 21, 25, 25,"
+  }
+ ],
+ "load_s": 187.0,
+ "peak_ws_mib": 4426.6484375,
+ "decode_median": 3.27,
+ "worker_log_tail": ""
+}
