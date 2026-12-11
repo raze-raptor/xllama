@@ -48,7 +48,7 @@ Next: prefill groups tokens per expert (expert-major, see below) instead of one 
 ## 35B runs without the PC: 4.09 tok/s
 
 Qwen3.6-35B-A3B (IQ3_XXS, 13.2 GB): 12 of 40 layers on the Xbox GPU (experts on GPU, `moe=1`), 28 on Bastion, which pages part of the model from its SSD because it has 7.7 GB of RAM.
-Decode 4.09 tok/s (runs 4.05 / 4.28 / 4.09), prefill about 30 tok/s, Xbox worker 4.4 GB (inside 4500 MiB). Answers are coherent on the reasoning, coding and tool prompts. Target is 10-15; the limit is Bastion's RAM. Next: a smaller quant (needs Bastion disk space) or an SSD-aware expert cache.
+Decode 4.09 tok/s (runs 4.05 / 4.28 / 4.09), prefill about 30 tok/s, Xbox worker 4.4 GB (inside 4500 MiB). Answers are coherent on the reasoning, coding and tool prompts. Target is 10-15. Measured SSD reads during decode are only ~40 MB/s (~9 MB/token), so most experts are already served from Bastion's page cache: the limit is Bastion's CPU and memory bandwidth, not paging. Next: a smaller quant (needs Bastion disk space) or an SSD-aware expert cache.
 
 ## LFM2 2.6B and LFM3 1.7B (new models)
 
