@@ -56,7 +56,7 @@ Fastest worker config: rpcworker.cfg `graph_cache_max=32; segment=1; kv_gpu_max_
 |---|---|
 | LM head on Bastion (`-ot output\.weight=CPU`) | 2.88 tok/s |
 | q8_0 KV cache | 10.85 tok/s, prefill 31.5 |
-| n-gram speculation (ngram-simple 4/8) | 14.46 tok/s, 31% acceptance |
+| n-gram speculation (ngram-simple 4/8) | 14.46 tok/s, 31% acceptance; 14.59 with -ctxcp 0 and batched GPU attention |
 | Backend sampling `-bs` (again) | 12.04 tok/s: full-vocab ARGSORT + LOG on the worker CPU |
 | First single-pass GPU attention kernel | 9.81 tok/s (rewritten as split-KV) |
 | GQA-grouped attention kernel | 0.343 vs 0.305 ms/call, slower: attention is latency-bound, not bandwidth-bound |
