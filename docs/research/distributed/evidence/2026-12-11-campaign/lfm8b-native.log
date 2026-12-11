@@ -1,0 +1,6 @@
+lfm25-8b-a1b default cold 6.92
+0 {'ttft_s': 10.243, 'decode_tps': 14.42, 'prefill_tps_est': 62.1, 'completion_tokens': 128, 'prompt_tokens': 636}
+1 {'ttft_s': 10.173, 'decode_tps': 14.43, 'prefill_tps_est': 62.5, 'completion_tokens': 128, 'prompt_tokens': 636}
+2 {'ttft_s': 10.364, 'decode_tps': 14.42, 'prefill_tps_est': 61.4, 'completion_tokens': 128, 'prompt_tokens': 636}
+3 {'ttft_s': 10.154, 'decode_tps': 14.42, 'prefill_tps_est': 62.6, 'completion_tokens': 128, 'prompt_tokens': 636}
+median decode 14.42 peak WS MiB 3714

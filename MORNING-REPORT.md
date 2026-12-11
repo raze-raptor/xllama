@@ -31,6 +31,10 @@ Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 befor
 
 For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 ms), so native execution is the next big win, not more kernels.
 
+## 8B MoE baseline
+
+LFM2.5-8B-A1B (UD-IQ3_S, already on the Xbox) on stock xllama: **14.42 tok/s** decode, ~62 tok/s prefill, 3.7 GB peak (3 reps). Stock runs every tensor on the CPU. The 20 tok/s target needs a D3D12 selected-expert matmul (MUL_MAT_ID) for IQ3_S, which neither backend has yet.
+
 ## Prefix reuse and the checkpoint finding
 
 llama-server makes a context checkpoint per request (default `-ctxcp 32`). Over RPC that copies the slot state back across the network: Bastion received **127 MB per request**, even for a 15-token prompt. With `-ctxcp 0` (spark-4B, 3 reps):
@@ -97,7 +101,7 @@ Attention after the 128-cell change was not re-profiled per dispatch. Next lever
 ## Blocked, needs your decision
 
 1. **Xbox storage is full** (stock xllama holds ~30.5 GB of models, including two 3.8 GB Qwen3.5-9B IQ3 variants). Blocks: native-bench mode inside the worker, LFM2 2.6B / LFM3 1.7B benchmarks. Deleting one model would unblock it.
-2. Pushed: clean branch `feat/d3d12-segment-kernels` on our fork (backend + shaders only). The research branch with evidence (LAN addresses, logs) stays local. No PR opened.
+2. Pushed: clean branch `feat/d3d12-segment-kernels` on our fork (backend + shaders only). The research branch `xboxai/upstream-merge-2026-12-11` is pushed too (approved). No PR opened.
 3. Citadel inspection/benchmark, large copies to Bastion (91% disk): not touched.
 
 ## Upstream contribution candidates (drafts only, nothing submitted)
