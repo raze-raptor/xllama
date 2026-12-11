@@ -38,7 +38,6 @@ Fastest worker config: rpcworker.cfg `graph_cache_max=32; segment=1; kv_gpu_max_
 | Backend sampling `-bs` (again) | 12.04 tok/s: full-vocab ARGSORT + LOG on the worker CPU |
 | First single-pass GPU attention kernel | 9.81 tok/s (rewritten as split-KV) |
 | GQA-grouped attention kernel | 0.343 vs 0.305 ms/call, slower: attention is latency-bound, not bandwidth-bound |
-| GQA-grouped kernel lesson applied: 128-cell chunks, two threads per cell (more groups, shorter serial loops) gave +6% |  |
 | GPU RoPE alone | 17.31, noise (kept on: needed for the single run per layer) |
 
 ## Where the time goes now (spark-4B, per token, ~56 ms)
@@ -47,7 +46,7 @@ Fastest worker config: rpcworker.cfg `graph_cache_max=32; segment=1; kv_gpu_max_
 - Worker CPU 0.4 ms.
 - RPC: GET_TENSOR wait 48.9 ms = worker ~40 + ~8.5 ms network and the 600 KB logits; Bastion between tokens ~2.5 ms.
 
-Next levers, in order: attention latency (more groups per head, parallel softmax), Q8_0/Q6_K kernel efficiency toward 140+ GB/s, logits transfer (F16 or on-worker top-k, needs an RPC protocol change on both ends). 30 tok/s on a 4B needs all three plus native execution (no RPC).
+Attention after the 128-cell change was not re-profiled per dispatch. Next levers, in order: attention latency (more groups per head, parallel softmax), Q8_0/Q6_K kernel efficiency toward 140+ GB/s, logits transfer (F16 or on-worker top-k, needs an RPC protocol change on both ends). 30 tok/s on a 4B needs all three plus native execution (no RPC).
 
 ## Foundation items
 
