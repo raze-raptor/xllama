@@ -46,7 +46,11 @@ Prefix reuse still works without checkpoints (only the 15 new tokens are process
 
 ## Structured JSON (P3)
 
-`response_format` json_schema through the worker (spark-4B, 4 requests): with thinking on, the model spent all 256 tokens reasoning and returned empty content. With `chat_template_kwargs.enable_thinking=false`: 4/4 schema-valid, TTFT 0.70 s, ~20 tok/s, ~4.7 s per complete report. Script: `jsoncheck.py`. Auth/admission control not evaluated.
+`response_format` json_schema through the worker (spark-4B, 4 requests): with thinking on, the model spent all 256 tokens reasoning and returned empty content. With `chat_template_kwargs.enable_thinking=false`: 4/4 schema-valid, TTFT 0.70 s, ~20 tok/s, ~4.7 s per complete report. Script: `jsoncheck.py`. 
+
+## Auth and admission (P3)
+
+`--api-key` through the worker: no key or wrong key 401, right key 200, `/health` stays open. `-np 2`, 4 concurrent requests: 2 decode together at ~12 tok/s each (~24 tok/s aggregate, +25% over one request), the other 2 queue (no rejection), worst latency 23.9 s vs 12.6 s. Script: `authcheck.py`.
 
 ## Newer llama.cpp (reviewed, not rebuilt)
 
