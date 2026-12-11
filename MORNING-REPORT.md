@@ -1,0 +1,71 @@
+# Morning report: overnight Xbox inference campaign (2026-12-11)
+
+Branch `xboxai/upstream-merge-2026-12-11` (local, **not pushed**). Checklist and full log: `CAMPAIGN-CHECKLIST.md`.
+Raw evidence: `docs/research/distributed/evidence/2026-12-11-campaign/` and `.../2026-12-10-xbox-perf/results/`.
+All numbers are measured (3 reps after a warmup, median, temp 0, ~760-token prompt, 128 tokens, same harness as 2026-12-10) unless marked *estimate*.
+
+## Headline
+
+| spark-x26-4B Q4_K_M over RPC (Bastion client, Xbox worker holds every layer) | Decode tok/s | Prefill tok/s |
+|---|---|---|
+| Start of night (worker 0.1.0.15) | 14.05 | 40.8 |
+| + GPU RMSNorm/ADD/MUL (segment ops) | 14.19 | 40.8 |
+| + GPU GEGLU (0.1.0.19) | 15.48 | 43.1 |
+| + GPU flash attention, KV cache in GPU-visible memory (0.1.0.21) | 17.26 | 43.6 |
+| + GPU SET_ROWS, in-place outputs (0.1.0.22) | 17.75 | 45.1 |
+| **Stable build 0.1.0.25** | **17.70** | **45.0** |
+
++26% decode, +10% prefill. Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 30% faster than stock for this model.
+Correctness: greedy tokens match the CPU-only worker for 54/64 steps at every stage (before: 50/64). Reasoning (155) and tool call identical to the CPU.
+
+Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 before). It is limited by Bastion: measured read bandwidth 21.5 GB/s, and Bastion's ~4.6 GB share of weights (*estimate*) caps it at ~4.6 tok/s whatever the Xbox does.
+
+## What was built (all opt-in, defaults unchanged)
+
+- d3d12 backend "segment" ops (#753 knob `d3d12-segment.txt`): HLSL kernels for RMS_NORM, ADD/MUL with broadcast, SWIGLU/GEGLU, split-KV FLASH_ATTN_EXT decode (F16 K/V read in place), SET_ROWS F32->F16. Range-tracked UAV barriers. Matmul inputs written earlier in the same batch are quantized on the GPU instead of forcing a CPU flush.
+- Worker cfg keys: `segment=1` (route those ops to the GPU), `kv_gpu_max_mb=512` (RPC buffers up to that size, i.e. KV cache and compute, live in D3D12_Host), `opprof=1` (per-op CPU timing). Backend phase and per-dispatch stats now print every 64 graphs.
+- `scripts/dxil-header-sdk.py`: shader header generation with the installed SDK dxc (repo pins 1.9.2609, not installed; regenerate before upstreaming).
+
+Fastest worker config: rpcworker.cfg `graph_cache_max=32; segment=1; kv_gpu_max_mb=512`, LocalState knobs `d3d12-segment.txt=1`, `d3d12-rope.txt=1`; Bastion `GGML_RPC_GRAPH_CACHE_MAX=32`.
+
+## Rejected (measured, reverted or left off)
+
+| Experiment | Result |
+|---|---|
+| LM head on Bastion (`-ot output\.weight=CPU`) | 2.88 tok/s |
+| q8_0 KV cache | 10.85 tok/s, prefill 31.5 |
+| Backend sampling `-bs` (again) | 12.04 tok/s: full-vocab ARGSORT + LOG on the worker CPU |
+| First single-pass GPU attention kernel | 9.81 tok/s (rewritten as split-KV) |
+| GQA-grouped attention kernel | 0.343 vs 0.305 ms/call, slower: attention is latency-bound, not bandwidth-bound |
+| GPU RoPE alone | 17.31, noise (kept on: needed for the single run per layer) |
+
+## Where the time goes now (spark-4B, per token, ~56 ms)
+
+- Worker GPU ~39.5 ms: attention 11.0, Q4_K 9.5 (149 GB/s), Q6_K 5.1 (115 GB/s), Q8_0 attn_output 3.9 (99 GB/s), LM head 2.8, quantize + small ops ~2.2. GPU runs per token 145 -> 38.
+- Worker CPU 0.4 ms.
+- RPC: GET_TENSOR wait 48.9 ms = worker ~40 + ~8.5 ms network and the 600 KB logits; Bastion between tokens ~2.5 ms.
+
+Next levers, in order: attention latency (more groups per head, parallel softmax), Q8_0/Q6_K kernel efficiency toward 140+ GB/s, logits transfer (F16 or on-worker top-k, needs an RPC protocol change on both ends). 30 tok/s on a 4B needs all three plus native execution (no RPC).
+
+## Foundation items
+
+- Upstream merge: origin/main 8457e8a5 (v1.13.0, #1189-#1205) merged cleanly; worker builds.
+- #1205 audit: our 4500 MiB budget numbers come from one counter (WorkingSetSize), which already holds the D3D12 weights, and placed RPC source pages are decommitted. No double counting; earlier figures stand.
+- Memory: spark-4B worker 3.35 GB; 14B at 18 layers 4.44 GB (within 4500 MiB).
+
+## Blocked, needs your decision
+
+1. **Xbox storage is full** (stock xllama holds ~30.5 GB of models, including two 3.8 GB Qwen3.5-9B IQ3 variants). Blocks: native-bench mode inside the worker, LFM2 2.6B / LFM3 1.7B benchmarks. Deleting one model would unblock it.
+2. **Push** the branch to our fork (nothing pushed).
+3. Citadel inspection/benchmark, large copies to Bastion (91% disk): not touched.
+
+## Upstream contribution candidates (drafts only, nothing submitted)
+
+- Segment kernels (RMS_NORM, ADD/MUL broadcast, GLU, SET_ROWS, split-KV flash attention decode) behind the existing #753 knob, with the range-tracked barrier rule and in-batch GPU quantize. Needs: regenerate headers with the pinned dxc, WARP segment-gate tests (#1144 style), tensor-census coverage, AI-assistance disclosure.
+- `D3d12QuantCache::note_write` invalidating stale cached copies (small, general fix).
+- RPC graph-cache cap (`GGML_RPC_GRAPH_CACHE_MAX`), llama.cpp upstream candidate.
+
+## State left behind
+
+- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.25 installed with the fast config above, stopped so stock has the console.
+- No 32K tests, no Citadel access, no purchases, no credentials written anywhere.
