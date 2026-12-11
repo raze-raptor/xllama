@@ -10,6 +10,7 @@
 
         #include "ggml_d3d12_gpu.h"
         #include "ggml_d3d12_internal.h"
+        #include "xllama/d3d12_quant_cache.h"
 
         #include <cstdio>
         #include <cstring>
@@ -76,6 +77,50 @@ namespace {
 
 ggml_backend_buffer_type_t dev_buffer_type(ggml_backend_dev_t) {
     return &kHostBuft;
+}
+
+// #753 segment ops. Every tensor is F32 with rows of ne0 floats at one
+// stride (dims 1..3 flatten into rows), in a host buffer or none yet; B of
+// ADD/MUL may also be a D3D12_Weights tensor, one row or A's shape.
+bool uniform_rows(const ggml_tensor* t) {
+    return t->type == GGML_TYPE_F32 && t->nb[0] == sizeof(float) && t->nb[1] % sizeof(float) == 0 &&
+           (t->ne[2] == 1 || t->nb[2] == t->nb[1] * static_cast<std::size_t>(t->ne[1])) &&
+           (t->ne[3] == 1 || t->nb[3] == t->nb[2] * static_cast<std::size_t>(t->ne[2])) &&
+           (ggml_nrows(t) <= 1 || t->nb[1] >= static_cast<std::size_t>(t->ne[0]) * sizeof(float));
+}
+bool host_or_none(const ggml_tensor* t, bool weights_ok) {
+    const ggml_tensor* o = d3d12_tensor_owner(t);
+    if (!o->buffer)
+        return true;
+    if (weights_ok && o->buffer->buft == &kWeightsBuft)
+        return true;
+    return ggml_backend_buffer_is_host(o->buffer);
+}
+bool segment_supported(const ggml_tensor* op) {
+    if (!gpu().options.segment || !uniform_rows(op) || !host_or_none(op, false) || op->ne[0] <= 0 ||
+        ggml_nrows(op) > kD3d12MaxGroups ||
+        op->ne[0] > std::int64_t(kD3d12MaxGroups) * kD3d12AddThreads)
+        return false;
+    const ggml_tensor* a = op->src[0];
+    const ggml_tensor* b = op->src[1];
+    switch (op->op) {
+    case GGML_OP_RMS_NORM:
+        return ggml_are_same_shape(a, op) && uniform_rows(a) && host_or_none(a, false);
+    case GGML_OP_ADD:
+    case GGML_OP_MUL:
+        return b && ggml_are_same_shape(a, op) && uniform_rows(a) && host_or_none(a, false) &&
+               uniform_rows(b) && host_or_none(b, true) && b->ne[0] == a->ne[0] &&
+               (ggml_nrows(b) == 1 || ggml_are_same_shape(a, b));
+    case GGML_OP_GLU:
+        if (ggml_get_glu_op(op) != GGML_GLU_OP_SWIGLU || !uniform_rows(a) || !host_or_none(a, false))
+            return false;
+        if (b)
+            return ggml_are_same_shape(a, op) && ggml_are_same_shape(b, op) && uniform_rows(b) &&
+                   host_or_none(b, false);
+        return a->ne[0] == 2 * op->ne[0] && ggml_nrows(a) == ggml_nrows(op);
+    default:
+        return false;
+    }
 }
 
 bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
@@ -170,7 +215,13 @@ bool dev_supports_op(ggml_backend_dev_t, const ggml_tensor* op) {
         return d3d12_rope_supported(d);
     }
     case GGML_OP_ADD:
-        return gpu().options.bias_add && d3d12_add_supported(op, &kWeightsBuft, &kHostBuft);
+        if (gpu().options.bias_add && d3d12_add_supported(op, &kWeightsBuft, &kHostBuft))
+            return true;
+        return segment_supported(op);
+    case GGML_OP_RMS_NORM:
+    case GGML_OP_MUL:
+    case GGML_OP_GLU:
+        return segment_supported(op);
     default:
         return false;
     }

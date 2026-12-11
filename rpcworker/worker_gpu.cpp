@@ -73,6 +73,8 @@ std::recursive_mutex g_mu;
 std::map<char *, Placed> g_placed;
 std::set<char *> g_refused;                   // D3D12 can't run it: never retry
 
+bool g_segment = false;   // cfg segment=1: elementwise ops join the GPU runs (#753)
+long long g_seg_nodes = 0;
 long long g_tok = 0, g_gpu_matmuls = 0, g_cpu_nodes = 0, g_repacks = 0, g_restores = 0;
 size_t g_decommitted = 0;
 
@@ -261,9 +263,36 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     ggml_cgraph * run = ggml_new_graph_custom(gc, N, false);
     struct Out { ggml_tensor * t; void * data; ggml_backend_buffer_t buf; size_t off, n; };
     std::vector<Out> outs;
+    // #753 segment: a GPU node can read another GPU node of the same run through a
+    // view (reshape of q before q_norm). The view still points at the RPC-side bytes,
+    // which are stale until restore_outs copies the staged output home, so point it
+    // at the staged copy for the length of the run.
+    struct Fix { ggml_tensor * t; void * data; ggml_backend_buffer_t buf; };
+    std::vector<Fix> fixes;
+    auto redirect_srcs = [&](ggml_tensor * n) {
+        char * sb = (char *) ggml_backend_buffer_get_base(g_stage);
+        for (int j = 0; j < GGML_MAX_SRC && n->src[j]; j++) {
+            ggml_tensor * s = n->src[j];
+            if (s->buffer == g_stage) continue;
+            for (auto & o : outs) {
+                char * lo = (char *) o.data;
+                if ((char *) s->data >= lo && (char *) s->data + ggml_nbytes(s) <= lo + o.n) {
+                    fixes.push_back({ s, s->data, s->buffer });
+                    s->data = sb + o.off + ((char *) s->data - lo);
+                    s->buffer = g_stage;
+                    break;
+                }
+            }
+        }
+    };
+    auto undo_fixes = [&]() {
+        for (auto it = fixes.rbegin(); it != fixes.rend(); ++it) { it->t->data = it->data; it->t->buffer = it->buf; }
+        fixes.clear();
+    };
     size_t used = 0;
     int cur = -1;
     auto restore_outs = [&](bool copy) {
+        undo_fixes();
         if (outs.empty()) return;
         char * sb = (char *) ggml_backend_buffer_get_base(g_stage);
         for (auto & o : outs) {
@@ -285,7 +314,8 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
     p_setup += prof_now() - t0;
     for (int i = 0; i < N && st == GGML_STATUS_SUCCESS; i++) {
         ggml_tensor * n = ggml_graph_node(g, i);
-        if (ggml_is_empty(n) || n->op == GGML_OP_NONE) continue;
+        if (ggml_is_empty(n) || n->op == GGML_OP_NONE || n->op == GGML_OP_RESHAPE || n->op == GGML_OP_VIEW ||
+            n->op == GGML_OP_PERMUTE || n->op == GGML_OP_TRANSPOSE) continue;   // no compute: never split a run
         int b = 0;
         auto o = orig.find(n);
         if (o != orig.end()) {
@@ -298,6 +328,11 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
                 n->src[0] = src;
                 fprintf(stderr, "[xbox0] D3D12 refused placed '%s' at this shape -> source restored, CPU\n", src->name);
             }
+        } else if (g_segment && (n->op == GGML_OP_RMS_NORM || n->op == GGML_OP_MUL || n->op == GGML_OP_ADD ||
+                                 n->op == GGML_OP_GLU || n->op == GGML_OP_ROPE) &&
+                   ggml_backend_dev_supports_op(g_gpu_dev, n)) {
+            b = 1;
+            g_seg_nodes++;
         }
         const size_t nb = (ggml_nbytes(n) + 255) & ~size_t(255);
         if (cur != -1 && (b != cur || (b == 1 && used > 0 && used + nb > g_stage_cap))) st = flush();
@@ -305,6 +340,7 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         cur = b;
         if (b == 1) {
             if (!stage_reserve(used + nb)) { st = GGML_STATUS_ALLOC_FAILED; break; }
+            redirect_srcs(n);
             outs.push_back({ n, n->data, n->buffer, used, ggml_nbytes(n) });
             n->data = (char *) ggml_backend_buffer_get_base(g_stage) + used;
             n->buffer = g_stage;
@@ -329,8 +365,8 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
         p_gpu = p_cpu = p_setup = p_total = p_idle = 0; p_n = p_gpu_runs = p_cpu_runs = 0;
     }
     if (g_tok == 1 || g_tok % 64 == 0)
-        fprintf(stderr, "[xbox0] token=%lld gpu_matmuls=%lld cpu_nodes=%lld weights_on_gpu=%zu gpu_mib=%zu decommitted_mib=%zu restores=%lld\n",
-                g_tok, g_gpu_matmuls, g_cpu_nodes, g_placed.size(), g_gpu_bytes >> 20, g_decommitted >> 20, g_restores);
+        fprintf(stderr, "[xbox0] seg_nodes=%lld token=%lld gpu_matmuls=%lld cpu_nodes=%lld weights_on_gpu=%zu gpu_mib=%zu decommitted_mib=%zu restores=%lld\n",
+                g_seg_nodes, g_tok, g_gpu_matmuls, g_cpu_nodes, g_placed.size(), g_gpu_bytes >> 20, g_decommitted >> 20, g_restores);
     return st;
 }
 
@@ -381,6 +417,8 @@ ggml_backend_dev_t worker_gpu_device_init(int cpu_threads, size_t gpu_weights_mb
     g_wbuft     = ggml_d3d12_weights_buft();
     if (!g_host_buft || !g_wbuft) { err = "d3d12 buffer types unavailable"; return nullptr; }
     g_gpu_cap = gpu_weights_mb << 20;
+    { const char * e = getenv("XBOX0_SEGMENT"); g_segment = e && strcmp(e, "1") == 0; }
+    fprintf(stderr, "[xbox0] segment routing: %s\n", g_segment ? "on (needs d3d12-segment.txt=1)" : "off");
 
     g_dev = {};
     g_dev.iface = { dev_name, dev_desc, dev_mem, dev_type, dev_props, dev_init,

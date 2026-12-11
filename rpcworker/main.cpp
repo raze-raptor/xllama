@@ -33,7 +33,7 @@ using namespace Windows::UI::Core;
 
 static std::map<std::string, std::string> read_cfg(const std::wstring & path) {
     std::map<std::string, std::string> kv = {
-        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}, {"device", "cpu"}, {"d3d12_probe", "0"}, {"gpu_weights_mb", "3300"}, {"cpu_threadpool", "1"}, {"graph_cache_max", ""},
+        {"endpoint", "192.168.0.141:50052"}, {"budget_mb", "1024"}, {"allow", ""}, {"threads", "6"}, {"probe_mb", "0"}, {"device", "cpu"}, {"d3d12_probe", "0"}, {"gpu_weights_mb", "3300"}, {"cpu_threadpool", "1"}, {"graph_cache_max", ""}, {"segment", "0"},
         {"native_bench", ""}, {"native_ngl", "99"}, {"native_ctx", "4096"}, {"native_npredict", "128"}, {"native_reps", "3"}};
     std::ifstream f(path);
     for (std::string line; std::getline(f, line);) {
@@ -158,6 +158,7 @@ struct View : implements<View, IFrameworkView> {
         _putenv_s("GGML_RPC_MEM_BUDGET_MB", cfg["budget_mb"].c_str());
         _putenv_s("GGML_RPC_ALLOW", cfg["allow"].c_str());
         _putenv_s("XBOX0_CPU_THREADPOOL", cfg["cpu_threadpool"].c_str());
+        _putenv_s("XBOX0_SEGMENT", cfg["segment"].c_str());
     // Must match the client's GGML_RPC_GRAPH_CACHE_MAX (both ends clear at the same count).
     if (!cfg["graph_cache_max"].empty()) _putenv_s("GGML_RPC_GRAPH_CACHE_MAX", cfg["graph_cache_max"].c_str());
         fprintf(stderr, "[rpcworker] start endpoint=%s budget_mb=%s allow=%s threads=%s rpc_proto=%d.%d.%d ggml=%s\n",

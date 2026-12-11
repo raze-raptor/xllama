@@ -5,14 +5,14 @@ Log: append dated lines under "Progress log". [x] done, [~] in progress, [!] blo
 
 ## P0 foundation
 - [x] Merge origin/main 8457e8a5 on branch xboxai/upstream-merge-2026-12-11 (clean merge; rpcworker 0.1.0.15 builds)
-- [ ] #1205 working-set / DXGI double-count audit against our 4500 MiB worker measurements
+- [x] #1205 audit: our budget numbers use only WorkingSetSize (portal resourcemanager); D3D12 DEFAULT-heap weights are inside it and placed RPC source pages are decommitted, so no double count. Earlier 4.38/4.58 GB figures stand.
 - [ ] GPU submit/wait latency, bandwidth, fences, per-op timing (reuse #1138 submission counters)
 - [ ] Reuse upstream segment gate (#1144) and tensor census (#1189)
 
 ## P1 Xbox speed
-- [ ] LFM2 2.6B / LFM3 1.7B benchmark
+- [!] LFM2 2.6B / LFM3 1.7B benchmark: not on console; stock 1.12 lacks catalogue entry and Xbox storage full (30.5 GB of models in stock LocalState, incl. two 3.8 GB 9B IQ3 variants). Native-bench mode in worker also blocked on storage. Needs approval to delete a model.
 - [ ] GPU-resident layers (needs host-visible RPC buffers)
-- [ ] RMSNorm/ADD/MUL/SwiGLU/RoPE GPU kernels, fusion, command-list reuse
+- [~] RMSNorm/ADD/MUL/SwiGLU GPU kernels (#753 segment, d3d12-segment.txt; worker cfg segment=1), range-tracked UAV barriers, in-batch GPU quantize; worker 0.1.0.16 deployed, measuring
 - [ ] Q3_K/Q4_K, MoE expert kernels; prefill/microbatch
 - [ ] DeltaNet / short-conv HLSL; newer llama.cpp
 
@@ -25,5 +25,9 @@ Log: append dated lines under "Progress log". [x] done, [~] in progress, [!] blo
 ## Needs explicit user approval (not done)
 push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock models on Xbox; upgrading stock xllama package.
 
+## Rejected experiments
+- LM head on Bastion (`-ot output\.weight=CPU`, spark-4B RPC): 2.88 tok/s median (3 reps) vs 14.05 baseline. Bastion CPU reading the 357 MB Q8_0 head per token is far slower than shipping logits. Evidence: evidence/2026-12-11-campaign/lmhead.log, results/rpc-spark-x26-4b-q4km.gguf-d3d12-lmhead-bastion.json.
+
 ## Progress log
 - 2026-12-11: upstream merge clean, rpcworker builds.
+- 2026-12-11: LM-head-on-Bastion rejected (2.88 tok/s). Segment kernels written + worker 0.1.0.16 deployed.
