@@ -1,0 +1,36 @@
+1 {'prefill_tps': 31.3, 'ttft_s': 22.476, 'decode_tps': 5.19, 'predicted_n': 256, 'prompt_n': 703}
+[xbox0] prof graphs=64 ms/graph: total=340.5 gpu=113.0 cpu=22.7 setup=6.0 other=198.8 idle_between=642.8 gpu_runs=140.1 cpu_runs=95.2
+[xbox0] prof graphs=64 ms/graph: total=56.8 gpu=21.0 cpu=8.8 setup=0.2 other=26.8 idle_between=189.5 gpu_runs=141.0 cpu_runs=96.0
+[xbox0] prof graphs=64 ms/graph: total=38.7 gpu=20.9 cpu=8.9 setup=0.2 other=8.7 idle_between=148.7 gpu_runs=141.0 cpu_runs=96.0
+[xbox0] prof graphs=64 ms/graph: total=35.7 gpu=20.9 cpu=6.2 setup=0.2 other=8.5 idle_between=130.3 gpu_runs=141.0 cpu_runs=96.0
+[xbox0] cpu op ARGSORT a=f32[256,1,1] b=-[0,0,0] cont=1,-1 x1124
+[xbox0] cpu op CLAMP a=f32[1,1,1] b=-[0,0,0] cont=1,-1 x1124
+[xbox0] cpu op CONT a=f32[256,16,1] b=-[0,0,0] cont=0,-1 x306
+[xbox0] cpu op CPY a=f32[128,128,32] b=f32[524288,1,1] cont=1,1 x833
+[xbox0] cpu op CPY a=f32[3,8192,1] b=f32[24576,1,1] cont=0,1 x833
+[xbox0] cpu op DIV a=f32[8,1,1] b=f32[1,1,1] cont=1,1 x1124
+[xbox0] cpu op FILL a=f32[24576,1,1] b=-[0,0,0] cont=1,-1 x8
+[xbox0] cpu op FILL a=f32[524288,1,1] b=-[0,0,0] cont=1,-1 x8
+[xbox0] cpu op GET_ROWS a=f32[1,256,1] b=i32[8,1,1] cont=1,1 x1124
+[xbox0] cpu op GET_ROWS a=f32[2048,1,1] b=i32[1,1,1] cont=1,1 x204
+[xbox0] cpu op GET_ROWS a=f32[2048,191,1] b=i32[1,1,1] cont=1,1 x2
+[xbox0] cpu op GET_ROWS a=f32[24576,4,1] b=i32[1,1,1] cont=1,1 x833
+[xbox0] cpu op GET_ROWS a=f32[524288,4,1] b=i32[1,1,1] cont=1,1 x833
+[xbox0] cpu op MUL_MAT a=f32[2048,1,1] b=f32[2048,1,1] cont=1,1 x1124
+[xbox0] cpu op MUL_MAT a=f32[2048,256,1] b=f32[2048,1,1] cont=1,1 x1124
+[xbox0] cpu op MUL_MAT a=f32[2048,32,1] b=f32[2048,1,1] cont=1,1 x1634
+[xbox0] cpu op ROPE a=f32[256,16,1] b=i32[4,1,1] cont=1,1 x306
+[xbox0] cpu op ROPE a=f32[256,2,1] b=i32[4,1,1] cont=1,1 x306
+[xbox0] cpu op SCALE a=f32[128,16,1] b=-[0,0,0] cont=1,-1 x1634
+[xbox0] cpu op SILU a=f32[128,32,1] b=-[0,0,0] cont=1,-1 x817
+[xbox0] cpu op SILU a=f32[8192,1,1] b=-[0,0,0] cont=1,-1 x817
+[xbox0] cpu op SOFTPLUS a=f32[32,1,1] b=-[0,0,0] cont=1,-1 x817
+[xbox0] cpu op SOFT_MAX a=f32[256,1,1] b=-[0,0,0] cont=1,-1 x1124
+[xbox0] cpu op SSM_CONV a=f32[4,8192,1] b=f32[4,8192,1] cont=1,1 x817
+[xbox0] cpu op SUM_ROWS a=f32[8,1,1] b=-[0,0,0] cont=1,-1 x1124
+[xbox0] prof graphs=64 ms/graph: total=162.3 gpu=115.3 cpu=17.9 setup=0.2 other=28.9 idle_between=425.4 gpu_runs=140.4 cpu_runs=95.5
+[xbox0] prof graphs=64 ms/graph: total=34.3 gpu=20.8 cpu=10.8 setup=0.2 other=2.5 idle_between=169.6 gpu_runs=141.0 cpu_runs=96.0
+[xbox0] prof graphs=64 ms/graph: total=35.4 gpu=20.8 cpu=13.6 setup=0.2 other=0.9 idle_between=142.5 gpu_runs=141.0 cpu_runs=96.1
+[xbox0] prof graphs=64 ms/graph: total=29.8 gpu=20.6 cpu=8.2 setup=0.2 other=0.8 idle_between=130.4 gpu_runs=141.0 cpu_runs=96.4
+
+[exited with code 0]

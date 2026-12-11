@@ -1,0 +1,17 @@
+qwen36-35b-a3b-iq3xxs.gguf d3d12 load 198.3 True
+Traceback (most recent call last):
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\rpcperf.py", line 26, in <module>
+    d=req(b); t=d.get("timings",{})
+      ^^^^^^
+  File "C:\Users\matt\Projects\xllama-rpc\docs\research\distributed\evidence\2026-12-10-xbox-perf\rpcperf.py", line 14, in req
+    return json.loads(r.stdout)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

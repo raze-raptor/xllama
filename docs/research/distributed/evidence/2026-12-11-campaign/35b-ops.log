@@ -1,0 +1,4 @@
+qwen36-35b-a3b-iq3xxs.gguf d3d12 load 174.5 True
+0 {'prefill_tps': 19.1, 'ttft_s': 36.773, 'decode_tps': 4.26, 'predicted_n': 256, 'prompt_n': 703}
+1 {'prefill_tps': 31.3, 'ttft_s': 22.476, 'decode_tps': 5.19, 'predicted_n': 256, 'prompt_n': 703}
+median decode 5.19 worker WS 4403.2890625
