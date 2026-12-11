@@ -29,6 +29,10 @@ Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 befor
 
 For this model half of each token is the RPC round trip (GPU 10.5 ms, idle 11.7 ms), so native execution is the next big win, not more kernels.
 
+## Prefix reuse (agent-style requests)
+
+Same 750-token system prompt, a new 15-token question each time, `cache_prompt: true`: time to first token 17.9 s -> **2.9 s**, decode unchanged (18.6). The 15-token tail still costs 2.9 s because multi-token batches skip the GPU attention kernel; GPU attention for batches is the next kernel to write. Script: `2026-12-10-xbox-perf/prefixperf.py`.
+
 ## What was built (all opt-in, defaults unchanged)
 
 - d3d12 backend "segment" ops (#753 knob `d3d12-segment.txt`): HLSL kernels for RMS_NORM, ADD/MUL with broadcast, SWIGLU/GEGLU, split-KV FLASH_ATTN_EXT decode (F16 K/V read in place), SET_ROWS F32->F16. Range-tracked UAV barriers. Matmul inputs written earlier in the same batch are quantized on the GPU instead of forcing a CPU flush.

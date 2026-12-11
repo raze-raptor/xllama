@@ -1,0 +1,51 @@
+{
+ "ngl": "99",
+ "xcfg": "graph_cache_max=32;segment=0",
+ "xgpu_mb": "3300",
+ "gguf": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+ "mode": "d3d12",
+ "tag": "noseg026",
+ "extra": "",
+ "runs": [
+  {
+   "warmup": true,
+   "prompt_n": 624,
+   "prefill_tps": 196.2,
+   "ttft_s": 3.18,
+   "predicted_n": 128,
+   "decode_tps": 39.49,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 195.6,
+   "ttft_s": 3.191,
+   "predicted_n": 128,
+   "decode_tps": 39.28,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 198.4,
+   "ttft_s": 3.145,
+   "predicted_n": 128,
+   "decode_tps": 39.13,
+   "text_head": "Certainly! Here is a detailed weather report based on the provided station records:\n\n---\n\n**Weather "
+  },
+  {
+   "warmup": false,
+   "prompt_n": 624,
+   "prefill_tps": 199.2,
+   "ttft_s": 3.132,
+   "predicted_n": 128,
+   "decode_tps": 39.08,
+   "text_head": "**Weather Report: Comprehensive Analysis of the 27 Stations**\n\nThe following weather report synthesi"
+  }
+ ],
+ "load_s": 29.6,
+ "peak_ws_mib": 915.56640625,
+ "decode_median": 39.13,
+ "worker_log_tail": ""
+}
