@@ -1,0 +1,35 @@
+{
+ "reason": {
+  "same_twice": true,
+  "out": {
+   "c": "155",
+   "r": "We need answer just number. Need compute duration from 14:35 to 17:10. 14:35 to 17:35 is 3 hours =180 min, minus 25 min =155 min. Or 17:10 -14:35 = 2h35 =155. Need answer just number.",
+   "t": null
+  }
+ },
+ "code": {
+  "same_twice": true,
+  "out": {
+   "c": "def is_prime(n):\n    if n < ",
+   "r": "We need answer only code. Need write Python function is_prime(n). Need decide constraints? \"Only code.\" likely provide function. Need maybe handle n integer. Need efficient. Could include docstring? Only code. Need no explanation. Need decide implementation.\n\nWe need produce Python function is_prime(n). Could be simple:\n\ndef is_prime(n):\n    if n < ",
+   "t": null
+  }
+ },
+ "tool": {
+  "same_twice": false,
+  "out": {
+   "c": "",
+   "r": "The user is asking about the weather in Leeds. I have a get_weather tool that takes a city parameter. Let me call it with \"Leeds\".",
+   "t": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"Leeds\"}",
+      "name": "get_weather"
+     },
+     "id": "AHGjmZ7qQJPADvSxnKQDBccXXu2d928e",
+     "type": "function"
+    }
+   ]
+  }
+ }
+}

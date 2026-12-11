@@ -50,3 +50,6 @@ push; Citadel benchmark; >1 GB copies to Bastion (91% full); deleting stock mode
 - 2026-12-11: GPU flash attention generalised to n_q <= 32 (0.1.0.27+): decode parity 54/64 unchanged; suffix speed unchanged then (checkpoint cost dominated), retest speculation later.
 - 2026-12-11: ngram retest with -ctxcp 0 and n_q<=32 GPU attention: 14.59 tok/s (31% acceptance) vs 18.67: still rejected; a 4-8 token verify batch costs ~3 decode steps over RPC.
 - 2026-12-11: 14B distributed -ctxcp 0: decode 3.27, prefill ~21.5 (unchanged vs 3.23 / ~20.6): checkpoint cost is model-specific (spark has SWA/hybrid state; qwen3-14B full attention). Still Bastion-bound.
+- 2026-12-11: Q8_0 aligned loads (0.1.0.30): 18.67 -> 19.31 tok/s, prefill 54.1 (-ctxcp 0), parity 54. Re-profile per token: Q4_K 9.5 ms (~156 GB/s, near peak), attention 7.7, Q6_K 5.1, Q8_0 2.6, LM head 2.2; GPU ~29.4 ms.
+- 2026-12-11: attention 64-cell chunks x 4 threads/cell: 19.31 (no change), reverted. Q6_K 212-byte repack skipped: <=1 ms/token for upload/readback/get_rows/emulation changes.
+- 2026-12-11: stable 0.1.0.32 (128-cell attention + Q8_0 aligned loads), -ctxcp 0: 19.35 tok/s; reasoning/code pass; tool call identical to CPU (correct.py 'False' = same_twice, tool-call ids are random even on CPU).

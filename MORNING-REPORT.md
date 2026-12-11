@@ -14,9 +14,11 @@ All numbers are measured (3 reps after a warmup, median, temp 0, ~760-token prom
 | + GPU flash attention, KV cache in GPU-visible memory (0.1.0.21) | 17.26 | 43.6 |
 | + GPU SET_ROWS, in-place outputs (0.1.0.22) | 17.75 | 45.1 |
 | Stable build 0.1.0.25 | 17.70 | 45.0 |
-| **+ 128-cell attention chunks (0.1.0.26, final)** | **18.83** | **45.0** |
+| + 128-cell attention chunks (0.1.0.26) | 18.83 | 45.0 |
+| + `-ctxcp 0` on the server | 18.67 | 52.7 |
+| **+ Q8_0 aligned loads (0.1.0.32, final)** | **19.31** | **54.1** |
 
-+34% decode; prefill +29% with `-ctxcp 0` (40.8 -> 52.7). Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 38% faster than stock for this model.
++37% decode, +33% prefill (40.8 -> 54.1). Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 41% faster than stock for this model.
 Correctness: greedy tokens match the CPU-only worker until step 54 through 0.1.0.25 and step 50 with the final attention kernel (yesterday's accepted build: 50); divergence is accumulation order. Reasoning (155), coding (valid is_prime) and the tool call match the CPU on the final build.
 
 Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 before). It is limited by Bastion: measured read bandwidth 21.5 GB/s, and Bastion's ~4.6 GB share of weights (*estimate*) caps it at ~4.6 tok/s whatever the Xbox does.
@@ -90,5 +92,5 @@ Attention after the 128-cell change was not re-profiled per dispatch. Next lever
 
 ## State left behind
 
-- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.29 installed with the fast config above, stopped so stock has the console.
+- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.32 installed with the fast config above, stopped so stock has the console.
 - No 32K tests, no Citadel access, no purchases, no credentials written anywhere.
