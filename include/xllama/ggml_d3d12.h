@@ -58,8 +58,9 @@ bool d3d12_weight_type_supported(ggml_type t);
 inline constexpr unsigned kD3d12OptionalMmvQ5K = 1u << 0;
 inline constexpr unsigned kD3d12OptionalMmvIq4Xs = 1u << 1;
 inline constexpr unsigned kD3d12OptionalMmvIq3Xxs = 1u << 2;
+inline constexpr unsigned kD3d12OptionalMmvQ80 = 1u << 3;
 inline constexpr unsigned kD3d12OptionalMmvAll =
-    kD3d12OptionalMmvQ5K | kD3d12OptionalMmvIq4Xs | kD3d12OptionalMmvIq3Xxs;
+    kD3d12OptionalMmvQ5K | kD3d12OptionalMmvIq4Xs | kD3d12OptionalMmvIq3Xxs | kD3d12OptionalMmvQ80;
 
 inline unsigned d3d12_optional_mmv_bit(ggml_type t) {
     switch (t) {
@@ -69,6 +70,8 @@ inline unsigned d3d12_optional_mmv_bit(ggml_type t) {
         return kD3d12OptionalMmvIq4Xs;
     case GGML_TYPE_IQ3_XXS:
         return kD3d12OptionalMmvIq3Xxs;
+    case GGML_TYPE_Q8_0:
+        return kD3d12OptionalMmvQ80;
     default:
         return 0;
     }

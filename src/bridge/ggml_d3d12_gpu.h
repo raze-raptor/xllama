@@ -43,7 +43,8 @@ enum Pso {
     kPsoQ5K = 3,
     kPsoIq4Xs = 4,
     kPsoIq3Xxs = 5,
-    kPsoCount = 6
+    kPsoQ80 = 6,
+    kPsoCount = 7
 };
 
 inline int pso_for(ggml_type t) {
@@ -60,6 +61,8 @@ inline int pso_for(ggml_type t) {
         return kPsoIq4Xs;
     case GGML_TYPE_IQ3_XXS:
         return kPsoIq3Xxs;
+    case GGML_TYPE_Q8_0:
+        return kPsoQ80;
     default:
         return -1;
     }
@@ -106,6 +109,12 @@ struct Gpu : d3d12c::CommandContext {
         ComPtr<ID3D12PipelineState> pso_add_bias; // F32 bias ADD
         ComPtr<ID3D12PipelineState> pso_rope;     // F32 ROPE
         ComPtr<ID3D12PipelineState> pso_quant[2]; // [0] q8_0, [1] q8_K (ADR 0017)
+        ComPtr<ID3D12PipelineState> pso_rms_norm; // #753 segment
+        ComPtr<ID3D12PipelineState> pso_binary;   // #753 segment ADD/MUL
+        ComPtr<ID3D12PipelineState> pso_swiglu;   // #753 segment GLU
+        ComPtr<ID3D12PipelineState> pso_flash_attn; // #753 segment FLASH_ATTN_EXT decode (optional)
+        ComPtr<ID3D12PipelineState> pso_set_rows;   // #753 segment SET_ROWS F32->F16 (optional)
+        bool root_has_u2 = false;                 // five-parameter root (ROPE table / segment B)
     } pipelines;
 
     // GPU timestamps: one pair around each submission, and with
