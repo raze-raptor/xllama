@@ -1,0 +1,6 @@
+spark-x26-4b-q4km.gguf d3d12 load 111.5 True
+0 {'prefill_tps': 45.2, 'ttft_s': 16.808, 'decode_tps': 18.74, 'predicted_n': 128, 'prompt_n': 760}
+1 {'prefill_tps': 45.1, 'ttft_s': 16.85, 'decode_tps': 18.9, 'predicted_n': 128, 'prompt_n': 760}
+2 {'prefill_tps': 44.9, 'ttft_s': 16.916, 'decode_tps': 18.65, 'predicted_n': 128, 'prompt_n': 760}
+3 {'prefill_tps': 44.6, 'ttft_s': 17.01, 'decode_tps': 18.83, 'predicted_n': 128, 'prompt_n': 759}
+median decode 18.83 worker WS 3354.453125

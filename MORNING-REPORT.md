@@ -13,10 +13,11 @@ All numbers are measured (3 reps after a warmup, median, temp 0, ~760-token prom
 | + GPU GEGLU (0.1.0.19) | 15.48 | 43.1 |
 | + GPU flash attention, KV cache in GPU-visible memory (0.1.0.21) | 17.26 | 43.6 |
 | + GPU SET_ROWS, in-place outputs (0.1.0.22) | 17.75 | 45.1 |
-| **Stable build 0.1.0.25** | **17.70** | **45.0** |
+| Stable build 0.1.0.25 | 17.70 | 45.0 |
+| **+ 128-cell attention chunks (0.1.0.26, final)** | **18.83** | **45.0** |
 
-+26% decode, +10% prefill. Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 30% faster than stock for this model.
-Correctness: greedy tokens match the CPU-only worker for 54/64 steps at every stage (before: 50/64). Reasoning (155) and tool call identical to the CPU.
++34% decode, +10% prefill. Spark-4B native on stock xllama was 13.65 tok/s, so the worker path is now 38% faster than stock for this model.
+Correctness: greedy tokens match the CPU-only worker until step 54 through 0.1.0.25 and step 50 with the final attention kernel (yesterday's accepted build: 50); divergence is accumulation order. Reasoning (155), coding (valid is_prime) and the tool call match the CPU on the final build.
 
 Distributed qwen3-14B (18 layers on the Xbox): 3.23 tok/s, unchanged (3.21 before). It is limited by Bastion: measured read bandwidth 21.5 GB/s, and Bastion's ~4.6 GB share of weights (*estimate*) caps it at ~4.6 tok/s whatever the Xbox does.
 
@@ -37,6 +38,7 @@ Fastest worker config: rpcworker.cfg `graph_cache_max=32; segment=1; kv_gpu_max_
 | Backend sampling `-bs` (again) | 12.04 tok/s: full-vocab ARGSORT + LOG on the worker CPU |
 | First single-pass GPU attention kernel | 9.81 tok/s (rewritten as split-KV) |
 | GQA-grouped attention kernel | 0.343 vs 0.305 ms/call, slower: attention is latency-bound, not bandwidth-bound |
+| GQA-grouped kernel lesson applied: 128-cell chunks, two threads per cell (more groups, shorter serial loops) gave +6% |  |
 | GPU RoPE alone | 17.31, noise (kept on: needed for the single run per layer) |
 
 ## Where the time goes now (spark-4B, per token, ~56 ms)
@@ -67,5 +69,5 @@ Next levers, in order: attention latency (more groups per head, parallel softmax
 
 ## State left behind
 
-- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.25 installed with the fast config above, stopped so stock has the console.
+- Stock xllama 1.12.0.2849 untouched and running (/health ok after the benchmarks). Worker 0.1.0.26 installed with the fast config above, stopped so stock has the console.
 - No 32K tests, no Citadel access, no purchases, no credentials written anywhere.

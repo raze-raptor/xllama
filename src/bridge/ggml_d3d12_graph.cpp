@@ -773,7 +773,7 @@ ggml_status backend_graph_compute(ggml_backend_t, ggml_cgraph* cgraph) {
             const std::uint32_t n_kv = static_cast<std::uint32_t>(k->ne[1]);
             const std::size_t q_bytes = std::size_t(D) * heads * sizeof(float);
             const std::size_t m_bytes = (std::size_t(n_kv) * 2 + 3) & ~std::size_t(3);
-            const std::uint32_t nchunk = (n_kv + 255) / 256;
+            const std::uint32_t nchunk = (n_kv + 127) / 128; // cells per chunk in the kernel
             const std::size_t blk_bytes = (64 + q_bytes + m_bytes + 255) & ~std::size_t(255);
             const std::size_t part_bytes =
                 (std::size_t(heads) * nchunk * (2 + D) * sizeof(float) + 255) & ~std::size_t(255);

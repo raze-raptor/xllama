@@ -1,7 +1,7 @@
 // ggml backend d3d12 (segment, #753): FLASH_ATTN_EXT for one query token
 // (decode), split-KV ("flash decoding"). F16 K/V read in place from a
 // host-visible buffer, F32 Q and output.
-// pass 0: group (head, chunk of 256 cells). Thread j scores cell j (K row read
+// pass 0: group (head, chunk of 128 cells). Two threads score each cell (K row read
 //   16 bytes at a time, Q in groupshared), then the chunk's max m, sum l and
 //   unnormalised P*V o[D] go to the partials buffer (u0).
 // pass 1: group = head; thread d merges the chunks of dim d into Y (u0).
@@ -56,20 +56,28 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
     const uint kvh = head / gqa;
     if (tid < D) qs[tid] = asfloat(S.Load(64 + (head * D + tid) * 4));
     GroupMemoryBarrierWithGroupSync();
-    const uint j = chunk * NUM_THREADS + tid;
-    float s = -3.402823466e+38f;
+    // C = NUM_THREADS / 2 cells per chunk; two threads (halves of D) score each cell.
+    const uint C = NUM_THREADS / 2;
+    const uint c = tid % C, half = tid / C;
+    const uint j = chunk * C + c;
+    float part_dot = 0.0f;
     if (j < n_kv) {
         const uint kb = kvh * k_nb2 + j * k_nb1;
-        float dot = 0.0f;
-        for (uint d = 0; d < D; d += 8) {
+        const uint d_lo = half * (D / 2), d_hi = d_lo + D / 2;
+        for (uint d = d_lo; d < d_hi; d += 8) {
             const uint4 w = K.Load4(kb + d * 2);
-            dot += qs[d + 0] * f16tof32(w.x & 0xffffu) + qs[d + 1] * f16tof32(w.x >> 16) +
-                   qs[d + 2] * f16tof32(w.y & 0xffffu) + qs[d + 3] * f16tof32(w.y >> 16) +
-                   qs[d + 4] * f16tof32(w.z & 0xffffu) + qs[d + 5] * f16tof32(w.z >> 16) +
-                   qs[d + 6] * f16tof32(w.w & 0xffffu) + qs[d + 7] * f16tof32(w.w >> 16);
+            part_dot += qs[d + 0] * f16tof32(w.x & 0xffffu) + qs[d + 1] * f16tof32(w.x >> 16) +
+                        qs[d + 2] * f16tof32(w.y & 0xffffu) + qs[d + 3] * f16tof32(w.y >> 16) +
+                        qs[d + 4] * f16tof32(w.z & 0xffffu) + qs[d + 5] * f16tof32(w.z >> 16) +
+                        qs[d + 6] * f16tof32(w.w & 0xffffu) + qs[d + 7] * f16tof32(w.w >> 16);
         }
+    }
+    ps[tid] = part_dot;
+    GroupMemoryBarrierWithGroupSync();
+    float s = -3.402823466e+38f;
+    if (tid < C && j < n_kv) {
         const uint mw = S.Load(m_off + ((j * 2) & ~3u));
-        s = dot * scale + f16tof32(((j * 2) & 2u) ? (mw >> 16) : (mw & 0xffffu));
+        s = (ps[tid] + ps[tid + C]) * scale + f16tof32(((j * 2) & 2u) ? (mw >> 16) : (mw & 0xffffu));
     }
     red[tid] = s;
     GroupMemoryBarrierWithGroupSync();
@@ -79,7 +87,7 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
     }
     const float m = red[0];
     GroupMemoryBarrierWithGroupSync();
-    const float p = (j < n_kv && m > -3.0e+38f) ? exp(s - m) : 0.0f;
+    const float p = (tid < C && j < n_kv && m > -3.0e+38f) ? exp(s - m) : 0.0f;
     ps[tid] = p;
     red[tid] = p;
     GroupMemoryBarrierWithGroupSync();
@@ -90,10 +98,10 @@ void CSMain(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
     const float l = red[0];
     // P * V over this chunk: thread t owns dim t % D, cells t / D, + parts, ...
     const uint d0 = tid % D, part = tid / D, parts = NUM_THREADS / D;
-    const uint cells = min(NUM_THREADS, n_kv - chunk * NUM_THREADS);
+    const uint cells = min(C, n_kv - chunk * C);
     float o = 0.0f;
-    for (uint c = part; c < cells; c += parts)
-        o += ps[c] * hv(kvh * v_nb2 + (chunk * NUM_THREADS + c) * v_nb1 + d0 * 2);
+    for (uint cc = part; cc < cells; cc += parts)
+        o += ps[cc] * hv(kvh * v_nb2 + (chunk * C + cc) * v_nb1 + d0 * 2);
     GroupMemoryBarrierWithGroupSync();
     red[tid] = o;
     GroupMemoryBarrierWithGroupSync();
