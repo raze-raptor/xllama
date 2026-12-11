@@ -66,6 +66,15 @@ uint xld32(uint a) {
     return (lo >> 16) | (X.Load(b + 4u) << 16);
 }
 
+// 16 bytes at a 2-byte-aligned address: one Load4 plus one dword, funnel-shifted
+// (2 loads instead of up to 8 for ld32 x4).
+uint4 fun4(uint4 w, uint e, bool odd) {
+    return odd ? uint4((w.x >> 16) | (w.y << 16), (w.y >> 16) | (w.z << 16),
+                       (w.z >> 16) | (w.w << 16), (w.w >> 16) | (e << 16)) : w;
+}
+uint4 ld128(uint a) { const uint b = a & ~3u; return fun4(W.Load4(b), W.Load(b + 16u), (a & 2u) != 0u); }
+uint4 xld128(uint a) { const uint b = a & ~3u; return fun4(X.Load4(b), X.Load(b + 16u), (a & 2u) != 0u); }
+
 uint xld16(uint a) {
     const uint v = X.Load(a & ~3u);
     return (a & 2u) != 0u ? (v >> 16) : (v & 0xffffu);
