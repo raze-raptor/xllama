@@ -18,6 +18,7 @@
     #endif
     #include "chat-history.h"
     #include "inference-bridge.h"
+    #include "xllama/api_delete.h"
     #include "xllama/app_settings.h"
     #include "xllama/cancel_policy.h"
     #include "xllama/chat_prompt.h"
@@ -304,6 +305,16 @@ inline void prepare_pad_text_box(winrt::Windows::UI::Xaml::Controls::TextBox con
                 caret_to_end(b);
         });
 }
+
+    #ifndef XLLAMA_STORE_SKU
+// The LAN API token actions (#1195): Settings' Make a token / Remove token and
+// the autopilot api_token op call these, so a scripted check runs the same code
+// as the buttons. Each writes or removes LocalState\api-token.txt, applies it
+// to the listener (api::reload_token), and returns false with the reason in
+// |why| when nothing changed. The token itself is never logged.
+bool make_api_token(std::wstring& why);
+bool remove_api_token(std::wstring& why);
+    #endif
 
 } // namespace xllama
 

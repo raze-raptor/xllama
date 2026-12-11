@@ -89,6 +89,7 @@ add_executable(xllama-tests
     test_api_policy.cpp
     test_api_sampling.cpp
     test_http_framing.cpp
+    test_api_auth.cpp
     test_api_origin.cpp
     test_api_route.cpp
     test_sse.cpp
@@ -133,6 +134,7 @@ add_executable(xllama-tests
     test_api_request_fields.cpp
     test_reasoning_budget.cpp
     test_reasoning_control.cpp
+    test_response_format.cpp
     test_session_residency.cpp
     test_llama_patches.cpp
     test_thinking_split.cpp
@@ -189,6 +191,22 @@ target_compile_definitions(xllama-tests PRIVATE
     XLLAMA_TEST_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
 
 add_test(NAME xllama-tests COMMAND xllama-tests)
+
+# The host xllama library is the Developer Mode edition. The Store SKU omits
+# tok/s from format_model_choice_label; compile that translation unit again
+# with XLLAMA_STORE_SKU so the host suite covers both labels. The extra object
+# defines the four model_recommendation symbols, so the archive member is not
+# pulled in.
+add_executable(xllama-tests-store-sku
+    test_main.cpp
+    test_model_recommendation.cpp
+    "${PROJECT_SOURCE_DIR}/src/bridge/model_recommendation.cpp")
+target_link_libraries(xllama-tests-store-sku PRIVATE xllama doctest::doctest)
+target_compile_definitions(xllama-tests-store-sku PRIVATE
+    XLLAMA_STORE_SKU=1
+    MANIFEST_JSON_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../uwp/models/manifest.json")
+target_compile_options(xllama-tests-store-sku PRIVATE ${XLLAMA_WARNING_FLAGS})
+add_test(NAME xllama-tests-store-sku COMMAND xllama-tests-store-sku)
 
 # Inject scripted llama_decode results only into this Linux executable.
 add_executable(test-decode-faults test_main.cpp test_decode_faults.cpp)

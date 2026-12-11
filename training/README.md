@@ -96,6 +96,57 @@ and degrade the whole machine:
 bg ./build/linux-test/bin/xllama-cli --train-job training/jobs/smollm2-360m-marker-partialft.json
 ```
 
+## Tool-calling samples
+
+`xllama-cli -m <model.gguf> --render-train-samples <samples.jsonl>` writes, for
+each sample (OpenAI `messages` with `tool_calls` and tool results, `tools`,
+ending on the assistant turn to learn), the request prompt exactly as a tool
+proposal renders it, the target turn, the token ids and `n_prompt`, the
+number of those ids that are the prompt's (`include/xllama/train_render.h`).
+The template and tokenizer are the GGUF's own, so a trainer that masks the
+first `n_prompt` ids learns on what the console serves, not on a Python
+re-render of it (#1173).
+
+A job with `"dataset_format": "tool_samples"` (`lora_peft`, host) runs that
+render itself and trains on it:
+
+- `SERVED_GGUF=<file>` names the GGUF the console serves, whose template and
+  tokenizer render the samples;
+- `base_revision` and `base_subfolder` pin the HF weights that GGUF was made
+  from (`BASE_DIR=<dir>` points at a local copy instead of the cache);
+- `train_lora.py --rendered` masks the prompt ids out of the loss and runs
+  `lora.epochs` passes on `lora.target_modules`, with `holdout_fraction`,
+  `early_stop_patience` and `min_heldout_loss_decrease` read on a held-out
+  share chosen by each sample's token ids (`metrics.json`);
+- every `lora.checkpoint_steps` optimizer steps, and after each held-out
+  reading, `adapter/trainer_state/checkpoint-<step>/` keeps the adapter, the
+  optimizer, the scheduler, the RNG state and the held-out tracker (best
+  epoch, patience). `RESUME=1` continues an interrupted run from its last
+  complete checkpoint, on the same batches. The trainer refuses a resume
+  whose data or settings differ from the run's (`adapter/run.json`), and a
+  fresh start over an unfinished run. A checkpoint cut short has no
+  `trainer_state.json`; it is skipped and removed. The adapter exported is the
+  best epoch's (`adapter/best/`), not the last one's;
+- `merge: false` exports the adapter only, as
+  `trained/<name>/adapter.gguf` with a provenance on `base_id`, the catalogue
+  model it loads on (#1076).
+
+```bash
+SERVED_GGUF=…/LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf \
+  ./training/host/run_job.sh training/jobs/lfm25-1.2b-tools-it.json
+```
+
+That job's adapter was measured on the console against the bare
+`lfm25-1.2b-instruct` and ruled out: no gain beyond noise on Italian tool
+calls, and abstention broken with no tools
+([receipts](../bench/results/2026-12-09-lfm25-tools-it-lora/README.md)).
+
+A second run, `training/jobs/lfm25-1.2b-tools-it2.json`, added replies after a
+tool result and plain-chat abstention. It fixed both weak points and gained
+beyond noise on every suite, but it was not adopted: it pulls requests toward the
+tools its gold calls used, and eight cases broke systematically
+([receipts](../bench/results/2026-12-09-lfm25-tools-it2-lora/README.md)).
+
 ## Stages
 
 | Stage          | Host status                                                                                 |
@@ -153,7 +204,11 @@ outside the operator's manifest override.
 catalogue GGUF's Hugging Face weights goes to `trained\<id>\adapter.gguf` with
 `provenance.json` from `host/trained_provenance.py model --adapter --base-id
 <catalogue id>` and `.complete`; the app loads it on the downloaded base. The
-`lora-rt` gate does this with `jobs/qwen25-coder-0.5b-marker.json`. Put
+`lora-rt` gate does this with `jobs/qwen25-coder-0.5b-marker.json`, through
+`scripts/console-install-adapter.sh install <dir>` (`<dir>` holds
+`adapter.gguf` and `provenance.json`). That script checks the base on the
+console against its catalogue pin, refuses to replace a trained model already
+there, and writes `.complete` last. `remove <id>` takes `.complete` off first. Put
 `base-f16.json` (`{"source": "…"}`) next to an uploaded base so the
 provenance says where the base came from.
 

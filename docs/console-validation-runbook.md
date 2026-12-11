@@ -313,7 +313,7 @@ n_ctx` — rather than the answer's length, which keeps the verdict independent
   access denied, a missing model or language, or dictation itself. Its
   settings do not outlive the run;
 - **API** — separate LAN gate (`scripts/validate-api.sh`):
-  `spike|discovery|chat|stream|admission|disconnect|budget|tools|framing|embed|pull|delete|prefs|train|compat|all` (chat, context budget,
+  `spike|discovery|chat|stream|admission|disconnect|budget|tools|framing|embed|pull|delete|prefs|train|token|settings-token|compat|all` (chat, context budget,
   client-side tool proposals per [ADR 0004](adr/0004-tool-proposals.md),
   embeddings, pull, #118 preference/training-status probes). `admission` waits
   for the first SSE data chunk of a long streamed reply, then requires 503 on
@@ -447,7 +447,11 @@ of the host job `training/jobs/qwen25-coder-0.5b-marker.json` as trained model
 `lora-rt-gate` (`adapter.gguf`, a schema 2 provenance on `qwen25-coder-0.5b`,
 `.complete`), selects it, and passes when the log shows the runtime LoRA
 applied and a chat of this run carries the marker; the base must already be
-downloaded, and the gate removes what it uploaded. `inapp-train-cancel` stops the same flow 60 s
+downloaded, and the gate removes what it uploaded. The install and the removal
+are `scripts/console-install-adapter.sh` (`install <dir>`, `remove <id>`). The
+same script puts any other adapter on the console. It installs only on a base
+that matches its catalogue pin, never over another trained model, and writes
+`.complete` last. `inapp-train-cancel` stops the same flow 60 s
 in (the autopilot `start_train` timeout asks for the stop that Cancel asks for)
 and passes when the outcome is `cancelled`, `result.json` says `aborted`, and no
 model or manifest entry was published. Each chat gate pins its starting settings
@@ -755,7 +759,7 @@ and package binding. [Support decision](positioning.md#series-x) · [Eidon Labs 
 
 weiting-tw independently captured Device Portal's Series X platform and installed package
 1.7.0.1495. The project verified all 23 payload digests, nine catalogue weight digests
-and the release MSIX binding for that campaign. Its 11 inference CSVs contain 33 observations.
+and the release MSIX binding for that campaign.
 Current-package project validation still requires the matched Series S/X matrix and console
 and API gates below. [Device receipt](https://github.com/weiting-tw/xllama/blob/d42e60157d56ca2a663a70b1255ab4ffc41ce84f/bench/results/2026-11-15-series-x/device-receipt.json) · [Package provenance](https://github.com/weiting-tw/xllama/blob/d42e60157d56ca2a663a70b1255ab4ffc41ce84f/bench/results/2026-11-15-series-x/provenance.json) · [Verification and remaining gate](https://github.com/gianlucamazza/xllama/issues/422#issuecomment-7238804795).
 

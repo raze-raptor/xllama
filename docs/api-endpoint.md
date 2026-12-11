@@ -138,7 +138,32 @@ Browsers always send `Origin` on such a request, and a page cannot set it. So th
 
 The file is read when the listener starts. Turn the endpoint off and on in **Settings → LAN API** to apply a change. The log records the policy in force (`api: browser origins …`) and every refusal (`api: refused origin …`).
 
-This blocks web pages. It does not protect the traffic itself. The endpoint is plain HTTP, and a UWP app cannot serve TLS ([`UpgradeToSslAsync`](https://learn.microsoft.com/en-us/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) is client-only), so anyone who can watch the LAN can read prompts and replies. An access token for the routes that change the console is [#968](https://github.com/gianlucamazza/xllama/issues/968)'s next step.
+This blocks web pages. It does not protect the traffic itself. The endpoint is plain HTTP, and a UWP app cannot serve TLS ([`UpgradeToSslAsync`](https://learn.microsoft.com/en-us/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) is client-only), so anyone who can watch the LAN can read prompts and replies.
+
+### API token (`api-token.txt`)
+
+Other hosts on the LAN can call every route unless a token is set ([#968](https://github.com/gianlucamazza/xllama/issues/968)). Put one in `LocalState\api-token.txt` and every route except discovery needs `Authorization: Bearer <token>`. That is the header OpenAI-compatible clients send for an API key: in Open WebUI, the OpenAI SDK or Continue.dev, set the token as the API key.
+
+**From the pad:** **Settings → LAN API** shows whether a token is on, off or invalid, and has three buttons ([#1195](https://github.com/gianlucamazza/xllama/issues/1195)). **Make a token** (**New token** once one is set) writes a random one and applies it at once; the old token stops working with the next request. **Show token** displays it large enough to read from a couch and hides it again after 30 seconds, when the focus leaves the button, or when Settings closes. **Remove token** deletes the file and opens the API again. A made token is 160 random bits in 32 characters from `0-9 A-Z` without `I L O U`, in groups of four joined by `-` (`7K3Q-M0XA-…`). The hyphens are part of the token: send it as shown.
+
+Making, replacing and removing a token were checked on Series S through the autopilot `api_token` op, which calls the functions behind the buttons (`validate-api.sh settings-token`; not a pad press), in [`2026-12-10-settings-token-series-s`](../bench/results/2026-12-10-settings-token-series-s/README.md).
+
+Checked on Series S (`validate-api.sh token`) in [`2026-12-09-api-dictation-markdown-series-s`](../bench/results/2026-12-09-api-dictation-markdown-series-s/README.md).
+
+| `LocalState\api-token.txt`         | Effect                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| absent (default)                   | No token: every route is served, as before                                                                             |
+| one token                          | Routes other than discovery answer **`401`** with `WWW-Authenticate: Bearer` unless the request sends `Bearer <token>` |
+| no token, two, or an invalid token | Fail closed: every route except discovery answers `401` until the file is fixed, and the log says why                  |
+
+- The token is one line of at least 16 characters from `A-Z a-z 0-9 - . _ ~ + /`, optionally ending in `=` (RFC 6750). Lines starting with `#` and blank lines are ignored. Use a random one, for example `openssl rand -hex 32` or `python3 -c "import secrets; print(secrets.token_hex(32))"`.
+- **Discovery stays open:** `GET /health` (and `/`), `GET /v1/models`, `GET /api/tags`, `GET /api/version`, and the CORS preflight. A client can find the console and read `token_required` in `/health`. Every other route needs the token, including an unknown path, so a route added later is protected too.
+- The `401` body has the route family's shape: OpenAI `{"error":{…,"code":"invalid_api_key"}}`, or Ollama `{"error":"…"}` under `/api/`. The browser-origin check above runs first.
+- The buttons in Settings apply a change at once. A file uploaded with Device Portal is read when the listener starts, and again when **Save** in Settings leaves the LAN API on; until then Settings says the file has changed. The log records the policy as `api: token on (64-character token)`, giving the length and never the token, and records each refusal as `api: refused <method> <path> (no token|wrong token|invalid token file)`.
+- The token travels in the clear, like the rest of the traffic. It keeps other hosts and pages on the LAN from using the console, not someone who can watch the network.
+- The token is compared in constant time for a given length.
+
+Check it from another host with `scripts/validate-api.sh token`. It refuses to run if a token is already set.
 
 ### Open WebUI
 
@@ -154,9 +179,10 @@ model-management routes xllama does not have.
    after a short window, when you press **Hide**, or when focus leaves the
    button.
 2. In Open WebUI, go to **Admin Settings → Connections → OpenAI API** and add a
-   connection. URL `http://<console IP>:<port>/v1`, API key empty: the endpoint
-   has no authentication, so use a trusted LAN only. If Open WebUI runs in
-   Docker, use the console's LAN address, not localhost.
+   connection. URL `http://<console IP>:<port>/v1`. Set the API key to the
+   console's token if `LocalState\api-token.txt` has one
+   ([API token](#api-token-api-tokentxt)); leave it empty otherwise. If Open
+   WebUI runs in Docker, use the console's LAN address, not localhost.
 3. Select a tool-capable GGUF such as `lfm25-350m` for native function
    calling. For plain chat on ONNX, edit the model under **Admin → Models →
    Capabilities** and turn off **Builtin Tools**. Remove any tools attached to
@@ -208,16 +234,18 @@ For a separate Open WebUI qualification, pin the image tag and record its digest
   `api: listening` and Device Portal (11443) answers: the same package version
   was installed again in place (#603). Install a newer package revision; see
   the [runbook](console-validation-runbook.md#troubleshooting).
-- `busy` (503): another request or console chat turn is running. Retry when it
-  ends.
+- `busy` (503): another request or console chat turn is running, and it did
+  not end within the server's wait. The reply's `Retry-After` header says how
+  many seconds to wait before retrying.
 - `out of memory` (503): the request ran the console out of memory. Use a
   smaller model, context or batch. `internal error` (500): the server failed.
   `xllama.log` (`./scripts/deploy.sh get-log`) holds an `[xllama] api: <route>
 failed` line with the cause. `malformed request body` (400) means only that a
   field had the wrong type or was missing.
 - Ollama connection "verify" fails with "no such endpoint": the client probes
-  an Ollama management route xllama does not serve (`/api/version`,
-  `/api/show`). Use the OpenAI API connection type.
+  an Ollama management route xllama does not serve (`/api/version` and
+  `/api/show` are served since #1167; `/api/create`, `/api/copy`, `/api/push`
+  and blobs are not). Use the OpenAI API connection type.
 
 ## Protocol (v1)
 
@@ -226,6 +254,8 @@ failed` line with the cause. `malformed request body` (400) means only that a
 | `GET`     | `/` or `/health`           | `200 {"status":"ok","service":"xllama",…}` plus build `version`, contract `api` and route `capabilities` ([Discovery](#discovery-health-and-v1models)).                                                |
 | `GET`     | `/v1/models`               | OpenAI model discovery: every servable on-device model, with `active`, `kind`, `role`, `n_ctx` and `capabilities` ([Discovery](#discovery-health-and-v1models)).                                       |
 | `GET`     | `/api/tags`                | Ollama model discovery — same list, Ollama shape.                                                                                                                                                      |
+| `GET`     | `/api/version`             | `{"version":…}`: xllama's package version, the one `/health` reports, never an Ollama version ([Ollama show](#ollama-connection-checks-apiversion-apishow)).                                           |
+| `POST`    | `/api/show`                | One listed model's capabilities, format, two GGUF header keys and `num_ctx`, Ollama shape ([Ollama show](#ollama-connection-checks-apiversion-apishow)).                                               |
 | `POST`    | `/api/chat`                | Native Ollama chat and tool proposals on GGUF models; NDJSON, or JSON with `stream: false` ([Native Ollama](#native-ollama-generation-apichat-apigenerate)).                                           |
 | `POST`    | `/api/generate`            | Native Ollama prompt completion through the model's chat template; NDJSON or JSON as `/api/chat`.                                                                                                      |
 | `GET`     | `/api/ps`                  | Ollama resident-model discovery: zero or one model, its loaded context, who holds it, and the lease expiry ([Model residency](#model-residency-keep_alive-apips)).                                     |
@@ -276,10 +306,13 @@ to branch on (`include/xllama/api_discovery.h`). The example is illustrative:
     "catalog": true,
     "transcriptions": true,
     "delete": true,
-    "rerank": true
+    "rerank": true,
+    "ollama_show": true,
+    "api_token": true
   },
   "sampling": ["temperature", "top_p", "top_k", "repetition_penalty", "seed"],
-  "response_formats": ["text"],
+  "response_formats": ["text", "json_object", "json_schema"],
+  "token_required": false,
   "runtime": {
     "llama_cpp": "8642541",
     "patches": [
@@ -317,7 +350,15 @@ serves `GET /api/catalog` ([Catalogue](#catalogue-apicatalog)).
 ([ADR 0016](adr/0016-speech-to-text.md)); it needs ORT GenAI, so the
 llama.cpp-only bench lane reports `false`. `delete` means the build serves
 [Model removal](#model-removal-delete-apidelete). `rerank` means the build
-serves [Rerank](#rerank-post-v1rerank); it needs llama.cpp. `runtime`
+serves [Rerank](#rerank-post-v1rerank); it needs llama.cpp. `ollama_show`
+means the build serves `GET /api/version` and `POST /api/show`
+([Ollama connection checks](#ollama-connection-checks-apiversion-apishow)).
+`response_formats` lists the chat `response_format` types the build accepts:
+`text`, and `json_object` and `json_schema` in a build with llama.cpp
+([Chat response format](#chat-response-format)).
+`api_token` means the build enforces `LocalState\api-token.txt`, and
+`token_required` says whether one is set now, so routes other than discovery
+need `Authorization: Bearer <token>` ([API token](#api-token-api-tokentxt)). `runtime`
 names the llama.cpp commit the build compiles (llama.cpp's own build info; the
 commit only, since its build number counts the submodule history and reads 1 in
 a shallow checkout) and the patches applied to it
@@ -337,7 +378,7 @@ and adds non-standard fields that clients may ignore:
 | `kind`         | `gguf`, `ort-genai` or `diffusion`                                                                                                                                                                                                                                                                                    |
 | `role`         | Catalogue role: `""`, `coding`, `embedding`, `transcription` (speech-to-text, not a chat model; ADR 0016), or `rerank` (a cross-encoder reranker, not a chat model; #558)                                                                                                                                             |
 | `n_ctx`        | Context the session uses: the resident session's for the active model, else what a session of that entry opens with (`catalogue_n_ctx`: 512 floor, ONNX capped at 8192)                                                                                                                                               |
-| `capabilities` | `tools` (the GGUF chat template renders a tool schema, the same check a tool proposal makes), `reasoning`, `reasoning_control`, `reasoning_budget`, `embedding`, `rerank` (`/v1/rerank` serves it), `ollama_chat` (see below)                                                                                         |
+| `capabilities` | `tools` (the GGUF chat template renders a tool schema, the same check a tool proposal makes), `reasoning`, `reasoning_control`, `reasoning_budget`, `embedding`, `rerank` (`/v1/rerank` serves it), `ollama_chat` (see below), `response_format` (see below)                                                          |
 | `sampling`     | Chat models only: the `temperature`, `top_p`, `top_k` and `repetition_penalty` a request that sets none of them gets, and a `source` per field (`default` or `model`)                                                                                                                                                 |
 | `origin`       | Where the model comes from: `catalogue` (downloaded from the signed catalogue), `override` (the operator's LocalState `manifest.json`), `trained` (trained on this console, kept in `LocalState\trained\`), or `custom` (files the catalogue does not describe)                                                       |
 | `trained`      | Trained models only: `base` (the catalogue id it was trained from, or `null` for an uploaded base file), `base_source`, `method`, `created` (UTC), `samples` and `adapter` (`true` for a LoRA adapter applied at load to its `base`, which must be downloaded for the model to be listed), from its `provenance.json` |
@@ -353,6 +394,9 @@ change that ([Reasoning control](#reasoning-control-reasoning_effort-enable_thin
 `reasoning_budget` is whether a request may cap that reasoning: a GGUF chat model
 that reasons in `<think>` tags, by default or on request
 ([Reasoning budget](#reasoning-budget-reasoning_budget_tokens)).
+`response_format` is whether a `json_object` or `json_schema` response format
+can constrain the model's replies: a GGUF chat model that does not always reason
+first ([Chat response format](#chat-response-format)).
 
 `sampling` comes from one rule (`include/xllama/model_sampling.h`): the global
 defaults, then the model's catalogue values, then the request. A model entry in
@@ -398,6 +442,12 @@ own copy of `uwp/models/manifest.json`. On a server whose `/health` has no
 `capabilities.catalog`, the route does not exist (404): the client should show
 no suggestions and say the server is too old for them.
 
+The `measured` object in the example below is a 2026-12-08 Series S Developer
+Mode (Game designation) snapshot: decode 75.0, prefill 261.0, peak 861
+([`bench/results/2026-12-08-v1130-remeasure/lfm25-1.2b-qad-q40-d3d12-g99-eog.csv`](../bench/results/2026-12-08-v1130-remeasure/lfm25-1.2b-qad-q40-d3d12-g99-eog.csv)).
+Later remeasures live in [benchmarks.md](benchmarks.md). Store (App-mode)
+speeds are not measured ([editions.md](editions.md)).
+
 ```json
 {
   "object": "list",
@@ -426,8 +476,8 @@ no suggestions and say the server is too old for them.
       },
       "measured": {
         "hardware": "xbox-series-s",
-        "decode_tps": 74.4,
-        "prefill_tps": 256.2,
+        "decode_tps": 75.0,
+        "prefill_tps": 261.0,
         "peak_mib": 861
       },
       "capabilities": {
@@ -465,6 +515,30 @@ full volume; those are answered by the pull itself. `installed` and `pullable`
 are independent: an installed entry keeps the `pullable` its catalogue checks
 give.
 
+### Ollama connection checks (`/api/version`, `/api/show`)
+
+Some Ollama-mode clients probe these two routes before they send a request
+(#1167). xllama is not affiliated with Ollama.
+
+- `GET /api/version` returns `{"version":"1.13.0.3683"}`: xllama's package
+  version, the string `/health` reports. It is never an Ollama version, and it
+  has four parts, which a client that expects semver may not parse.
+- `POST /api/show` takes `{"model":"<id>"}`; `name` is accepted when `model` is
+  absent, and `verbose` is ignored. Invalid JSON or a missing id is `400`, an
+  id `/api/tags` does not list is `404 {"error":"model '<id>' not found"}`. The
+  reply has only these fields:
+  - `capabilities`: `completion` (a chat model), `tools`, `thinking` (it
+    reasons by default or on request) and `embedding`, each only when the
+    model has it, from the same facts as `/v1/models`;
+  - `details`: `{"format":"gguf"}` for a GGUF model, otherwise `{}`;
+  - `model_info`, GGUF only: `general.architecture` and
+    `<architecture>.context_length` (the trained context), read from the file
+    header without its tensors; a key that cannot be read is left out;
+  - `parameters`: `"num_ctx <n>"`, the context `/v1/models` reports as `n_ctx`.
+
+  There is no `modelfile`, `template`, `license`, `system` or `modified_at`.
+  It takes no compute permit and reads the session as the model list does.
+
 ### Native Ollama generation (`/api/chat`, `/api/generate`)
 
 Both routes translate the native body into the same chat request
@@ -476,9 +550,12 @@ same ones; only the reply is written as native Ollama objects.
 - `/api/chat` takes `messages` (roles `system`, `user`, `assistant`, `tool`;
   string content) and optional `tools`. An assistant message replays its
   `tool_calls` with `function.arguments` as an object; each result follows as
-  a `tool` message naming the call in `tool_name`. Results for a repeated name
-  bind in call order and are rendered in the order the assistant made the
-  calls. The follow-up may omit `tools`: the transcript still renders through
+  a `tool` message. A result binds to the oldest open call named in
+  `tool_name` when it is set; otherwise to the open call whose id is
+  `tool_call_id` (the id a client gave, or the one xllama assigned); otherwise
+  to the oldest open call. `tool_name` and `tool_call_id` that name different
+  calls, an empty `tool_call_id`, or a result with no open call left is 400.
+  Results are rendered in the order the assistant made the calls. The follow-up may omit `tools`: the transcript still renders through
   the GGUF template, with no tool offered.
 - `/api/generate` takes `prompt` and an optional `system`, rendered as one
   user turn through the model's chat template (there is no raw mode).
@@ -517,7 +594,12 @@ same ones; only the reply is written as native Ollama objects.
 - An empty `messages` (or none) on `/api/chat`, or an empty or missing
   `prompt` on `/api/generate`, loads the model and answers one JSON object
   with `done_reason: "load"`.
-- Refused with 400 before admission: `format` (structured output), `images`,
+- `format` is `"json"` or a JSON schema object, read as `response_format`
+  `{"type":"json_object"}` or `{"type":"json_schema","json_schema":{"name":"ollama_format","schema":<object>}}`,
+  so the [Chat response format](#chat-response-format) rules and errors apply;
+  `""` and `null` mean absent, and anything else is 400
+  `format must be "json" or a JSON schema object`.
+- Refused with 400 before admission: `images`,
   `raw`, `suffix`, `template`, `context`, `logprobs`, `top_logprobs`, and a
   message's `images`, when set to anything but their empty default; a `model`
   that is not a plain id. An ONNX or embedding model is 400 naming
@@ -1065,23 +1147,57 @@ Series S (2026-10-16, `lfm25-1.2b-instruct`, 52-token reply): first byte at 11 m
 
 ### Chat response format
 
-When `GET /health` contains `"response_formats":["text"]`, omit
-`response_format`, send `null` (OpenAI's "not given") or send `{"type":"text"}`
-for ordinary chat. All other values, including `json_object`, `json_schema`
-and extra object members, receive HTTP 400 with `error.code` equal to
-`unsupported_response_format` and `error.param` equal to `response_format`.
-This validation precedes compute admission, model lookup and the SSE response
-head, as does the check that the body is JSON (`invalid JSON body`).
-The decision is `api_response_format_supported` in `include/xllama/api_policy.h`. Tool proposals keep their own grammar and execution boundary.
-Earlier packages omitted the discovery field and could silently ignore an
-explicit format. A client requiring structured output must verify support
-before sending a request.
+`GET /health` lists the accepted types in `response_formats`. A build with
+llama.cpp lists `["text","json_object","json_schema"]`; one without lists
+`["text"]`. Earlier packages accept only text.
+Checked on Series S in [`2026-12-09-api-dictation-markdown-series-s`](../bench/results/2026-12-09-api-dictation-markdown-series-s/README.md).
+
+- **Text:** omit `response_format`, send `null` (OpenAI's "not given") or send
+  `{"type":"text"}`.
+- **`{"type":"json_object"}`:** the reply is one JSON object.
+- **`{"type":"json_schema","json_schema":{"name":…,"schema":{…},"strict":…}}`:**
+  the reply follows `schema`, which is required and must be an object. `name`
+  (a string) and `strict` (a boolean) are optional, and `strict` does not change
+  enforcement. Other keys of `json_schema` are ignored.
+
+The output is constrained by a grammar derived from the schema: llama.cpp's
+`json_schema_to_grammar` at the pin, used as is
+([grammar notes](https://github.com/ggml-org/llama.cpp/blob/8642541/grammars/README.md)),
+applied from the first token of the reply. Keywords the converter does not
+support are not enforced; an unsupported `pattern`, for example, accepts any
+string. The schema is not put into the prompt, so say in the messages what the
+JSON should contain. The reply is the JSON text in `content`, streamed or not.
+With a `max_tokens` cap the reply can end with `finish_reason: "length"` and
+incomplete JSON, and a client `stop` can cut it too. Check `finish_reason` before
+parsing.
+
+Errors, all HTTP 400 before compute admission, model lookup and the SSE response
+head, except the backend check, which comes before the model loads:
+
+| Case                                                                                                                   | `error.code`                            | `error.param`                                                     |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------- |
+| Another `type`, a non-object, or an extra member next to `type` (`text`, `json_object`)                                | `unsupported_response_format`           | `response_format`                                                 |
+| `json_schema` without a `json_schema` object or without a `schema` object; `name` not a string; `strict` not a boolean | `invalid_value`                         | `response_format.json_schema`, `….schema`, `….name` or `….strict` |
+| A schema the converter refuses (the message is the converter's)                                                        | `invalid_json_schema`                   | `response_format`                                                 |
+| Combined with a tool proposal (`response_format json_object/json_schema cannot be combined with tools`)                | `unsupported_response_format`           | `response_format`                                                 |
+| The request turns reasoning on, or sets a reasoning budget (`structured output needs reasoning off`)                   | `unsupported_response_format`           | `response_format`                                                 |
+| A model that always reasons first (`model '<id>' always reasons first; structured output is not available for it`)     | `unsupported_response_format`           | `response_format`                                                 |
+| An ONNX model: no grammar sampler                                                                                      | `response_format_unsupported_for_model` | `model`                                                           |
+
+`tool_choice: "none"` and `tools: []` are plain chat, so a JSON format applies
+there. A model whose reasoning a request can switch is answered with reasoning
+off. `/v1/models` reports `capabilities.response_format` per model. The decision
+is `decide_response_format` (`include/xllama/api_policy.h`); the conversion and
+the reasoning rule are in `include/xllama/response_format.h`. The JSON body is
+checked first (`invalid JSON body`).
 
 For a live response-format check, keep the app in the foreground, install
 `openai==3.60.0` in a host Python environment and run
 `python scripts/validate-api-response-format.py http://<console-ip>:11434/v1 lfm25-350m`.
-The SDK checks successful default and explicit-text chat and inspects the HTTP
-400 code and parameter for malformed formats and unsupported generation fields, including streaming requests.
+The SDK checks default and explicit-text chat, `json_object` and `json_schema`
+replies (non-streamed and streamed: `finish_reason` `stop`, the content parses,
+the schema's required keys are present), and the HTTP 400 code and parameter for
+malformed formats, an unconvertible schema and unsupported generation fields.
 
 ### Embeddings (`/api/embed`, `/api/embeddings`, `/v1/embeddings`)
 
@@ -1146,7 +1262,9 @@ run in one physical microbatch. Inputs beyond
 that limit are truncated when `truncate=true` (default), or rejected with 400 when
 `truncate=false`.
 
-Embedding models retain their own pooling behavior from GGUF metadata. The API does not inject task prefixes automatically: clients must prepend the appropriate instruction strings themselves. Models can be downloaded only from the built-in model list; `/api/show` and full Ollama model-management parity are not implemented.
+Embedding models retain their own pooling behavior from GGUF metadata. The API does not inject task prefixes automatically: clients must prepend the appropriate instruction strings themselves. Models can be downloaded only from the built-in model list; full Ollama model-management parity is not implemented: `/api/show` reports
+what [Ollama connection checks](#ollama-connection-checks-apiversion-apishow)
+lists, and `/api/create`, `/api/copy` and `/api/push` are not served.
 
 ### Preferences (`POST /v1/preferences`)
 
@@ -1406,10 +1524,24 @@ only queues a bounded thread-pool work item (`kApiMaxInFlightConnections` in
 inline would hide the permit from every later LAN request until the current
 reply ends. Compute requests first acquire the process-wide RAII permit in
 [ADR 0008](adr/0008-process-compute-admission.md), then acquire
-`session_hub().mtx` with `try_lock`: a request arriving while another request,
-GUI turn, image generation, or device training is active gets **HTTP 503**
-`{"error":{"message":"busy"}}` for OpenAI-compatible routes and
-`{"error":"busy"}` for native Ollama generation and embedding routes. The slot covers the
+`session_hub().mtx` with `try_lock`. A request arriving while another request,
+GUI turn, image generation, or device training holds the permit waits for it,
+up to `kApiBusyWaitMs` (15 s), before any response head is written, so a
+streamed reply opens only once the request is admitted. At most
+`kApiBusyMaxWaiters` (3) requests wait at once; a waiter keeps its connection
+slot, and the cap leaves slots for `/health` and probes. A request admitted
+after waiting is a normal 200. A request past the cap, or still waiting when
+the budget runs out, gets **HTTP 503** `{"error":{"message":"busy"}}` for
+OpenAI-compatible routes and `{"error":"busy"}` for native Ollama generation
+and embedding routes, with `Retry-After: 15` (`kApiBusyRetryAfterSeconds`).
+A held session mutex, `/api/ps` while a turn holds the session, a full
+connection gate and a non-streamed pull's load step give the same busy reply
+and header; a streamed pull reports busy as an NDJSON error record, with no
+header. `server stopped` and `out of memory` 503s carry no `Retry-After`. The
+`busy` counter rises once per final 503. There is no queue: after a release,
+the next waiter to poll wins. A GUI turn that finds the permit held is still
+refused at once; only API requests wait. The constants are design limits set
+in the [ADR 0008 amendment](adr/0008-process-compute-admission.md). The slot covers the
 whole process, including a streamed `/v1/chat/completions` reply (the permit
 stays held until the last SSE event, and is released if the client
 disconnects mid-stream). Buffered chat and embedding replies release the session mutex and compute permit once their reply has been prepared, including on a failed request. The connection slot stays occupied until delivery finishes. Native `/api/embed`, `/api/embeddings`,
@@ -1426,9 +1558,13 @@ From a LAN host (console address is `XBOX_IP` / `API_PORT`, never hardcoded):
 
 ```bash
 source ~/.config/xllama/xbox-env
-# (b) streamed reply holds the permit: second request is 503, stream ends [DONE]
+# (b) a streamed reply longer than the wait: second request is 503 with
+#     Retry-After, stream ends [DONE]. The stream uses ADMISSION_MODEL
+#     (default llama32-3b): max_tokens fits the 2048 context, so only a slow
+#     model outlasts the wait.
 ./scripts/validate-api.sh admission
-# (a) while a GUI turn is generating, the same URL must be 503:
+# (a) while a GUI turn is generating, the same URL waits, then is 200 if the
+#     turn ends within 15 s, else 503 with Retry-After:
 curl -sS -o /tmp/xllama-gui-busy.json -w '%{http_code}\n' \
   -H 'Content-Type: application/json' \
   -d "{\"model\":\"${MODEL:-lfm25-350m}\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":8}" \
@@ -1440,14 +1576,14 @@ curl -sS -o /tmp/xllama-gui-busy.json -w '%{http_code}\n' \
 - No `internetClientServer` / public inbound — `privateNetworkClientServer` (already in the
   manifest) covers LAN only.
 - No `llama.cpp/tools/server` or cpp-httplib imported into the MSIX.
-- The endpoint is **unauthenticated** — only expose it on a trusted LAN. Browser pages on foreign origins are refused ([Browser origins](#browser-origins-api-originstxt)); other clients are not.
+- The endpoint has no accounts and no TLS. Use it on a trusted LAN. Browser pages on foreign origins are refused ([Browser origins](#browser-origins-api-originstxt)), and an optional token limits the other clients ([API token](#api-token-api-tokentxt)).
 - ~~Memory note: the server's `Session` is independent of the UI's…~~ **Done
   (PR #161/#164)**: server and UI share the one `session_hub()` Session behind
   the same mutex — two loaded copies can no longer happen.
 
 ## Validation
 
-See `scripts/validate-api.sh` (`spike|discovery|chat|stream|admission|disconnect|budget|tools|framing|embed|pull|delete|prefs|train|compat|all`; `all` runs every mode except `disconnect`, `delete` and `compat`). Run it **from another host on the LAN**,
+See `scripts/validate-api.sh` (`spike|discovery|chat|stream|admission|disconnect|budget|tools|framing|embed|pull|delete|prefs|train|token|settings-token|compat|all`; `all` runs every mode except `disconnect`, `delete`, `token`, `settings-token` and `compat`). Run it **from another host on the LAN**,
 not from a client on the console itself — cross-device inbound needs no loopback exemption,
 but a same-host localhost client would (`CheckNetIsolation`). Spike gate first (`GET /` → 200
 proves the bind survives the Series S firewall/PLM), then chat / prefs / train as needed. `discovery` checks the `/health` and `/v1/models` fields and, when `/health` reports `capabilities.catalog`, the `/api/catalog` shape: every entry's fields, `sampling` with a `source` per field on chat entries, and each `installed` id present in `/v1/models`. `delete` checks [Model removal](#model-removal-delete-apidelete): it uploads a placeholder trained model (`DELETE_TRAINED_ID`, default `xllama-delete-gate`), or uses a real one already on the console with `DELETE_TRAINED_EXISTING=1`, sees it in `/v1/models` with `origin: "trained"`, gets 403 for the catalogue id `MODEL`, 400 for a path and for a body without `model`, 409 while `model.txt` selects it (the gate writes `model.txt` for its run anyway; it skips this check when `settings.json` names a model, because it does not change the owner's choice), deletes the model (200), and then finds it gone from `/v1/models` and `/api/tags` and gets 404 for a second delete. With `DELETE_TRAINED_EXISTING=1` it first loads the model with a one-token chat and expects 409 while it is resident; a placeholder is never loaded. `tools` checks the tool-proposal contract:

@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace xllama {
@@ -45,6 +46,11 @@ struct ApiCapabilities {
     bool catalog = false;           // /api/catalog
     bool transcriptions = false;    // /v1/audio/transcriptions (ADR 0016)
     bool rerank = false;            // /v1/rerank (#558)
+    bool ollama_show = false;       // GET /api/version and POST /api/show (#1167)
+    // response_format json_object / json_schema and Ollama `format` (#1169):
+    // /health lists the three response_formats instead of "text" alone.
+    bool structured_output = false;
+    bool api_token = false; // LocalState\api-token.txt is enforced (#968, api_auth.h)
 };
 
 // The capabilities of the compiled build: GGUF paths need XLLAMA_USE_LLAMA,
@@ -63,9 +69,10 @@ std::string build_llama_cpp();
 // fields are the original body and stay first. "sampling" lists the chat
 // fields of api_sampling.h (#609). "runtime" (#611) names the llama.cpp pin
 // and the patches applied to it (llama_patches.h); it is left out when
-// |llama_cpp| is empty (a build without llama.cpp).
+// |llama_cpp| is empty (a build without llama.cpp). "token_required" (#968)
+// says whether routes other than discovery need the API token now.
 std::string health_json(const std::string& version, const ApiCapabilities& caps,
-                        const std::string& llama_cpp);
+                        const std::string& llama_cpp, bool token_required = false);
 
 struct ModelInfo {
     std::string id;
@@ -83,6 +90,8 @@ struct ModelInfo {
     bool embedding = false;
     bool rerank = false;      // role_is_rerank(role): /v1/rerank serves it
     bool ollama_chat = false; // /api/chat and /api/generate serve it (ollama_chat_model)
+    // A JSON response format can constrain its replies: a GGUF chat model (#1169).
+    bool response_format = false;
     // The sampling a request that sets none of the fields gets, and where each
     // value came from (model_sampling.h). Written for chat models only.
     bool has_sampling = false;
@@ -140,6 +149,40 @@ struct CatalogEntryInfo {
     double prefill_tps = 0;
     int peak_mib = 0;
 };
+
+// Ollama GET /api/version (#1167): {"version":<package version>}, the string
+// /health reports. It is xllama's package version, never an Ollama version.
+std::string ollama_version_json(const std::string& package_version);
+
+// The model POST /api/show asks about: "model", or the legacy "name" when
+// "model" is absent. A non-empty |error| is 400: invalid JSON, a body that is
+// not an object, or a missing, empty or non-string id. "verbose" is ignored.
+struct OllamaShowRequest {
+    std::string model;
+    std::string error;
+};
+OllamaShowRequest parse_ollama_show_request(std::string_view body);
+
+// What /api/show reports from a GGUF header, read without tensors. An empty
+// |architecture| or a 0 |context_length| was not readable and is omitted.
+struct GgufHeaderInfo {
+    std::string architecture;         // general.architecture
+    std::uint64_t context_length = 0; // <architecture>.context_length (trained context)
+};
+// Reads |path|'s header; all fields empty in a build without llama.cpp or
+// when the file is not a readable GGUF.
+GgufHeaderInfo gguf_header_info(const std::string& path);
+
+// POST /api/show reply for a model /api/tags lists, only these fields:
+//  "capabilities": "completion" (a chat model, not an image model), "tools", "thinking" (reasons
+//    by default or on request), "embedding", each only when |m| has it;
+//  "details": {"format":"gguf"} for a GGUF model, else {};
+//  "model_info" (GGUF only): "general.architecture" and
+//    "<arch>.context_length", each only when |header| has it;
+//  "parameters": "num_ctx <n>" with the session context of /v1/models, when
+//    known.
+// No modelfile, template, license, system or modified_at.
+std::string ollama_show_json(const ModelInfo& m, const GgufHeaderInfo& header);
 
 // {"object":"list","data":[{"id":…,"display":…,"kind":…,"role":…,"n_ctx":…,
 //  "size_bytes":…,"installed":…,"pullable":…,"recommended":…,"sampling":{…},

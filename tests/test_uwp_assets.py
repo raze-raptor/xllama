@@ -24,6 +24,7 @@ DEV_MANIFEST = ROOT / "uwp/AppxManifest.xml"
 STORE_MANIFEST = ROOT / "uwp/AppxManifest.store.xml"
 VCXPROJ = ROOT / "uwp/xllama.vcxproj"
 MAINPAGE = ROOT / "uwp/MainPage.cpp"
+HISTORY = ROOT / "uwp/mainpage-history.cpp"
 SETTINGS = ROOT / "uwp/mainpage-settings.cpp"
 USING_THE_APP = ROOT / "docs/using-the-app.md"
 LICENSES = ROOT / "LICENSES"
@@ -74,6 +75,62 @@ LFM_PACKAGE_LICENSES = (
 def _wide_concat(block: str) -> str:
     parts = re.findall(r'L"((?:\\.|[^"\\])*)"', block)
     return "".join(p.encode("utf-8").decode("unicode_escape") for p in parts)
+
+
+_STORE_IFNDEF = "#ifndef XLLAMA_STORE_SKU"
+_STORE_IFDEF = "#ifdef XLLAMA_STORE_SKU"
+
+
+def _store_sku_hits(src: str, needle: str) -> tuple[int, int]:
+    """Count needle occurrences compiled into the Store SKU vs excluded from it.
+
+    Tracks `#ifdef` / `#ifndef XLLAMA_STORE_SKU`, `#else`, and `#endif`. Other
+    `#if` groups inherit the parent Store inclusion so their `#endif` does not
+    desynchronise the Store stack.
+    """
+    stack: list[tuple[bool, str]] = [(True, "root")]
+    visible = 0
+    hidden = 0
+    nlen = len(needle)
+    i = 0
+    while i < len(src):
+        if src.startswith(_STORE_IFNDEF, i):
+            stack.append((False, "store_ifndef"))
+            i += len(_STORE_IFNDEF)
+            continue
+        if src.startswith(_STORE_IFDEF, i):
+            parent = stack[-1][0]
+            stack.append((parent, "store_ifdef"))
+            i += len(_STORE_IFDEF)
+            continue
+        if src.startswith("#if", i):
+            stack.append((stack[-1][0], "other"))
+            i += 3
+            continue
+        if src.startswith("#else", i):
+            if len(stack) > 1:
+                parent_store = stack[-2][0]
+                _cur, kind = stack[-1]
+                if kind == "store_ifndef":
+                    stack[-1] = (parent_store, kind)
+                elif kind == "store_ifdef":
+                    stack[-1] = (False, kind)
+            i += 5
+            continue
+        if src.startswith("#endif", i):
+            if len(stack) > 1:
+                stack.pop()
+            i += 6
+            continue
+        if src.startswith(needle, i):
+            if stack[-1][0]:
+                visible += 1
+            else:
+                hidden += 1
+            i += nlen
+            continue
+        i += 1
+    return visible, hidden
 
 
 def _disclaimer_blocks(src: str) -> tuple[str, str]:
@@ -239,24 +296,31 @@ class UwpAssetTests(unittest.TestCase):
     def test_store_settings_hide_lora_status(self) -> None:
         src = SETTINGS.read_text(encoding="utf-8")
         self.assertIn("loraStatus", src)
-        depth = 0
-        store_hidden = 0
-        i = 0
-        while i < len(src):
-            if src.startswith("#ifndef XLLAMA_STORE_SKU", i):
-                depth += 1
-                i += len("#ifndef XLLAMA_STORE_SKU")
-                continue
-            if src.startswith("#endif", i) and depth:
-                depth -= 1
-                i += len("#endif")
-                continue
-            if src.startswith("loraStatus", i):
-                if depth == 0:
-                    raise AssertionError("loraStatus is visible in the Store SKU")
-                store_hidden += 1
-            i += 1
-        self.assertGreater(store_hidden, 0)
+        visible, hidden = _store_sku_hits(src, "loraStatus")
+        self.assertEqual(visible, 0, "loraStatus is visible in the Store SKU")
+        self.assertGreater(hidden, 0)
+
+    def test_store_hides_feedback_buttons_and_routing_box(self) -> None:
+        history = HISTORY.read_text(encoding="utf-8")
+        settings = SETTINGS.read_text(encoding="utf-8")
+        for needle in (
+            'add_button(L"Like"',
+            'add_button(L"Dislike"',
+            'correct.Content(winrt::box_value(L"Correct"))',
+        ):
+            with self.subTest(file="mainpage-history.cpp", needle=needle):
+                self.assertIn(needle, history)
+                visible, hidden = _store_sku_hits(history, needle)
+                self.assertEqual(
+                    visible,
+                    0,
+                    f"{needle} is visible in the Store SKU",
+                )
+                self.assertGreater(hidden, 0)
+        self.assertIn("routingBox", settings)
+        visible, hidden = _store_sku_hits(settings, "routingBox")
+        self.assertEqual(visible, 0, "routingBox is visible in the Store SKU")
+        self.assertGreater(hidden, 0)
 
     def test_generator_twice_is_byte_identical(self) -> None:
         try:
@@ -343,20 +407,7 @@ class UwpAssetTests(unittest.TestCase):
             )
 
     def test_store_lfm_licenses_are_packaged(self) -> None:
-        tree = ET.parse(VCXPROJ)
-        ns = {"m": MSBUILD_NS}
-        items = []
-        for none in tree.getroot().findall(".//m:None", ns):
-            include = (none.get("Include") or "").replace("/", "\\")
-            dc = none.find("m:DeploymentContent", ns)
-            tp = none.find("m:TargetPath", ns)
-            items.append(
-                {
-                    "include": include,
-                    "deployment": (dc.text or "").strip() if dc is not None else "",
-                    "target": (tp.text or "").strip() if tp is not None else "",
-                }
-            )
+        items = _packaged_none_items()
         cat = {e["name"]: e for e in json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))["models"]}
         for filename, model_id, sha in LFM_PACKAGE_LICENSES:
             with self.subTest(file=filename):
@@ -367,18 +418,130 @@ class UwpAssetTests(unittest.TestCase):
                     f for f in cat[model_id]["files"] if f.get("filename") == "LICENSE"
                 )
                 self.assertEqual(lic["sha256"], sha)
-                want_include = rf"..\LICENSES\{filename}".lower()
-                matches = [
-                    it
-                    for it in items
-                    if it["include"].replace("/", "\\").lower() == want_include
-                ]
-                self.assertEqual(len(matches), 1, matches)
-                self.assertEqual(matches[0]["deployment"].lower(), "true")
-                self.assertEqual(
-                    matches[0]["target"].replace("/", "\\").lower(),
-                    rf"licenses\{filename}".lower(),
-                )
+                self.assertEqual(_packaged_target(items, rf"..\LICENSES\{filename}"),
+                                 rf"licenses\{filename}".lower())
+
+    def test_every_store_model_licence_is_packaged(self) -> None:
+        # Derived from the catalogue, so a new `store: true` entry cannot ship
+        # without its licence text in the MSIX.
+        models = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))["models"]
+        self.assertEqual(_store_licence_gaps(models, _packaged_none_items(), LICENSES), [])
+
+    def test_store_licence_check_catches_an_unpackaged_licence(self) -> None:
+        models = [
+            {
+                "name": "seeded-store-model",
+                "store": True,
+                "files": [{"filename": "LICENSE", "role": "licence", "sha256": "0" * 64}],
+            }
+        ]
+        gaps = _store_licence_gaps(models, _packaged_none_items(), LICENSES)
+        self.assertEqual(len(gaps), 1, gaps)
+        self.assertIn("seeded-store-model", gaps[0])
+
+    def test_notice_and_xllama_licence_are_packaged(self) -> None:
+        items = _packaged_none_items()
+        self.assertEqual(_packaged_target(items, r"..\NOTICE"), r"licenses\notice")
+        self.assertEqual(_packaged_target(items, r"..\LICENSE"), r"licenses\xllama-license")
+
+
+def _packaged_none_items() -> list[dict[str, str]]:
+    tree = ET.parse(VCXPROJ)
+    ns = {"m": MSBUILD_NS}
+    items = []
+    for none in tree.getroot().findall(".//m:None", ns):
+        dc = none.find("m:DeploymentContent", ns)
+        tp = none.find("m:TargetPath", ns)
+        items.append(
+            {
+                "include": (none.get("Include") or "").replace("/", "\\").lower(),
+                "deployment": (dc.text or "").strip().lower() if dc is not None else "",
+                "target": (tp.text or "").strip().replace("/", "\\").lower()
+                if tp is not None
+                else "",
+            }
+        )
+    return items
+
+
+def _packaged_target(items: list[dict[str, str]], include: str) -> str | None:
+    """TargetPath of the one deployed None item for |include|, else None."""
+    want = include.replace("/", "\\").lower()
+    matches = [it for it in items if it["include"] == want and it["deployment"] == "true"]
+    return matches[0]["target"] if len(matches) == 1 else None
+
+
+def _store_licence_gaps(models, items, licenses_dir: Path) -> list[str]:
+    """Each licence file of a `store: true` entry must be a LICENSES/ file with
+    the same sha256, deployed under licenses\\ in the MSIX."""
+    by_sha = {
+        hashlib.sha256(p.read_bytes()).hexdigest(): p.name
+        for p in licenses_dir.iterdir()
+        if p.is_file()
+    }
+    gaps = []
+    for e in models:
+        if not e.get("store"):
+            continue
+        for f in e.get("files", []):
+            if f.get("role") != "licence":
+                continue
+            name = by_sha.get(f.get("sha256", ""))
+            if name is None:
+                gaps.append(f"{e['name']}: {f.get('filename')} has no LICENSES/ copy")
+                continue
+            target = _packaged_target(items, rf"..\LICENSES\{name}")
+            if target != rf"licenses\{name}".lower():
+                gaps.append(f"{e['name']}: LICENSES/{name} is not packaged under licenses\\")
+    return gaps
+
+
+class StoreSkuExclusionHelperTests(unittest.TestCase):
+    def test_unguarded_feedback_and_routing_are_store_visible(self) -> None:
+        # Negative case: the guard must fail when creation is not excluded.
+        src = (
+            "auto add_button = [&](const wchar_t* text, const std::string& label) {};\n"
+            'add_button(L"Like", "like");\n'
+            'add_button(L"Dislike", "dislike");\n'
+            "Button correct;\n"
+            'correct.Content(winrt::box_value(L"Correct"));\n'
+            "ComboBox routingBox;\n"
+            "panel.Children().Append(routingBox);\n"
+        )
+        for needle in (
+            'add_button(L"Like"',
+            'add_button(L"Dislike"',
+            'correct.Content(winrt::box_value(L"Correct"))',
+            "routingBox",
+        ):
+            with self.subTest(needle=needle):
+                visible, hidden = _store_sku_hits(src, needle)
+                self.assertGreater(visible, 0, needle)
+                self.assertEqual(hidden, 0, needle)
+
+    def test_ifndef_excludes_feedback_and_routing(self) -> None:
+        src = (
+            "#ifndef XLLAMA_STORE_SKU\n"
+            'add_button(L"Like", "like");\n'
+            "ComboBox routingBox;\n"
+            "#endif\n"
+        )
+        for needle in ('add_button(L"Like"', "routingBox"):
+            with self.subTest(needle=needle):
+                visible, hidden = _store_sku_hits(src, needle)
+                self.assertEqual(visible, 0, needle)
+                self.assertGreater(hidden, 0, needle)
+
+    def test_else_of_ifndef_is_store_visible(self) -> None:
+        src = (
+            "#ifndef XLLAMA_STORE_SKU\n"
+            "#else\n"
+            "ComboBox routingBox;\n"
+            'add_button(L"Like", "like");\n'
+            "#endif\n"
+        )
+        self.assertGreater(_store_sku_hits(src, "routingBox")[0], 0)
+        self.assertGreater(_store_sku_hits(src, 'add_button(L"Like"')[0], 0)
 
 
 class PngIhdrHelperTests(unittest.TestCase):

@@ -438,15 +438,28 @@ TEST_CASE("ggml_d3d12: capability JSON preserves absent queries, false and zero"
     using nlohmann::json;
     D3d12DeviceCapabilities caps;
     const auto empty = json::parse(format_d3d12_capabilities_json(caps));
-    CHECK(empty.at("schema_version") == 3);
+    CHECK(empty.at("schema_version") == 4);
     CHECK(empty.at("backend_ready") == false);
-    for (const char* field :
-         {"device_created", "adapter_luid", "software_adapter", "feature_level_through_12_1",
-          "shader_model_through_6_4", "uma", "cache_coherent_uma", "wave_ops",
-          "wave_lane_count_min", "wave_lane_count_max", "native_16bit_shader_ops",
-          "local_budget_bytes", "local_usage_bytes", "resource_binding_tier", "resource_heap_tier",
-          "root_signature_query_hresult", "root_signature_through_1_1",
-          "copy_queue_timestamp_queries_supported", "backend_timestamp_resources_ready"})
+    for (const char* field : {"device_created",
+                              "adapter_luid",
+                              "software_adapter",
+                              "feature_level_through_12_1",
+                              "shader_model_through_6_4",
+                              "shader_model_highest",
+                              "uma",
+                              "cache_coherent_uma",
+                              "wave_ops",
+                              "wave_lane_count_min",
+                              "wave_lane_count_max",
+                              "native_16bit_shader_ops",
+                              "local_budget_bytes",
+                              "local_usage_bytes",
+                              "resource_binding_tier",
+                              "resource_heap_tier",
+                              "root_signature_query_hresult",
+                              "root_signature_through_1_1",
+                              "copy_queue_timestamp_queries_supported",
+                              "backend_timestamp_resources_ready"})
         CHECK(empty.at(field).is_null());
     for (const char* queue : {"direct_queue"})
         for (const char* field : {"created", "create_hresult", "timestamp_frequency_hresult",
@@ -460,6 +473,7 @@ TEST_CASE("ggml_d3d12: capability JSON preserves absent queries, false and zero"
     caps.software_adapter = false;
     caps.feature_level_through_12_1 = "11.0";
     caps.shader_model_through_6_4 = "6.4";
+    caps.shader_model_highest = "6.7"; // what the runtime returned, not clamped (E9)
     caps.uma = true;
     caps.cache_coherent_uma = false;
     caps.wave_ops = false;
@@ -473,6 +487,7 @@ TEST_CASE("ggml_d3d12: capability JSON preserves absent queries, false and zero"
     CHECK(report.at("software_adapter") == false);
     CHECK(report.at("feature_level_through_12_1") == "11.0");
     CHECK(report.at("shader_model_through_6_4") == "6.4");
+    CHECK(report.at("shader_model_highest") == "6.7");
     CHECK(report.at("uma") == true);
     CHECK(report.at("cache_coherent_uma") == false);
     CHECK(report.at("wave_ops") == false);
@@ -503,7 +518,7 @@ TEST_CASE("ggml_d3d12: capability JSON reports the backend queue only and the ro
     CHECK(report.at("direct_queue").at("timestamp_frequency_hz") == 10000000);
     CHECK(report.at("direct_queue").at("device_removed_reason_hresult") == 0);
     // Schema 3 (#933): the capture creates no queue, so it has none to report.
-    CHECK(report.at("schema_version") == 3);
+    CHECK(report.at("schema_version") == 4);
     CHECK_FALSE(report.contains("compute_queue"));
     CHECK_FALSE(report.contains("copy_queue"));
 }
@@ -1452,7 +1467,7 @@ TEST_CASE("D3d12PhaseMeter: one phase bracket for run_inference and the session 
     CHECK_FALSE(host.take("prefill").has_value());
 }
 
-TEST_CASE("d3d12 backend options: read from the five knob files, off unless asked (#1024)") {
+TEST_CASE("d3d12 backend options: read from the six knob files, off unless asked (#1024, #753)") {
     using xllama::D3d12BackendOptions;
     std::vector<std::string> asked;
     const auto none = xllama::d3d12_backend_options_from([&](const char* name) {
@@ -1464,11 +1479,12 @@ TEST_CASE("d3d12 backend options: read from the five knob files, off unless aske
     CHECK_FALSE(none.gpu_quant);
     CHECK_FALSE(none.dispatch_timing);
     CHECK(none.prefill_columns == 1);
+    CHECK_FALSE(none.segment);
     // The backend reads exactly these files, each once.
     std::sort(asked.begin(), asked.end());
     CHECK(asked == std::vector<std::string>{"d3d12-bias-add.txt", "d3d12-dispatch-timing.txt",
                                             "d3d12-gpu-quant.txt", "d3d12-prefill-columns.txt",
-                                            "d3d12-rope.txt"});
+                                            "d3d12-rope.txt", "d3d12-segment.txt"});
 
     const auto all = xllama::d3d12_backend_options_from([](const char* name) {
         return std::string(name) == "d3d12-prefill-columns.txt" ? std::string(" 4\n")
@@ -1479,6 +1495,7 @@ TEST_CASE("d3d12 backend options: read from the five knob files, off unless aske
     CHECK(all.gpu_quant);
     CHECK(all.dispatch_timing);
     CHECK(all.prefill_columns == 4);
+    CHECK(all.segment);
 
     // One knob does not switch another on, and a value that is not the knob's
     // "on" stays off (the parsers of d3d12_flag_enabled / d3d12_prefill_columns).
@@ -1497,4 +1514,5 @@ TEST_CASE("d3d12 backend options: read from the five knob files, off unless aske
     CHECK_FALSE(one.gpu_quant);
     CHECK_FALSE(one.dispatch_timing);
     CHECK(one.prefill_columns == 1);
+    CHECK_FALSE(one.segment);
 }

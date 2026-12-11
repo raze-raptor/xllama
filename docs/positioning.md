@@ -10,7 +10,7 @@ Release status in [release-readiness.md](release-readiness.md); LAN protocol in
 
 xllama is a local inference stack that runs on Xbox Series X|S consoles in
 Developer Mode. Supported on Series S and Series X. The project measures on
-Series S; Series X figures were measured by Joshua Henne (Eidon Labs Inc.), xllama contributor. It has four
+Series S. Repairs and Series X results contributed by Eidon Labs Inc (Joshua Henne and Aletheia). It has four
 parts, described in [architecture.md](architecture.md): the C++ core library,
 the LAN server, the Developer Mode app, and the research report.
 
@@ -47,8 +47,11 @@ exercised without a game runtime. It is not the product thesis.
 
 ## Series X
 
+Repairs and Series X results contributed by Eidon Labs Inc (Joshua Henne and Aletheia).
+Series X is supported; the published figures are measured on a Series S.
+
 Series X is supported from 2026-11-15, by the owner's decision, on this
-evidence: Joshua Henne (Eidon Labs Inc.), xllama contributor, ran package 1.7.0.1495 on a Series X in
+evidence: Eidon Labs Inc ran package 1.7.0.1495 on a Series X in
 Developer Mode and generated text with `lfm25-350m` and `lfm25-1.2b-instruct`
 through the LAN API
 ([field report](https://github.com/gianlucamazza/xllama/discussions/434),
@@ -57,9 +60,8 @@ raw runs in `bench/results/series-x-2026-11-13.csv` and
 
 What that covers and what it does not:
 
-- **Covered (measured by Joshua Henne (Eidon Labs Inc.), xllama contributor, package 1.7.0.1495):** sideload, model
-  download, CPU text generation and the LAN API, for those two models. 143
-  timed runs and a one-hour run with no failed generation.
+- **Covered (package 1.7.0.1495):** sideload, model
+  download, CPU text generation and the LAN API, for those two models.
 - **Later report from the same tester (package 1.7.0.1626, discussion
   #434):** they also ran the GGUF GPU path, image generation, and on-device
   training on their Series X. Raw files they contributed sit in
@@ -68,32 +70,30 @@ What that covers and what it does not:
 - **Not project measurements.** The device is operator-declared (rows are
   labelled `xbox-series-x-declared`) and there is no device receipt from the
   project. The project owns no Series X. The project's own published figures
-  are Series S figures. The Series X figures in the README were measured by
-  Joshua Henne (Eidon Labs Inc.), xllama contributor (discussion #434)
-  and are labelled as theirs.
-- **Game designation (their observation).** The tester reported that, after
-  the app was set as a Game, LFM2.5-350M averaged about 95.7 tok/s over the
-  LAN API end to end (ten 1024-token generations). Before that change, their
-  batches averaged about 35.4 to 38.8 tok/s. Those are different measures from
-  the project's Series S benches; they are not compared here.
-- **App designation (measured by Joshua Henne (Eidon Labs Inc.), xllama contributor).** They reported that with
+  are Series S figures.
+- **App designation.** They reported that with
   the App designation the app runs at full speed for about ten seconds after
-  launch and then at about 40 % of the Game speed (their figure): the system
-  caps an App's CPU. The remedy is the Game designation, which the sideload
-  guide asks for
-  ([#457](https://github.com/gianlucamazza/xllama/issues/457)). Series S App
-  versus Game measurements are in [release-readiness.md](release-readiness.md)
+  launch and then runs much slower: the system
+  caps an App's CPU. The remedy on the Developer Mode sideload is the Game
+  designation, which the sideload guide asks for
+  ([#457](https://github.com/gianlucamazza/xllama/issues/457)). The Store
+  edition runs under the App designation. Series S App versus Game
+  measurements are in [release-readiness.md](release-readiness.md)
   §6 and `bench/results/store-app-vs-game-2026-11-18.csv`. Those Series S
-  figures are not compared with the Series X observation above.
+  figures are not compared with the Series X observation above. The
+  Store vs Developer Mode split is in [editions.md](editions.md).
 
 ## Honest limits
 
-- **Developer Mode only.** Sideloaded onto a console in Developer Mode.
-- **Not Microsoft-affiliated.** Independent research. Microsoft-published
+- **Developer Mode sideload.** The full edition is sideloaded onto a
+  console in Developer Mode. The reduced edition on the Microsoft Store for
+  Xbox has fewer features; the split is in [editions.md](editions.md).
+- **Not affiliated with Microsoft or Ollama.** Independent research. Microsoft-published
   runtimes (UWP, DirectML, ORT) are used as any third party would.
 - **Not a Microsoft game-runtime integration.** xllama is MIT-licensed, so a
   studio could reuse its inference code in its own game. That path isn't
-  built or tested: today xllama runs on the console as a Developer Mode app.
+  built or tested: today xllama runs on the console as a Developer Mode app or as the reduced
+  Store app.
   Nobody has built the core with Microsoft's GDK or run it inside a published
   game. There is no packaged library and no engine integration. No ID@Xbox. Do
   not claim otherwise.

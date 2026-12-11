@@ -358,6 +358,14 @@
       <DeploymentContent>true</DeploymentContent>
       <TargetPath>licenses\LiquidAI-LFM2.5-350M-LICENSE</TargetPath>
     </None>
+    <None Include="..\NOTICE">
+      <DeploymentContent>true</DeploymentContent>
+      <TargetPath>licenses\NOTICE</TargetPath>
+    </None>
+    <None Include="..\LICENSE">
+      <DeploymentContent>true</DeploymentContent>
+      <TargetPath>licenses\xllama-LICENSE</TargetPath>
+    </None>
   </ItemGroup>
 
   <!-- llama.cpp CPU backend (llamacpp variant only). ggml-uwp.vcxproj is not a
@@ -380,6 +388,7 @@
   <!-- xllama shared bridge -->
   <ItemGroup>
     <ClCompile Include="..\src\bridge\inference.cpp" />
+    <ClCompile Include="..\src\bridge\tensor_capture_eval.cpp" />
     <ClCompile Include="..\src\bridge\session.cpp" />
     <ClCompile Include="..\src\bridge\session_llama.cpp" />
     <ClCompile Include="..\src\bridge\session_ort.cpp" />
@@ -438,10 +447,12 @@
     <ClCompile Include="..\src\bridge\api_request_fields.cpp" />
     <ClCompile Include="..\src\bridge\reasoning_budget.cpp" />
     <ClCompile Include="..\src\bridge\reasoning_control.cpp" />
+    <ClCompile Include="..\src\bridge\response_format.cpp" />
     <ClCompile Include="..\src\bridge\thinking_split.cpp" />
     <ClCompile Include="..\src\bridge\tool_budget.cpp" />
     <ClCompile Include="..\src\bridge\moe_streaming.cpp" />
     <ClCompile Include="..\src\bridge\http_framing.cpp" />
+    <ClCompile Include="..\src\bridge\api_auth.cpp" />
     <ClCompile Include="..\src\bridge\api_origin.cpp" />
     <ClCompile Include="..\src\bridge\multipart.cpp" />
     <ClCompile Include="..\src\bridge\api_transcription.cpp" />
@@ -453,6 +464,7 @@
     <ClCompile Include="..\src\bridge\tool_request.cpp" />
     <ClCompile Include="..\src\bridge\tool_template.cpp" />
     <ClCompile Include="..\src\bridge\tool_transcript.cpp" />
+    <ClCompile Include="..\src\bridge\train_render.cpp" />
     <ClCompile Include="..\src\bridge\training.cpp" />
     <ClCompile Include="..\src\bridge\device_train.cpp" />
     <ClCompile Include="..\src\bridge\preference_capture.cpp" />

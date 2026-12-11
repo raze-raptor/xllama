@@ -23,6 +23,7 @@
     #include "inference-bridge.h"
     #include "model-downloader.h"
     #include "xllama/api_activity.h"
+    #include "xllama/api_auth.h"
     #include "xllama/api_chat_wire.h"
     #include "xllama/api_connection.h"
     #include "xllama/api_delete.h"
@@ -54,6 +55,7 @@
     #include "xllama/preference_capture.h"
     #include "xllama/prompt_budget.h"
     #include "xllama/reasoning_control.h"
+    #include "xllama/response_format.h"
     #include "xllama/routing_policy.h"
     #include "xllama/session.h"
     #include "xllama/session_hub.h"
@@ -117,11 +119,15 @@ std::unique_lock<std::mutex> acquire_hub_or_busy() {
 }
 
 // Acquire the process-wide compute lease before touching the SessionHub. The
-// startup pre-load is the only admitted job that API clients wait behind;
-// every other occupied slot keeps the existing bounded busy response. The
-// returned handle covers generation, including its SSE token writes.
+// startup pre-load keeps its own wait; a permit held by any other admitted job
+// is waited for up to kApiBusyWaitMs in one of kApiBusyMaxWaiters slots
+// (#1168, ADR 0008 amendment), before any response head is written. Empty →
+// the caller answers 503 busy with Retry-After. The returned handle covers
+// generation, including its SSE token writes. Callers: chat completions,
+// Ollama chat and generate, embeddings, image generations, and the pull's
+// post-download load.
 ::xllama::ComputeJobAdmission::Handle acquire_compute_job_or_busy() {
-    return ::xllama::try_acquire_compute_job_while_preloading(::xllama::session_hub().preloading);
+    return ::xllama::admit_process_api_compute(::xllama::session_hub().preloading).permit;
 }
 
 std::mutex g_state_mtx;
@@ -143,6 +149,9 @@ StreamSocketListener g_listener{nullptr};
 // Browser origins this listener serves (#968, xllama/api_origin.h): read from
 // api-origins.txt when the listener starts, under g_state_mtx.
 ::xllama::ApiOriginPolicy g_origin_policy = ::xllama::api_origin_policy_default();
+// The LAN API token (#968, xllama/api_auth.h): read from api-token.txt when the
+// listener starts, under g_state_mtx.
+::xllama::ApiTokenPolicy g_token_policy;
 
 // Xbox blocks binding ports in [57344, 65535] (traffic is silently dropped, per
 // the UWP-on-Xbox known-issues doc); 11443 is the Device Portal. Reject those so
@@ -167,6 +176,8 @@ struct HttpRequest {
     std::string body;
     bool has_origin = false; // a browser's Origin header (#968)
     std::string origin;
+    bool has_authorization = false; // the Authorization header: the API token (#968)
+    std::string authorization;
     // 0 = a complete, exactly framed request. Otherwise the 4xx to answer with
     // (parse_http_head's codes, 400 for a short body, 408 past a deadline).
     int status = 400;
@@ -230,6 +241,8 @@ HttpRequest read_request(StreamSocket const& socket) {
     req.path = head.path;
     req.has_origin = head.has_origin;
     req.origin = head.origin;
+    req.has_authorization = head.has_authorization;
+    req.authorization = head.authorization;
     req.content_type = head.content_type;
 
     const auto body_deadline = clock::now() + ::xllama::kHttpBodyDeadline;
@@ -261,6 +274,13 @@ void write_raw(StreamSocket const& socket, const std::string& out) {
 // Reply heads are xllama/http_framing.h (host-tested); this file only writes them.
 void write_response(StreamSocket const& socket, const char* status, const std::string& json) {
     write_raw(socket, ::xllama::http_json_response(status, json));
+}
+
+// Every API 503 busy: the body as before, plus Retry-After (#1168). The
+// server-stopped and out-of-memory 503s go through write_response.
+void write_busy_response(StreamSocket const& socket, const std::string& json) {
+    write_raw(socket, ::xllama::http_json_response(::xllama::kApiBusyStatus, json,
+                                                   ::xllama::kApiBusyRetryAfterSeconds));
 }
 
 class PullJsonStream {
@@ -1162,7 +1182,9 @@ std::string handle_chat_locked(const ::xllama::ApiRequestFields& fields, const s
                                const char*& status, ::xllama::ApiActivity::Ticket& ticket,
                                StreamSocket const& socket, bool stream, ChatResponse& response,
                                const ::xllama::OllamaRequest* native,
-                               const ::xllama::ReasoningDecision& reasoning) {
+                               const ::xllama::ReasoningDecision& reasoning,
+                               const ::xllama::ResponseFormatDecision& response_format,
+                               const std::string& response_grammar) {
     const bool thinking = reasoning.thinking;
     // A tool proposal is parsed here and executed by the client. This process
     // does not run tools. Plain chat (no schema, empty tools, tool_choice none)
@@ -1176,6 +1198,14 @@ std::string handle_chat_locked(const ::xllama::ApiRequestFields& fields, const s
     }
     const bool proposal = request.disposition == ::xllama::ApiToolDisposition::Proposal ||
                           request.disposition == ::xllama::ApiToolDisposition::Legacy;
+    // #1169: a JSON format is a full grammar over the reply; a proposal has
+    // the template's own (ADR 0005). Never both.
+    if (const char* conflict =
+            ::xllama::response_format_tools_conflict(response_format, request.disposition);
+        *conflict) {
+        status = "400 Bad Request";
+        return openai_error_json(conflict, "unsupported_response_format", "response_format");
+    }
 
     const std::string model = request_model(fields); // model.txt: field-test fallback
     if (model.empty()) {
@@ -1302,6 +1332,13 @@ std::string handle_chat_locked(const ::xllama::ApiRequestFields& fields, const s
                                          "invalid_value", reasoning.budget_param);
             }
         }
+        // #1169: only the llama.cpp sampler takes a grammar; refused before load.
+        if (response_format.json() &&
+            ::xllama::Session::backend_for(sp) != ::xllama::Backend::LlamaCpp) {
+            status = "400 Bad Request";
+            return openai_error_json(::xllama::response_format_backend_error(model),
+                                     ::xllama::kResponseFormatUnsupportedForModelCode, "model");
+        }
         if (proposal && ::xllama::Session::backend_for(sp) != ::xllama::Backend::LlamaCpp) {
             status = "400 Bad Request";
             return openai_error_json(
@@ -1386,6 +1423,12 @@ std::string handle_chat_locked(const ::xllama::ApiRequestFields& fields, const s
     // much room the reply asks for.
     gp.n_predict = n_predict;
     gp.reasoning_budget = reasoning.budget; // #680: inside n_predict
+    // #1169: the reply is held to the schema's grammar from its first token.
+    // Reasoning is off for a JSON request, so the prompt ends where it starts.
+    if (!response_grammar.empty()) {
+        gp.grammar.gbnf = response_grammar;
+        gp.grammar.lazy = false;
+    }
 
     // Same budget as the chat UI, same primitive, same tokenizer: the oldest
     // messages[] entries are dropped until the prompt plus the requested reply fit
@@ -1584,7 +1627,7 @@ bool gguf_model_renders_tools(const std::string& id) {
 // listed id is valid for POST "model" — the server switches Sessions on
 // demand. n_ctx is the resident session's when it is the active model, else
 // the catalogue's.
-std::string models_json() {
+std::vector<::xllama::ModelInfo> model_infos() {
     const std::vector<::xllama::ManifestEntry> manifest = ::xllama::LoadModelManifest();
     std::string active;
     int active_n_ctx = 0;
@@ -1641,11 +1684,45 @@ std::string models_json() {
         m.has_sampling = chat && m.kind != "diffusion";
         // What /api/chat and /api/generate accept (api_ollama.h).
         m.ollama_chat = ::xllama::ollama_chat_model(id, m.kind == "gguf", chat);
+        // #1169: a grammar needs the llama.cpp sampler, and a model that
+        // always reasons first is refused (structured_output_reasoning).
+        m.response_format = chat && m.kind == "gguf" &&
+                            (!m.reasoning || ::xllama::model_supports_reasoning_control(id));
         m.sampling =
             ::xllama::resolve_sampling(entry ? entry->sampling : ::xllama::SamplingOverrides{});
         models.push_back(std::move(m));
     }
-    return ::xllama::models_list_json(models, static_cast<std::int64_t>(time(nullptr)));
+    return models;
+}
+
+std::string models_json() {
+    return ::xllama::models_list_json(model_infos(), static_cast<std::int64_t>(time(nullptr)));
+}
+
+// Ollama POST /api/show (#1167): what /v1/models knows about one listed model,
+// in Ollama's shape, plus two GGUF header keys. No compute permit; the hub is
+// read with try_lock inside model_infos(), as the model list does.
+void handle_show(StreamSocket const& socket, const std::string& body) {
+    const ::xllama::OllamaShowRequest request = ::xllama::parse_ollama_show_request(body);
+    if (!request.error.empty()) {
+        write_response(socket, "400 Bad Request", ollama_error_json(request.error));
+        return;
+    }
+    for (const ::xllama::ModelInfo& m : model_infos()) {
+        if (m.id != request.model)
+            continue;
+        ::xllama::GgufHeaderInfo header;
+        if (m.kind == "gguf") {
+            const std::string path =
+                ::xllama::first_gguf_in_dir(::xllama::resolve_model_path(m.id));
+            if (!path.empty())
+                header = ::xllama::gguf_header_info(path);
+        }
+        write_response(socket, "200 OK", ::xllama::ollama_show_json(m, header));
+        return;
+    }
+    write_response(socket, "404 Not Found",
+                   ollama_error_json("model '" + request.model + "' not found"));
 }
 
 // Ollama GET /api/ps under hub.mtx: zero or one resident model, its loaded
@@ -2546,7 +2623,7 @@ void handle_pull(StreamSocket const& socket, const std::string& body, uint64_t g
             (void)output->write_line(ollama_error_json(message));
             output->finish();
         } else {
-            write_response(socket, "503 Service Unavailable", ollama_error_json(message));
+            write_busy_response(socket, ollama_error_json(message));
         }
         return;
     }
@@ -2637,7 +2714,7 @@ void handle_delete(StreamSocket const& socket, const std::string& body) {
     std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
     if (!lk.owns_lock()) {
         activity().busy();
-        write_response(socket, ::xllama::kApiBusyStatus, ollama_error_json("busy"));
+        write_busy_response(socket, ollama_error_json("busy"));
         return;
     }
     std::string error;
@@ -2720,6 +2797,26 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
         // The route table is xllama/api_route.h (host-tested).
         const ::xllama::ApiRoute route = ::xllama::resolve_api_route(req.method, req.path);
 
+        // #968: with api-token.txt, every route but discovery needs the token.
+        bool token_required = false;
+        ::xllama::ApiAuthResult auth = ::xllama::ApiAuthResult::Allowed;
+        {
+            std::lock_guard<std::mutex> lock(g_state_mtx);
+            token_required = g_token_policy.state != ::xllama::ApiTokenPolicy::State::Off;
+            auth = ::xllama::api_authorize(g_token_policy, route, req.has_authorization,
+                                           req.authorization);
+        }
+        if (auth != ::xllama::ApiAuthResult::Allowed) {
+            ::xllama::log_output("[xllama] api: refused " + req.method + " " + req.path + " (" +
+                                 (auth == ::xllama::ApiAuthResult::Missing ? "no token"
+                                  : auth == ::xllama::ApiAuthResult::Wrong ? "wrong token"
+                                                                           : "invalid token file") +
+                                 ")\n");
+            write_raw(socket, ::xllama::http_unauthorized_response(
+                                  ::xllama::api_auth_refusal_json(auth, req.path)));
+            return;
+        }
+
         // CORS preflight for browser clients (Continue.dev webview, web UIs).
         if (route == ::xllama::ApiRoute::Preflight) {
             write_cors_preflight(socket);
@@ -2731,7 +2828,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             write_response(socket, "200 OK",
                            ::xllama::health_json(package_version(),
                                                  ::xllama::build_api_capabilities(),
-                                                 ::xllama::build_llama_cpp()));
+                                                 ::xllama::build_llama_cpp(), token_required));
             return;
         }
 
@@ -2745,6 +2842,16 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             write_response(socket, "200 OK", tags_json());
             return;
         }
+        // Ollama connection checks (#1167): xllama's package version, never an
+        // Ollama version, and a listed model's capabilities.
+        if (route == ::xllama::ApiRoute::OllamaVersion) {
+            write_response(socket, "200 OK", ::xllama::ollama_version_json(package_version()));
+            return;
+        }
+        if (route == ::xllama::ApiRoute::OllamaShow) {
+            handle_show(socket, req.body);
+            return;
+        }
         // What a client may offer to download (#658); not a servable list.
         if (route == ::xllama::ApiRoute::Catalog) {
             write_response(socket, "200 OK", catalog_list_json());
@@ -2756,7 +2863,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
         if (route == ::xllama::ApiRoute::Ps) {
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
             if (!lk.owns_lock()) {
-                write_response(socket, ::xllama::kApiBusyStatus, ollama_error_json("busy"));
+                write_busy_response(socket, ollama_error_json("busy"));
                 return;
             }
             const std::string json = ps_json_locked();
@@ -2813,11 +2920,15 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
                                openai_error_json("'stream' must be boolean"));
                 return;
             }
-            if (!fields.response_format_supported()) {
-                write_response(
-                    socket, "400 Bad Request",
-                    openai_error_json("response_format must be an object with only type 'text'",
-                                      "unsupported_response_format", "response_format"));
+            // response_format (Ollama `format` maps onto it): text, or a JSON
+            // object or schema whose grammar is built below, before admission.
+            const ::xllama::ResponseFormatDecision response_format = fields.response_format();
+            if (!response_format.error.empty()) {
+                write_response(socket, "400 Bad Request",
+                               native
+                                   ? ollama_error_json(response_format.error)
+                                   : openai_error_json(response_format.error, response_format.code,
+                                                       response_format.param));
                 return;
             }
             if (!native) {
@@ -2846,14 +2957,42 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             // reasoning_effort, chat_template_kwargs.enable_thinking (and Ollama
             // `think`, mapped onto them): a switch the model cannot honour is
             // the client's error, so it is refused here, not after a load.
-            const ::xllama::ReasoningDecision reasoning = ::xllama::decide_reasoning(
-                request_model(fields), ::xllama::read_reasoning_fields(body));
+            const ::xllama::ReasoningFields reasoning_fields =
+                ::xllama::read_reasoning_fields(body);
+            ::xllama::ReasoningDecision reasoning =
+                ::xllama::decide_reasoning(request_model(fields), reasoning_fields);
             if (!reasoning.error.empty()) {
                 write_response(
                     socket, "400 Bad Request",
                     native ? ollama_error_json(reasoning.error)
                            : openai_error_json(reasoning.error, reasoning.code, reasoning.param));
                 return;
+            }
+            // #1169: a JSON reply needs reasoning off, and its schema converts
+            // to a grammar once, here. A schema the converter refuses is the
+            // client's error.
+            std::string response_grammar;
+            if (response_format.json()) {
+                if (const std::string error = ::xllama::structured_output_reasoning(
+                        request_model(fields), reasoning_fields, reasoning);
+                    !error.empty()) {
+                    write_response(socket, "400 Bad Request",
+                                   native ? ollama_error_json(error)
+                                          : openai_error_json(error, "unsupported_response_format",
+                                                              "response_format"));
+                    return;
+                }
+                const ::xllama::ResponseFormatGrammar grammar =
+                    ::xllama::response_format_grammar(response_format.schema);
+                if (!grammar.error.empty()) {
+                    write_response(socket, "400 Bad Request",
+                                   native ? ollama_error_json(grammar.error)
+                                          : openai_error_json(grammar.error,
+                                                              ::xllama::kInvalidJsonSchemaCode,
+                                                              "response_format"));
+                    return;
+                }
+                response_grammar = grammar.gbnf;
             }
             const bool stream = native ? native->stream : *client_stream;
             // Like response_format: a malformed option is the client's error
@@ -2870,7 +3009,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             auto compute_permit = acquire_compute_job_or_busy();
             if (!compute_permit) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, failure_json("busy"));
+                write_busy_response(socket, failure_json("busy"));
                 return;
             }
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
@@ -2879,7 +3018,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
                 ::xllama::check_api_session_admission(lk, compute_permit, listener_is_current);
             if (admission == ::xllama::ApiSessionAdmission::HubBusy) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, failure_json("busy"));
+                write_busy_response(socket, failure_json("busy"));
                 return;
             }
             if (admission == ::xllama::ApiSessionAdmission::ServerStopped) {
@@ -2896,7 +3035,8 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
                 const KeepAliveAtEnd keep_alive{response};
                 try {
                     json = handle_chat_locked(fields, body, status, ticket, socket, stream,
-                                              response, native ? &*native : nullptr, reasoning);
+                                              response, native ? &*native : nullptr, reasoning,
+                                              response_format, response_grammar);
                     // Native Ollama errors are {"error":"<text>"}.
                     if (native && status[0] != '2' && !json.empty())
                         json = ollama_error_json(error_text(json));
@@ -2927,8 +3067,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             auto compute_permit = acquire_compute_job_or_busy();
             if (!compute_permit) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus,
-                               embedding_error_json(embedding_api, "busy"));
+                write_busy_response(socket, embedding_error_json(embedding_api, "busy"));
                 return;
             }
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
@@ -2936,8 +3075,7 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
                 ::xllama::check_api_session_admission(lk, compute_permit, listener_is_current);
             if (admission == ::xllama::ApiSessionAdmission::HubBusy) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus,
-                               embedding_error_json(embedding_api, "busy"));
+                write_busy_response(socket, embedding_error_json(embedding_api, "busy"));
                 return;
             }
             if (admission == ::xllama::ApiSessionAdmission::ServerStopped) {
@@ -2989,13 +3127,13 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             auto compute_permit = acquire_compute_job_or_busy();
             if (!compute_permit) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
             if (!lk.owns_lock()) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             bool active = false;
@@ -3032,13 +3170,13 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             auto compute_permit = acquire_compute_job_or_busy();
             if (!compute_permit) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
             if (!lk.owns_lock()) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             bool active = false;
@@ -3075,13 +3213,13 @@ void handle_connection(StreamSocket const& socket, uint64_t generation) {
             auto compute_permit = acquire_compute_job_or_busy();
             if (!compute_permit) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             std::unique_lock<std::mutex> lk = acquire_hub_or_busy();
             if (!lk.owns_lock()) {
                 activity().busy();
-                write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+                write_busy_response(socket, openai_error_json("busy"));
                 return;
             }
             bool active = false;
@@ -3131,7 +3269,7 @@ void dispatch_connection(StreamSocket const& socket, uint64_t generation) {
     if (!slot) {
         try {
             activity().busy();
-            write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+            write_busy_response(socket, openai_error_json("busy"));
         } catch (...) {
         }
         return;
@@ -3148,7 +3286,7 @@ void dispatch_connection(StreamSocket const& socket, uint64_t generation) {
     } catch (...) {
         try {
             activity().busy();
-            write_response(socket, ::xllama::kApiBusyStatus, openai_error_json("busy"));
+            write_busy_response(socket, openai_error_json("busy"));
         } catch (...) {
         }
     }
@@ -3189,6 +3327,22 @@ void stop_server() {
     stop_server_locked(true);
 }
 
+::xllama::ApiTokenPolicy token_policy() {
+    std::lock_guard<std::mutex> lock(g_state_mtx);
+    return g_token_policy;
+}
+
+void reload_token() {
+    ::xllama::ApiTokenPolicy token;
+    {
+        std::lock_guard<std::mutex> lock(g_state_mtx);
+        g_token_policy = ::xllama::read_api_token_policy();
+        token = g_token_policy;
+    }
+    ::xllama::log_output("[xllama] api: token reloaded, " +
+                         ::xllama::describe_api_token_policy(token) + "\n");
+}
+
 void start_server(int requested_port) {
     std::lock_guard<std::mutex> control_lock(g_control_mtx);
     const int port = requested_port == 0 ? listen_port() : requested_port;
@@ -3225,12 +3379,21 @@ void start_server(int requested_port) {
         const ::xllama::ApiOriginPolicy origins =
             ::xllama::api_origin_policy(origins_file, origins_text.value_or(std::string{}));
         listener.BindServiceNameAsync(winrt::to_hstring(std::to_string(port))).get();
+        // An absent file keeps the API open as before; an invalid or unreadable
+        // one refuses every route but discovery. Read after the bind, under the
+        // lock reload_token takes, so a Settings change during the bind is not
+        // overwritten by an older read.
+        ::xllama::ApiTokenPolicy token;
         {
             std::lock_guard<std::mutex> lock(g_state_mtx);
             g_listener = listener;
             g_status = {ServerState::Running, port, {}};
             g_origin_policy = origins;
+            g_token_policy = ::xllama::read_api_token_policy();
+            token = g_token_policy;
         }
+        ::xllama::log_output("[xllama] api: token " + ::xllama::describe_api_token_policy(token) +
+                             "\n");
         ::xllama::log_output("[xllama] api: browser origins " +
                              ::xllama::describe_api_origin_policy(origins, origins_file) + "\n");
         ::xllama::log_output("[xllama] api: listening on 0.0.0.0:" + std::to_string(port) +
@@ -3277,6 +3440,10 @@ namespace xllama::api {
 }
 void start_server(int) {}
 void stop_server() {}
+void reload_token() {}
+::xllama::ApiTokenPolicy token_policy() {
+    return {};
+}
 ServerStatus server_status() {
     return {};
 }

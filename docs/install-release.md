@@ -1,7 +1,7 @@
 # Install a release build on Xbox Series S and Series X consoles
 
 Install a tagged app release or a specific CI MSVC package on an Xbox in
-Developer Mode. Supported on Series S and Series X. The project measures on Series S; Series X figures were measured by Joshua Henne (Eidon Labs Inc.), xllama contributor.
+Developer Mode. Supported on Series S and Series X. The project measures on Series S. Repairs and Series X results contributed by Eidon Labs Inc (Joshua Henne and Aletheia).
 On the [releases page](https://github.com/gianlucamazza/xllama/releases),
 look for the newest app tag (`v*`). Its notes identify the exact CI package
 and validation results. Research tags (`research-v*`) do not contain an app MSIX.
@@ -324,8 +324,8 @@ Known issues:
   details). The published figures assume the **Game** designation
   (`uwp-constraints.md §5`).
   - With the **App** designation the speed is normal only for the first few
-    seconds after launch. On a Series X the system then caps the app's CPU,
-    and text generation drops to about 40 % of the Game speed, starting about
+    seconds after launch. On a Series X the system then caps the app's CPU
+    and text generation then runs much slower, starting about
     ten seconds after launch (measurement:
     [uwp-constraints.md](uwp-constraints.md) §5, "App designation on a
     Series X"; [#457](https://github.com/gianlucamazza/xllama/issues/457)). A quick

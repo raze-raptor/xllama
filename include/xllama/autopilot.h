@@ -22,11 +22,11 @@ namespace xllama {
 // One parsed autopilot action. Filled by the JSON parser on the UWP side; kept
 // WinRT-free so validation and tests need neither XAML nor a console.
 struct AutopilotAction {
-    std::string op;   // send|new_chat|load_chat|set_model|set_api|set_routing|set_sampling|
-                      // set_kv_reuse|set_taesd|set_system_prompt|wait_idle|generate_image|
-                      // mark|show_pane|rate|start_train|train_status|gpu_selftest|dump_logits|
-                      // dump_dashboard|focus|press|wait|set_dictation|dictate_wav|
-                      // dictate_hold|dictate_discard|quit
+    std::string op; // send|new_chat|load_chat|set_model|set_api|api_token|set_routing|set_sampling|
+                    // set_kv_reuse|set_taesd|set_system_prompt|wait_idle|generate_image|
+                    // mark|show_pane|rate|start_train|train_status|gpu_selftest|dump_logits|
+                    // dump_dashboard|focus|press|wait|set_dictation|dictate_wav|
+                    // dictate_hold|dictate_discard|quit
     std::wstring arg; // text / id / model, pane or start_train name / image prompt / rate label /
                       // dictation model / LocalState WAV name
     // The name the host waits for at a rendez-vous, kept in its own slot rather
@@ -99,10 +99,10 @@ bool autopilot_op_known(const std::string& op);
 // a failure that reads exactly like a product failure. Nothing here touches the
 // device, so there is no reason to find out late.
 //
-// |store_sku| exists because set_api and the dictation ops (the Store package
-// declares no microphone) are rejected in the Store SKU, and taking
-// it as a parameter rather than reading a macro is what makes both branches
-// testable on the host.
+// |store_sku| exists because set_api, rate (no feedback buttons) and the
+// dictation ops (the Store package declares no microphone) are rejected in the
+// Store SKU, and taking it as a parameter rather than reading a macro is what
+// makes both branches testable on the host.
 //
 // Runtime conditions stay in the driver on purpose: whether a chat file exists,
 // whether a port binds, whether the UI is busy. Those are not properties of the

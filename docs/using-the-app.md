@@ -1,8 +1,8 @@
 # Using xllama on Xbox Series S and Series X consoles
 
-Gamepad UI for the on-console **demo shell**. Supported on Series S and Series X. The project measures on Series S; Series X figures were measured by Joshua Henne (Eidon Labs Inc.), xllama contributor. The product is the local
+Gamepad UI for the on-console **demo shell**. Supported on Series S and Series X. The project measures on Series S. Repairs and Series X results contributed by Eidon Labs Inc (Joshua Henne and Aletheia). Published speed figures are Developer Mode (Game designation) measurements on Series S; Store (App-mode) speeds are not measured — see [editions.md](./editions.md). The product is the local
 inference stack (games and assistants), not this chat surface — see
-[positioning.md](./positioning.md). For installation see
+[positioning.md](./positioning.md). For sideload steps see
 [install-release.md](./install-release.md); for recommended models and settings see
 [recommended-config.md](./recommended-config.md); for the engineering background see
 [technical-report.md](./technical-report.md).
@@ -22,8 +22,8 @@ After you accept it, the app opens **Choose a model**.
 
 No model comes with the app (the MSIX is ~20.5 MB) and none is downloaded on
 its own. **Choose a model** lists the chat models of the catalogue
-(`uwp/models/manifest.json`) with their download size and their measured decode
-speed on a Series S. The catalogue's recommended model (**LFM2.5-350M** QAD
+with their download size and their measured decode
+speed on a Series S in Developer Mode (Game designation; see [editions.md](./editions.md)). A finished catalogue download is marked **downloaded**. The catalogue's recommended model (**LFM2.5-350M** QAD
 Q4_0, ~219 MB) is preselected and marked **Recommended**. **Download** fetches
 the model you picked from its source with a progress bar, writes it to
 `LocalState\models\`, and opens the chat. **Later** closes the choice without
@@ -32,7 +32,7 @@ model list in **Settings** works too.
 
 The console needs internet access for the download. After that, the app only
 goes online to download a model you choose and don't have yet. The optional LAN API, off
-by default, accepts connections only from your local network and has no authentication. If the download
+by default, accepts connections only from your local network and needs no token unless one is set (in Settings or with `api-token.txt`). If the download
 fails, the status line says why; press **Run** to try again (your prompt is
 kept). Provisioning via Device Portal or USB
 (`E:\xllama\models\<name>`) is described in
@@ -56,7 +56,7 @@ at the end of its text, so what you type is appended.
 
 Video: [`xllama-chat-multiturn.mp4`](media/xllama-chat-multiturn.mp4).
 
-Replies are shown formatted, not as raw Markdown (#851), as they stream and in
+Replies are shown formatted, not as raw Markdown (#851; [console check](../bench/results/2026-12-09-api-dictation-markdown-series-s/README.md)), as they stream and in
 History:
 
 - **bold**, _italic_, ~~strikethrough~~ and `inline code` (in amber);
@@ -120,8 +120,9 @@ To read a long reply, scroll the output with the **left stick** or the
 **triggers** (LT up, RT down); the whole reply is reachable, back to its first
 line. The D-pad moves focus between controls and does not scroll the text.
 
-Every completed assistant response has **Like**, **Dislike**, and **Correct**
-actions. A correction requires the preferred answer. Each response can be rated
+Developer Mode only: the Store build has no **Like**, **Dislike**, or **Correct**
+buttons (from the Store update after 1.13; Store versions 1.12 and 1.13 still
+show them). Every completed assistant response has those actions. A correction requires the preferred answer. Each response can be rated
 once; the choice is stored with the conversation and appended to
 `LocalState\training\samples.jsonl`. A cancelled or failed turn keeps any visible answer in history as `[incomplete]`. A turn that fails before any answer (the model cannot load, another job holds it, the message is too long) is not kept: the status line says what to do and your message goes back into the prompt box. Feedback is available only for completed replies.
 
@@ -155,7 +156,9 @@ model and the microphone (**System default**, or a microphone you pick; when a
 picked one is not connected, dictation uses the default and says so).
 
 The status line names every state: listening, transcribing, **No speech
-heard**, **No microphone found**, **Microphone access was denied** (in
+heard**, **No microphone found**, **The microphone is not available** (a
+microphone is connected but does not open; a muted headset microphone does
+this, so unmute it), **Microphone access was denied** (in
 Developer Mode the console's App privacy cannot change it; reinstalling the app
 asks again), and **Busy** when a reply, an image or a training run is using the
 console. Transcribing takes the console like an image does: a large chat model
@@ -246,7 +249,24 @@ but n_ctx is C`), and the message goes back into the prompt box so you can
   model is marked _LoRA adapter on <base>_; selecting it downloads its base
   if the console does not have it yet.
   The read-only **Runtime LoRA** line shows the selected entry's adapter and
-  scale, or `none`.
+  scale, or `none`. A copy already on the console is marked _downloaded_.
+- **Downloaded models** — both editions. Lists catalogue-style model
+  directories under `LocalState\models\` that have a `.complete` marker, with
+  the space each uses, and the free space on that volume. A leftover without
+  that marker (an interrupted delete, or a download that did not finish) is
+  listed as **incomplete**, with the same confirmation, so you can retry the
+  removal. A leftover `models\personalized` directory from older builds is
+  not listed. An incomplete copy is never marked **downloaded** in **Choose a
+  model**. Pick one and press **Delete downloaded model...**, then **Delete**
+  in the confirmation (the button that is focused first, A on the pad, is
+  **Keep it**). Settings closes when you press the button, without saving the
+  other fields. A model that is loaded cannot be deleted: switch to another
+  model first. In Developer Mode, a catalogue model that is the base of the
+  loaded trained adapter cannot be deleted either. Chat, training and image
+  generation must be idle too. If you delete the model you had selected, the
+  app asks you to choose a model again, or Later. If you delete a model that
+  was not selected, Settings reopens so you can pick another. Deleting is how
+  that space comes back.
 - **Personalize** — Developer Mode only: the Store SKU Settings dialog omits
   this block, the LAN-samples toggle, and **Train on my feedback**. The status
   line shows how many preference samples a training run would use, how many it
@@ -347,7 +367,7 @@ but n_ctx is C`), and the message goes back into the prompt box so you can
   drop `debug-dashboard.flag` into `LocalState` (same persistence idea as
   `api.flag`). Original idea by
   [@maxmorrison74](https://github.com/maxmorrison74).
-- **EP routing (per conversation)** — where inference runs. Routing requires a
+- **EP routing (per conversation)** — Developer Mode only: the Store SKU Settings dialog omits this box (from the Store update after 1.13; Store versions 1.12 and 1.13 still show it). Routing requires a
   parity-validated DML text asset as `gpu_model` (`dml_text_model_ok`,
   #91 postmortem: the broken DML RMSNorm kernel is worked around by the
   `smollm2-360m-dml-fp16-v2` decomposed graph). With any other `gpu_model`
@@ -387,8 +407,18 @@ but n_ctx is C`), and the message goes back into the prompt box so you can
   model under your conversation (the next pad turn transparently re-reads the
   full context). An Ollama client's `keep_alive` never expires or unloads a
   model you are using in the app
-  ([model residency](api-endpoint.md#model-residency-keep_alive-apips)). It is unauthenticated: enable it only on a
-  trusted LAN; see [api-endpoint.md](api-endpoint.md). Open WebUI: see
+  ([model residency](api-endpoint.md#model-residency-keep_alive-apips)). Without a token it is open
+  to every device on your network: enable it only on a trusted LAN; see [api-endpoint.md](api-endpoint.md).
+  Under the address, the **API token** line says whether a token is on, off, or
+  invalid, and names an `api-token.txt` uploaded since the API read it, which
+  **Save** applies. The panel reads the file when Settings opens: after an
+  upload, open Settings again to see it. **Make a token** writes a random token and puts it in force at once;
+  once one is set the button reads **New token (the old one stops working)**.
+  **Show token** / **Hide token** displays it in large characters, hidden again
+  after 30 seconds, when the focus leaves the button, or when Settings closes.
+  Type it in your client as the API key, hyphens included. **Remove token**
+  turns the token off. These buttons act at once; **Save** and **Cancel** do not
+  change them ([API token](api-endpoint.md#api-token-api-tokentxt)). Open WebUI: see
   [api-endpoint.md § Open WebUI](api-endpoint.md#open-webui). Embedding models are API-only
   and do not appear in the chat picker. If another GUI/API download is writing,
   provisioning reports a busy error; retry after that download completes.
@@ -401,8 +431,8 @@ but n_ctx is C`), and the message goes back into the prompt box so you can
 
 **Note for GGUF models** (`kind: "gguf"` in the catalogue): **KV-cache reuse
 works** (persistent `llama_context`; measured ratios in
-[benchmarks.md](benchmarks.md)). Only **EP routing** is greyed out: GGUF models
-are not routed per conversation.
+[benchmarks.md](benchmarks.md)). In Developer Mode, only **EP routing** is greyed out: GGUF models
+are not routed per conversation. The Store build has no routing setting.
 
 - **LFM2.5-1.2B** runs its matmuls on the GPU by default. The model list
   says "GGUF · GPU" for it. The Qwen2.5-Coder-3B GPU numbers in the

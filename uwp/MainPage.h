@@ -11,6 +11,7 @@
     #include "mic-capture.h"
     #include "model-downloader.h"
     #include "pch.h"
+    #include "xllama/api_delete.h"
     #include "xllama/app_settings.h"
     #include "xllama/audio_pcm.h"
     #include "xllama/autopilot.h"
@@ -69,9 +70,10 @@ class MainPageController : public std::enable_shared_from_this<MainPageControlle
     // chosen, open the model choice. No model ships in the package and none is
     // a default; nothing downloads until the user picks one.
     void StartChosenModelOrAsk();
-    // "Choose a model": the catalogue's chat models with size and measured
-    // speed, the recommended one preselected (model_recommendation.h). Download
-    // selects it; Later leaves the app without a model.
+    // "Choose a model": the catalogue's chat models with size, measured
+    // speed, and which copies are already in LocalState, the recommended one
+    // preselected (model_recommendation.h). Download selects it; Later leaves
+    // the app without a model.
     winrt::fire_and_forget ShowModelChoiceAsync();
     // UI thread: no chat model chosen yet. Run opens the model choice.
     void ShowNoModelStatus();
@@ -144,11 +146,13 @@ class MainPageController : public std::enable_shared_from_this<MainPageControlle
     // token, or never started): drop its user message and give the text back
     // to the prompt box (chat_turn_outcome.h).
     void WithdrawUnansweredTurn(std::wstring const& text);
+    #ifndef XLLAMA_STORE_SKU
     void AppendFeedbackControls(winrt::Windows::UI::Xaml::Documents::Paragraph const& paragraph,
                                 size_t assistant_index);
     bool SubmitFeedback(size_t assistant_index, const std::string& label,
                         const std::string& preferred_assistant = {}, std::string* err = nullptr);
     winrt::fire_and_forget ShowCorrectionDialog(size_t assistant_index);
+    #endif
     // Everything a turn needs to build its prompt: the whole conversation. The
     // worker decides what fits, once, with the tokenizer of the model that will
     // generate (xllama::fit_prompt); nothing here drops a turn. The estimates
@@ -214,6 +218,10 @@ class MainPageController : public std::enable_shared_from_this<MainPageControlle
     // (remove_trained_model). Refuses the model the app has selected.
     winrt::fire_and_forget DeleteTrainedModel(::xllama::TrainedModel model);
     #endif
+    // Settings (both SKUs): ask, then remove a downloaded catalogue model
+    // (remove_downloaded_model). Refuses the loaded model and, in Developer
+    // Mode, the catalogue base of a loaded trained adapter.
+    winrt::fire_and_forget DeleteDownloadedModel(::xllama::DownloadedModel model);
     // LocalState-relative path of the base a run trains from, or empty; its
     // provenance goes in |provenance| (trained_model.h).
     std::string ResolvePersonalizeBase(::xllama::TrainedBase* provenance = nullptr) const;
@@ -247,7 +255,7 @@ class MainPageController : public std::enable_shared_from_this<MainPageControlle
     bool DiscardDictation();
     void OnMicOpened(std::shared_ptr<::xllama::bridge::MicRecorder> mic,
                      ::xllama::bridge::MicOpenResult opened, ::xllama::CaptureChoice choice,
-                     std::string error, std::uint64_t generation);
+                     std::string error, bool device_listed, std::uint64_t generation);
     void TickDictation();
     void FinishDictation(::xllama::DictationOutcome const& outcome);
     void SetDictationState(DictationState state);
@@ -447,6 +455,8 @@ class MainPageController : public std::enable_shared_from_this<MainPageControlle
     // autopilot-done.txt, which from the host looks like a mute timeout, so the
     // autopilot checks this and refuses with a readable error instead.
     std::atomic<bool> m_pane_open{false};
+    // ShowSettings is gathering its listing off the UI thread (UI thread only).
+    bool m_settings_loading = false;
     winrt::Windows::UI::Xaml::Controls::ContentDialog m_ap_dialog{nullptr};
     // The open model choice, so a selection made elsewhere (Settings cannot be
     // open with it, but the autopilot's set_model can) closes it.

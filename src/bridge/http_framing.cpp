@@ -126,6 +126,12 @@ HttpHead parse_http_head(std::string_view data, size_t max_body) {
             head.has_origin = true;
             head.origin = std::string(value);
         }
+        if (key == "authorization") {
+            if (head.has_authorization && value != head.authorization)
+                return fail(400, "conflicting Authorization");
+            head.has_authorization = true;
+            head.authorization = std::string(value);
+        }
     }
     if (head.content_length > max_body)
         return fail(413, "request body too large");
@@ -147,24 +153,53 @@ const char* http_framing_status(int code) {
     }
 }
 
-std::string http_json_response(std::string_view status, std::string_view json) {
-    return http_response(status, "application/json", json);
-}
+namespace {
 
-std::string http_response(std::string_view status, std::string_view content_type,
-                          std::string_view body) {
+std::string response_with(std::string_view status, std::string_view content_type,
+                          std::string_view body, int retry_after_seconds,
+                          std::string_view extra_header = {}) {
     std::string out = "HTTP/1.1 ";
     out += status;
     out += "\r\nContent-Type: ";
     out += content_type;
     out += "\r\nContent-Length: ";
     out += std::to_string(body.size());
+    if (retry_after_seconds > 0) {
+        out += "\r\nRetry-After: ";
+        out += std::to_string(retry_after_seconds);
+    }
+    if (!extra_header.empty()) {
+        out += "\r\n";
+        out += extra_header;
+    }
     // Allow-Origin alone is not enough for browser clients: they send a custom
     // Authorization header + application/json, which triggers a CORS preflight
     // (cors_preflight_response).
     out += "\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
     out += body;
     return out;
+}
+
+} // namespace
+
+std::string http_json_response(std::string_view status, std::string_view json) {
+    return response_with(status, "application/json", json, 0);
+}
+
+std::string http_json_response(std::string_view status, std::string_view json,
+                               int retry_after_seconds) {
+    return response_with(status, "application/json", json,
+                         retry_after_seconds > 0 ? retry_after_seconds : 1);
+}
+
+std::string http_unauthorized_response(std::string_view json) {
+    return response_with("401 Unauthorized", "application/json", json, 0,
+                         "WWW-Authenticate: Bearer");
+}
+
+std::string http_response(std::string_view status, std::string_view content_type,
+                          std::string_view body) {
+    return response_with(status, content_type, body, 0);
 }
 
 std::string ndjson_response_head() {

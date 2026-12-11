@@ -128,7 +128,9 @@ TEST_CASE("Ollama: requests xllama cannot honour are refused before admission") 
     CHECK(error(R"({"model":"chat","options":{"stop":[1]}})") ==
           "options.stop must be a string or an array of strings");
     CHECK(error(R"({"model":"chat","options":[]})") == "options must be an object");
-    CHECK(error(R"({"model":"chat","format":"json"})") == "format is unsupported");
+    CHECK(error(R"({"model":"chat","format":"xml"})") == xllama::kOllamaFormatInvalid);
+    CHECK(error(R"({"model":"chat","format":["json"]})") ==
+          "format must be \"json\" or a JSON schema object");
     CHECK(error(R"({"model":"chat","prompt":"x","raw":true})", OllamaRoute::Generate) ==
           "raw is unsupported");
     CHECK(error(R"({"model":"chat","prompt":"x","images":["AA=="]})", OllamaRoute::Generate) ==
@@ -144,6 +146,37 @@ TEST_CASE("Ollama: requests xllama cannot honour are refused before admission") 
     CHECK(error(R"({"model":"chat","format":"","raw":false,"images":[],"logprobs":false,)"
                 R"("top_logprobs":0,"messages":[{"role":"user","content":"x"}]})")
               .empty());
+}
+
+TEST_CASE("Ollama: format becomes the chat body's response_format (#1169)") {
+    for (const auto route : {OllamaRoute::Chat, OllamaRoute::Generate}) {
+        CAPTURE(static_cast<int>(route));
+        const auto body = [route](const char* input) {
+            const auto request = parse_ollama_request(input, route);
+            REQUIRE_MESSAGE(request.error.empty(), request.error);
+            return json::parse(request.body);
+        };
+        const char* user = route == OllamaRoute::Chat
+                               ? R"("messages":[{"role":"user","content":"x"}])"
+                               : R"("prompt":"x")";
+        const std::string as_json = std::string(R"({"model":"chat","format":"json",)") + user + "}";
+        CHECK(body(as_json.c_str())["response_format"] == json{{"type", "json_object"}});
+
+        const std::string as_schema =
+            std::string(R"({"model":"chat","format":{"type":"object","required":["city"]},)") +
+            user + "}";
+        CHECK(body(as_schema.c_str())["response_format"] ==
+              json::parse(R"({"type":"json_schema","json_schema":{"name":"ollama_format",)"
+                          R"("schema":{"type":"object","required":["city"]}}})"));
+
+        // "" and null are absent, as before.
+        for (const char* absent : {R"("format":"",)", R"("format":null,)"}) {
+            const std::string input = std::string(R"({"model":"chat",)") + absent + user + "}";
+            CHECK_FALSE(body(input.c_str()).contains("response_format"));
+        }
+        CHECK(parse_ollama_request(R"({"model":"chat","format":1})", route).error ==
+              xllama::kOllamaFormatInvalid);
+    }
 }
 
 TEST_CASE("Ollama: think maps onto the shared reasoning decision (#648)") {
@@ -232,6 +265,88 @@ TEST_CASE("Ollama: results reorder into call order and keep a client's id") {
     CHECK(transcript.messages[2].tool_call_id == "custom001");
     CHECK(transcript.messages[2].content == "rain");
     CHECK(transcript.messages[3].content == "three");
+}
+
+TEST_CASE("Ollama: a tool result without tool_name binds to the oldest pending call") {
+    const auto request = parse_ollama_request(R"({
+        "model":"chat","tools":[{"type":"function","function":{"name":"weather"}}],
+        "messages":[{"role":"user","content":"weather?"},
+            {"role":"assistant","tool_calls":[
+                {"function":{"name":"weather","arguments":{"city":"A"}}},
+                {"function":{"name":"time","arguments":{}}}]},
+            {"role":"tool","content":"rain"},
+            {"role":"tool","content":"three"}]})",
+                                              OllamaRoute::Chat);
+    REQUIRE_MESSAGE(request.error.empty(), request.error);
+    const auto transcript = parse_tool_request(request.body);
+    REQUIRE_MESSAGE(transcript.error.empty(), transcript.error);
+    REQUIRE(transcript.messages.size() == 4);
+    CHECK(transcript.messages[2].tool_call_id == transcript.messages[1].tool_calls[0].id);
+    CHECK(transcript.messages[2].content == "rain");
+    CHECK(transcript.messages[3].tool_call_id == transcript.messages[1].tool_calls[1].id);
+    CHECK(transcript.messages[3].content == "three");
+}
+
+TEST_CASE("Ollama: a tool result binds by tool_call_id when tool_name is absent") {
+    const auto request = parse_ollama_request(R"({
+        "model":"chat","tools":[{"type":"function","function":{"name":"weather"}}],
+        "messages":[{"role":"user","content":"weather?"},
+            {"role":"assistant","tool_calls":[
+                {"id":"call00001","function":{"name":"weather","arguments":{}}},
+                {"id":"call00002","function":{"name":"time","arguments":{}}}]},
+            {"role":"tool","tool_call_id":"call00002","content":"three"},
+            {"role":"tool","tool_call_id":"call00001","content":"rain"}]})",
+                                              OllamaRoute::Chat);
+    REQUIRE_MESSAGE(request.error.empty(), request.error);
+    const auto transcript = parse_tool_request(request.body);
+    REQUIRE_MESSAGE(transcript.error.empty(), transcript.error);
+    REQUIRE(transcript.messages.size() == 4);
+    CHECK(transcript.messages[2].tool_call_id == "call00001");
+    CHECK(transcript.messages[2].content == "rain");
+    CHECK(transcript.messages[3].tool_call_id == "call00002");
+    CHECK(transcript.messages[3].content == "three");
+}
+
+TEST_CASE("Ollama: an unknown tool_call_id, a non-string tool_name and a name/id mismatch are "
+          "400") {
+    const auto with_result = [](const char* result) {
+        return std::string(R"({"model":"chat","messages":[{"role":"user","content":"q"},)") +
+               R"({"role":"assistant","tool_calls":[{"id":"call00001","function":)" +
+               R"({"name":"w","arguments":{}}}]},)" + result + "]}";
+    };
+    CHECK(
+        parse_ollama_request(with_result(R"({"role":"tool","tool_call_id":"nope","content":"r"})"),
+                             OllamaRoute::Chat)
+            .error == "tool result has no matching assistant call");
+    CHECK(parse_ollama_request(with_result(R"({"role":"tool","tool_name":7,"content":"r"})"),
+                               OllamaRoute::Chat)
+              .error == "tool_name must be a string");
+    CHECK(parse_ollama_request(with_result(R"({"role":"tool","tool_call_id":"","content":"r"})"),
+                               OllamaRoute::Chat)
+              .error == "tool_call_id must be a non-empty string");
+    CHECK(parse_ollama_request(with_result(R"({"role":"tool","tool_call_id":5,"content":"r"})"),
+                               OllamaRoute::Chat)
+              .error == "tool_call_id must be a non-empty string");
+    CHECK(parse_ollama_request(
+              with_result(
+                  R"({"role":"tool","tool_name":"x","tool_call_id":"call00001","content":"r"})"),
+              OllamaRoute::Chat)
+              .error == "tool_name and tool_call_id name different calls");
+    const auto both = parse_ollama_request(
+        with_result(R"({"role":"tool","tool_name":"w","tool_call_id":"call00001","content":"r"})"),
+        OllamaRoute::Chat);
+    CHECK_MESSAGE(both.error.empty(), both.error);
+}
+
+TEST_CASE("Ollama: more results than calls is 400") {
+    CHECK(parse_ollama_request(R"({"model":"chat","messages":[{"role":"user","content":"q"},)"
+                               R"({"role":"assistant","tool_calls":[)"
+                               R"({"function":{"name":"a","arguments":{}}},)"
+                               R"({"function":{"name":"b","arguments":{}}}]},)"
+                               R"({"role":"tool","content":"1"},{"role":"tool","content":"2"},)"
+                               R"({"role":"tool","content":"3"}]})",
+                               OllamaRoute::Chat)
+              .error == "tool result has no matching assistant call");
 }
 
 TEST_CASE("Ollama: a tool replay without tools still renders through the template") {

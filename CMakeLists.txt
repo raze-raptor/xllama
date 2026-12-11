@@ -107,6 +107,7 @@ set_target_properties(md4c PROPERTIES C_STANDARD 99 POSITION_INDEPENDENT_CODE ON
 # ------------------------------------------------------------------
 add_library(xllama STATIC
     src/bridge/inference.cpp
+    src/bridge/tensor_capture_eval.cpp
     src/bridge/session.cpp
     src/bridge/session_llama.cpp
     src/bridge/session_ort.cpp
@@ -130,10 +131,12 @@ add_library(xllama STATIC
     src/bridge/api_request_fields.cpp
     src/bridge/reasoning_budget.cpp
     src/bridge/reasoning_control.cpp
+    src/bridge/response_format.cpp
     src/bridge/thinking_split.cpp
     src/bridge/tool_budget.cpp
     src/bridge/moe_streaming.cpp
     src/bridge/http_framing.cpp
+    src/bridge/api_auth.cpp
     src/bridge/api_origin.cpp
     src/bridge/multipart.cpp
     src/bridge/api_transcription.cpp
@@ -147,6 +150,7 @@ add_library(xllama STATIC
     src/bridge/tool_transcript.cpp
     src/bridge/tool_request.cpp
     src/bridge/tool_template.cpp
+    src/bridge/train_render.cpp
     src/bridge/cli.cpp
     src/bridge/training.cpp
     src/bridge/device_train.cpp
