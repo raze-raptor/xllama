@@ -389,6 +389,11 @@ enum ggml_status worker_graph_compute(ggml_backend_t, struct ggml_cgraph * g) {
                 g_gpu_matmuls++;
             } else {
                 g_cpu_nodes++;
+                static std::map<std::string, int> ops; static long long seen = 0;
+                if (seen < 20000) {   // one-time histogram of CPU-side ops (what splits GPU runs)
+                    ops[std::string(ggml_op_desc(n))]++;
+                    if (++seen == 20000) { for (auto & kv : ops) fprintf(stderr, "[xbox0] cpu op %s x%d\n", kv.first.c_str(), kv.second); }
+                }
             }
             run->nodes[run->n_nodes++] = n;
             return true;

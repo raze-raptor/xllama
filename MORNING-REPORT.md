@@ -45,6 +45,11 @@ How: `MUL_MAT_ID` is expanded into one 2D matmul per (token, selected expert); e
 Correctness: first token divergence vs CPU at step 7 (log-prob error up to 0.3), the same order as this model's GPU drift before the change. The reasoning/coding/tool prompts run out of budget mid-reasoning on both CPU and GPU, so they do not settle it.
 Next: prefill groups tokens per expert (expert-major, see below) instead of one GEMV per token.
 
+## Why the 4B is stuck near 19 tok/s (measured)
+
+Per token (52 ms): GPU kernels 29 ms, submit/fence overhead about 4 ms, network wait between Bastion and Xbox about 17 ms.
+Even perfect GPU batching only reaches about 21 tok/s; 30+ needs the server running on the Xbox itself so the 17 ms of network disappears (estimated ceiling ~34 tok/s with today's kernels).
+
 ## 35B runs without the PC: 4.09 tok/s
 
 Qwen3.6-35B-A3B (IQ3_XXS, 13.2 GB): 12 of 40 layers on the Xbox GPU (experts on GPU, `moe=1`), 28 on Bastion, which pages part of the model from its SSD because it has 7.7 GB of RAM.
